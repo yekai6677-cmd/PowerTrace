@@ -1,5 +1,6 @@
 #include "board.h"
 #include "display.h"
+#include "detector.h"
 #ifndef THRESHOLD_MV
 #define THRESHOLD_MV 4500
 #endif
@@ -92,25 +93,22 @@ int main(void){
     row(2,"LIMIT ",limit," MV");
     puts_serial(storage?"PT READY\n":"PT RAM ONLY\n");
     for(;;){
-        unsigned pos=head(),valid=0,armed=0,post=0,high=0;
+        unsigned pos=head();
+        Detector state={0};
         TIM3->CR1=TIM_CR1_CEN;
         for(;;){
             if(pos!=head()){
                 unsigned x=mv(ring[pos*CHANNELS]);
-                if(valid<200)valid++;
-                if(!post){
-                    if(x>=limit+60){if(++high>=10&&valid>=200)armed=1;}
-                    else high=0;
-                    if(armed&&x<limit){offset=(pos+FRAMES-200)&(FRAMES-1);post=1;}
-                }else if(post<3&&x>=limit){armed=0;post=0;}
-                else if(++post==800){
+                int action=advance(&state,x,limit);
+                if(action==1)offset=(pos+FRAMES-200)&(FRAMES-1);
+                if(action==2){
                     TIM3->CR1=0;
                     if(!(ADC1->ISR&ADC_ISR_OVR))event();
                     else {ADC1->ISR=ADC_ISR_OVR;puts_serial("OVERRUN\n");}
                     break;
                 }
                 pos=(pos+1)&(FRAMES-1);
-            }else if(!post&&(USART1->ISR&USART_ISR_RXNE_RXFNE)){
+            }else if(!state.post&&(USART1->ISR&USART_ISR_RXNE_RXFNE)){
                 char cmd=USART1->RDR;
                 if(cmd!='r'&&cmd!='<'&&cmd!='+'&&cmd!='-'&&cmd!='?')continue;
                 TIM3->CR1=0;
