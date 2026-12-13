@@ -1,0 +1,143 @@
+{
+  "C529329": {
+    "name": "STM32G030C8T6",
+    "footprintName": "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL_1",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C724040": {
+    "name": "STM32G030F6P6",
+    "footprintName": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C165948": {
+    "name": "TYPE-C-31-M-12",
+    "footprintName": "USB-C_SMD-TYPE-C-31-M-12_1",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C283540": {
+    "name": "TYPE-C-31-M-17",
+    "footprintName": "USB-C-SMD_10P-P1.00-L6.8-W8.9",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C2977777": {
+    "name": "CH340N",
+    "footprintName": "SOP-8_L4.9-W3.9-P1.27-LS6.0-BL",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C179173": {
+    "name": "W25Q32JVSSIQ",
+    "footprintName": "SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C2687116": {
+    "name": "USBLC6-2SC6",
+    "footprintName": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C25804": {
+    "name": "0603WAF1002T5E",
+    "footprintName": "R0603",
+    "value": "10kΩ",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C14663": {
+    "name": "CC0603KRX7R9BB104",
+    "footprintName": "C0603",
+    "value": "100nF",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C23186": {
+    "name": "0603WAF5101T5E",
+    "footprintName": "R0603",
+    "value": "5.1kΩ",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C22775": {
+    "name": "0603WAF1000T5E",
+    "footprintName": "R0603",
+    "value": "100Ω",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C20917": {
+    "name": "AO3400A_C20917",
+    "footprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C72037": {
+    "name": "17-21SURC/S530-A3/TR8",
+    "footprintName": "LED0805-R-RD",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C21190": {
+    "name": "0603WAF1001T5E",
+    "footprintName": "R0603",
+    "value": "1kΩ",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C124375": {
+    "name": "B-2100S02P-A110",
+    "footprintName": "HDR-TH_2P-P2.54-V-M-1",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C15849": {
+    "name": "CL10A105KB8NNNC",
+    "footprintName": "C0603",
+    "value": "1uF",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C23193": {
+    "name": "0603WAF5100T5E",
+    "footprintName": "R0603",
+    "value": "510Ω",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C25803": {
+    "name": "0603WAF1003T5E",
+    "footprintName": "R0603",
+    "value": "100kΩ",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C8218": {
+    "name": "0603WAF2000T5E",
+    "footprintName": "R0603",
+    "value": "200Ω",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C4216": {
+    "name": "0603WAF3302T5E",
+    "footprintName": "R0603",
+    "value": "33kΩ",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C318884": {
+    "name": "TS-1187A-B-A-B",
+    "footprintName": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C124378": {
+    "name": "B-2100S04P-A110",
+    "footprintName": "HDR-TH_4P-P2.54-V-M",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C124379": {
+    "name": "B-2100S05P-A110",
+    "footprintName": "HDR-TH_5P-P2.54-V-M",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C82942": {
+    "name": "ME6211C33M5G-N",
+    "footprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C266597": {
+    "name": "BAT54S",
+    "footprintName": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  },
+  "C1588": {
+    "name": "CL10B102KB8NNNC",
+    "footprintName": "C0603",
+    "value": "1nF",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87"
+  }
+}

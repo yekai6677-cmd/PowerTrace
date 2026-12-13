@@ -1,0 +1,8 @@
+/build/
+__pycache__/
+*.pyc
+.venv/
+*.log
+/captures/
+*.local.json
+.env
