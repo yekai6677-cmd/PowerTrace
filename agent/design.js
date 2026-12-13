@@ -28,11 +28,11 @@ function design(name, channels=1) {
    add(a?'R7':'R9',4216,205,y,'IN'+ch+' '+n)
    add(a?'R8':'R10',25804,325,y,n+' GND')
    add(a?'C9':'C10',1588,210,y-70,n+' GND')
-   add(a?'D2':'D3',266597,350,y-75,{1:g,2:v,3:n})
+   add(a?'D2':'D3',266597,350,a?y-75:y-50,{1:g,2:v,3:n})
   }
   input(1,320)
   box(35,45,405,145,channels===2?'06     CH2     /     电源端同步对照':'06     PowerTrace    /    单通道记录仪')
-  if(channels===2)input(2,135)
+  if(channels===2)input(2,140)
   else notes.push([50,133,'J4    1 = IN1      2 = GND       先接地线，测量时保持供电。'],[50,105,'J3    OLED 3.3 V     GND  /  V33  /  SCL  /  SDA'],[50,77,'ADC     10 kS/s     |     20 ms PRE     +     80 ms POST'])
   box(450,200,342,595,'04     STM32G030C8T6    /    ADC + DMA')
   add('U4',529329,620,495,{4:v,5:v,6:v,7:g,10:'NRST',11:'AN1',...(channels===2?{12:'AN2'}:{}),15:'CS',16:'SCK',17:'MISO',18:'MOSI',28:'LED',29:'TX',32:'RX',35:'DIO',36:'CLK',45:'SCL',46:'SDA'})

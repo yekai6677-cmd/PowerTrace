@@ -133,7 +133,33 @@ function route(n){
 const first=['DP','DN','CC1','CC2','AN1','AN2','IN1','IN2','MISO','SCK','CS','MOSI','VBUS','V33','NRST','TX','RX']
 if(name==='PowerTrace')first.splice(4,0,'GND','RX','TX')
 const order=[...new Set(first.concat(Object.keys(nets).filter(n=>n!=='GND'),'GND'))]
-for(let n of order)if(nets[n])route(n)
+let originalVias=0
+if(mode==='expand'){
+ const source=process.env.PT_SOURCE||path.join(__dirname,'..','hardware',name)
+ const old=require('./records')(path.join(source,'pcb/PCB1.epcb2'),'PCB')
+ for(const [h,d] of old){
+  if(h.type==='LINE'){
+   const a=at(d.startX,d.startY,d.layerId-1),b=at(d.endX,d.endY,d.layerId-1)
+   const count=Math.max(1,Math.abs(X(a)-X(b)),Math.abs(Y(a)-Y(b)))
+   for(let k=0;k<=count;k++)copper.push({i:Math.round(a+(b-a)*k/count),r:d.width/2,n:d.netName})
+  }else if(h.type==='VIA')vias.push([d.netName,d.centerX,d.centerY,d.holeDiameter,d.viaDiameter])
+ }
+ originalVias=vias.length
+ if(!originalVias)throw Error('Expected routed V1')
+ route('AN2');route('IN2')
+ for(const net of ['GND','V33']){
+  const add=new Set(['J5','R9','R10','C10','D3'])
+  const tree=nets[net].filter(p=>!add.has(p.ref)).map(p=>p.i)
+  for(const p of nets[net].filter(p=>add.has(p.ref)&&!p.both)){
+   obstacles(net,10)
+   const nearest=tree.reduce((a,b)=>distance(a,p.i)<distance(b,p.i)?a:b)
+   const way=connect(p,tree,nearest,net==='GND')
+   record(net,10,way)
+   tree.push(...way)
+  }
+ }
+ vias.splice(0,originalVias)
+}else for(let n of order)if(nets[n])route(n)
 // Narrow the VBUS escape between alignment holes to 10 mil.
 if(name==='PowerTrace')for(const l of lines)if(l[0]==='VBUS'&&l[1]===1&&Math.min(l[2],l[4])<500)l[6]=10
 console.log(name,lines.length,'segments,',vias.length,'vias')
