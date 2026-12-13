@@ -6,6 +6,8 @@ const job=require('./design')(name,+channels)
 fs.mkdirSync(dir,{recursive:true})
 const section=['generate','inspect','extend'].includes(action)?'sch':'pcb'
 Object.assign(job,{section,action,lib:require('../hardware/parts.json')})
+if(section==='pcb')job.plan=require('./layout')[name]
+if(['route','patch'].includes(action))job.copper=require(path.join(dir,'copper.json'))
 const script=path.join(dir,action+'.js')
 const read=f=>fs.readFileSync(path.join(__dirname,f+'.js'),'utf8')
 fs.writeFileSync(script,'const job='+JSON.stringify(job)+'\n'+read('eda')+'\n'+read(section))
