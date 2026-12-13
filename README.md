@@ -1,16 +1,81 @@
-# PowerTrace · 低压供电跌落记录与复现系统
+# PowerTrace · 低压电源跌落记录仪生成器
 
 #嘉立创EDA AI生态热身赛
 
-目标用户是只有手持万用表、需要排查低压开发板间歇复位的人。把一句测试需求转成可编辑的 STM32 记录仪工程、独立的故障源与可复现实验。通过嘉立创 EDA CLI Skill 生成和检查设计，跟踪增量改版。
+> 舵机启动时开发板偶尔复位。能不能做个小盒子，把复位前后的 5 V 电压留下来？
 
-## 立项目标
+PowerTrace 把这类愿望拆成一块独立供电的 STM32 记录板和一块可重复触发的测试源。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路，保留旧布局与布线。主板使用 USB-C 供电和串口，FaultBox 使用独立 USB-C 供电。两块板都不需要电池。
 
-- PowerTrace 主机独立供电，共地直流 0–12 V，采样目标 10 kS/s，记录触发前 20 ms 与触发后 80 ms，OLED 和 USB 串口。
-- FaultBox 使用独立 STM32 模拟约 4.2 V / 5 ms、3.3 V / 20 ms 和持续欠压。与主机之间只接测试信号与地。
-- Studio 支持实时接收、离线回放、波形和 CSV 导出。
-- 交付原生 .eprj3、制板及装配文件、固件源码与构建方法，提供可复现的正常、改版、冲突案例。
+**当前进度**　原生可编辑工程、制造包、可编译固件、上位机和五个用例均已提交。嘉立创 EDA 专业版已完成三次生成复跑。尚未打样、烧录或做电气实测。软件回放中的合成数据带有明确标志。
 
-## 验收边界
+[42 秒演示视频](docs/walkthrough.mp4) · [万用表现场演示与接线](docs/bench.md) · [复现记录](docs/replay.json) · [工程原理与边界](docs/design.md)
 
-首轮目标 100–200 元，按一套自行装配估算。报价超出先保留方案并核实。硬件指标均待实测。以万用表复核稳态值，受控脉冲用于计数与一致性验证，绝对时间精度及边沿需额外仪器。
+![双通道主机的嘉立创 EDA 二维预览](docs/PowerTrace-B-pcb.png)
+
+## 先体验，再制板
+
+从仓库根目录运行。离线回放不需要仪器、EDA 账号或模型密钥。
+
+```sh
+python studio/studio.py
+python tests/acceptance.py
+```
+
+Studio 默认打开合成波形。切换 5 ms、20 ms 和长跌落，移动光标读电压，再把数据导出 CSV 并重新打开。样例文件为 [synthetic-5ms.csv](examples/synthetic-5ms.csv)。实时串口需额外安装 `python -m pip install -r studio/requirements.txt`。
+
+## 选哪两块板
+
+需要比较电源端和负载端时选 B 版主机。只做单点演示可选 A 版。**两版主机二选一，另配一块 FaultBox**。原生工程按目录保存，需要下载整个仓库并解压，打开对应的 `.eprj3`，保留同级的 sch、pcb、panel 目录。A 和 B 共享工程身份，建议先关闭一个版本再打开另一个。
+
+| 版本 | 主控与外形 | 原理图预览 | 原生工程 | 制造文件 | 固件 |
+|---|---|---|---|---|---|
+| A 单通道 | STM32G030C8T6 · 56 × 40 mm | [查看](docs/PowerTrace-sch.png) | [PowerTrace](hardware/PowerTrace) | [A 版](fabrication/PowerTrace) | [BIN](firmware/bin/PowerTrace.bin) |
+| B 双通道 | STM32G030C8T6 · 56 × 40 mm | [查看](docs/PowerTrace-B-sch.png) | [PowerTrace-B](hardware/PowerTrace-B) | [B 版](fabrication/PowerTrace-B) | [BIN](firmware/bin/PowerTrace-B.bin) |
+| 故障源 | STM32G030F6P6 · 50 × 35 mm | [查看](docs/FaultBox-sch.png) | [FaultBox](hardware/FaultBox) | [测试源](fabrication/FaultBox) | [BIN](firmware/bin/FaultBox.bin) |
+
+每份制造包有 Gerber.zip、BOM.csv、CPL.csv 和 verification.json。均为双层板，坐标单位 mm，顶面装配。PCB 预览是 EDA 渲染。OLED、线材和下载器在板外采购。工厂下单前请按 [装配检查](docs/bench.md) 复核实物接口、封装、钢网、板厚和装配方向。
+
+## 许愿与复现
+
+在 AI 编程助手中打开本仓库，按 [AGENTS.md](AGENTS.md) 把用户的一句话拆成可确认的约束。这里给出在普通终端也能运行的受限中文解释器。它通过关键词、数值检查和器件模板实现 PowerTrace 这一产品族的生成与改版。设计阶段使用 Codex（GPT-6）和 [嘉立创 EDA CLI Skill](https://github.com/easyeda/easyeda-cli-skill)。回归运行使用本地规则、原生 EDA 和确定性脚本，不调用云模型。
+
+需要 Python 3.10+、Node.js 18+。本次环境为 Windows、Python 3.15、Node.js 24.24、嘉立创 EDA 专业版 4.1.128 半离线模式。下列命令默认只计算方案，输出包含引脚和料号的 `build/plan.json`。输入为案例名或原句。
+
+```sh
+python agent/wish.py "保留原接口，增加第二路电压对照电源端和负载端"
+python agent/wish.py base
+python agent/wish.py upgrade
+python agent/wish.py source
+python agent/wish.py conflict
+python agent/wish.py range
+```
+
+| [输入案例](examples/cases.json) | 预期结果 | 已复跑的终态 |
+|---|---|---|
+| base · 供电复位 | 单通道，10 kS/s 目标，20 + 80 ms | 29 器件，143 焊盘 |
+| upgrade · 保留原接口并加第二路 | PA1 接入 AN2 | 34 器件，154 焊盘，原板框、29 器件、226 段铜线与 34 个过孔保持 |
+| source · 万用表演示 | 5 键 STM32 测试源 | 26 器件，96 焊盘 |
+| conflict · 增加通道同时移动 USB-C | 拒绝改动锁定接口 | 退出码 2，未调用编辑器 |
+| range · 24 V 输入 | 超出 0–12 V | 退出码 2，未调用编辑器 |
+
+**生成真实工程**　打开专业版，确认半离线工作目录可用、已登录且可以访问器件库。将 LCEDA_CLI 设为本机可执行文件路径，也可将 lceda-pro 加入 PATH。以下为 PowerShell 示例。
+
+```powershell
+$env:LCEDA_CLI = "D:/eda/lceda-pro/lceda-pro.exe"
+python agent/wish.py base --eda
+python agent/wish.py upgrade --eda
+python agent/wish.py source --eda
+```
+
+每次运行输出独立的 `build/run-*/` 目录。base 和 source 在专业版项目目录创建带随机后缀的新工程，upgrade 读取随仓库提供的 A 版并复制后局部修改。请逐条运行，同一版本的中间文件共用 build 子目录。发生 DRC 或一致性错误时脚本停止，保留中间数据。不要直接把未完成的中间文件送厂。当前改版适用于本仓库已验证的基线。更改器件库版本、引脚或布局后应重新评估布线和锁定范围。
+
+## 预算和验证
+
+一套自焊样机按 [预算表](hardware/budget.json) 估算，包含主机、故障源、两款 PCB、OLED、下载器、线材和辅料。A 版约 127–191 元，B 版约 128–192 元。差额是按器件用量计算的约 1.09 元，零售起订量可能放大差额。未计商业贴片、外壳、人工或返工。尚未获取实际订单报价，若总价超过 200 元，保留设计，待使用者确认后再决定。
+
+- `python tests/acceptance.py` 运行五个愿望，对照实有 BOM、板框、原有铜线、过孔、文件哈希、CSV 和串口解析。没有图形环境时会跳过 Tk 绘图测试。
+- `node tests/logic.js` 用 Zig 0.13 编译实际固件的脉冲与触发状态机，执行理想输入回归。[构建说明](docs/design.md) 含依赖获取方法。
+- 设计文件通过原生原理图检查、PCB DRC 和飞线检查。软件逻辑测试和串口模拟各有 100 次事件，均未接实物。采样误差、供电稳定性、插拔、实际事件捕获率和装配良率待验证。
+
+[赛事页面](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [试验记录空表](docs/bench-results.csv) · [GitHub 开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/)
+
