@@ -9,7 +9,10 @@ const pitch=2.5,cols=Math.floor(w/pitch),rows=Math.floor(h/pitch),L=cols*rows
 const X=i=>i%cols,Y=i=>Math.floor(i%L/cols),Z=i=>+(i>=L)
 const at=(x,y,z=0)=>Math.round(x/pitch)+Math.round(y/pitch)*cols+z*L
 const nets={},pads=[],copper=[],lines=[],vias=[]
-for(const [ref,p] of Object.entries(data))for(let [pin,net,x,y,shape,angle,layer] of p.pads){
+// Native import order can differ by session. Preserve the original traversal order.
+const sequence=require('../hardware/pad-order.json')[name]
+const sorted=Object.entries(data).sort(([a],[b])=>sequence.indexOf(a)-sequence.indexOf(b))
+for(const [ref,p] of sorted)for(let [pin,net,x,y,shape,angle,layer] of p.pads){
  let [kind,a,b]=shape
  if(kind==='POLYGON'){
   let v=a.filter(Number.isFinite)

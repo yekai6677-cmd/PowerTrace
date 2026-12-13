@@ -4,6 +4,8 @@ const [name,session,action,channels='1']=process.argv.slice(2)
 const root=path.join(__dirname,'..'), dir=path.join(root,'build',name)
 const job=require('./design')(name,+channels)
 fs.mkdirSync(dir,{recursive:true})
+job.project=process.env.PT_PROJECT||name
+job.path=process.env.PT_OPEN
 const section=['generate','inspect','extend'].includes(action)?'sch':'pcb'
 Object.assign(job,{section,action,lib:require('../hardware/parts.json')})
 if(section==='pcb')job.plan=require('./layout')[name]

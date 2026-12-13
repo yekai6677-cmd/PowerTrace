@@ -1,6 +1,6 @@
 // Compare native object identity, including the complete geometry of existing copper.
 const assert=require('node:assert/strict'),fs=require('node:fs')
-const read=b=>require('../agent/records')(__dirname+'/../hardware/PowerTrace'+b+'/pcb/PCB1.epcb2','PCB')
+const read=b=>require('../agent/records')((b&&process.argv[2]?process.argv[2]:__dirname+'/../hardware/PowerTrace'+b)+'/pcb/PCB1.epcb2','PCB')
 const a=read(''),b=read('-B')
 function locked(section){
  const from=a.filter(([h])=>h.type===section)

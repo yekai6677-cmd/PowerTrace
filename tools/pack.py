@@ -6,11 +6,13 @@ if not __debug__:
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
 name=sys.argv[1]
-base=Path(sys.argv[2])/name
+project=os.getenv('PT_PROJECT',name)
+base=Path(sys.argv[2])/project
+delivery=Path(os.getenv('PT_OUT',str(root)))
 ch=int(sys.argv[3]) if len(sys.argv)>3 else 1
 variant=name+('-B' if ch==2 else '')
-src=Path('hardware')/variant
-out=Path('fabrication')/variant
+src=delivery/'hardware'/variant
+out=delivery/'fabrication'/variant
 b=Path('build')/name
 sch,pcb=[json.loads((b/f'{a}.json').read_text(encoding='utf8')) for a in ['inspect','export']]
 read=lambda k: json.loads(subprocess.check_output(['node','-p',k]).decode())
@@ -49,7 +51,7 @@ with zipfile.ZipFile(b/'export-gerber') as z:
     size=(56,40) if name=='PowerTrace' else (50,35)
     for axis,value in zip('XY',size):
         assert (axis+str(value*100000)).encode() in outline,axis
-assert (base/(name+'.eprj3')).exists()
+assert (base/(project+'.eprj3')).exists()
 shutil.copytree(base,src,ignore=shutil.ignore_patterns('eprj3-intro.md','*.lock','*.bak'),dirs_exist_ok=True)
 def validate(f):
     p=subprocess.run([os.getenv('LCEDA_CLI','lceda-pro'),'format','validate','--file',str(f),'--max-problems','100'],capture_output=True)
@@ -75,7 +77,7 @@ for f in [src/'sch/Schematic1/P1.esch2',src/'pcb/PCB1.epcb2']:
     assert r['ok'] and not r['summary']['warning'],r['summary']
     for item in r.get('problems',[]):
         if item['code']=='REF_UNVERIFIABLE':
-            assert item['value'] in (src/(name+'.eprj3')).read_text(encoding='utf8')
+            assert item['value'] in (src/(project+'.eprj3')).read_text(encoding='utf8')
     summary[f.name]=r['summary']
 out.mkdir(parents=True,exist_ok=True)
 for fname,t in [('BOM',bom),('CPL',cpl)]:
@@ -84,8 +86,9 @@ for fname,t in [('BOM',bom),('CPL',cpl)]:
         w.writeheader()
         w.writerows(t)
 shutil.copyfile(b/'export-gerber',out/'Gerber.zip')
+(delivery/'docs').mkdir(parents=True,exist_ok=True)
 for k,s in [('preview-shot','pcb'),('inspect-png','sch')]:
-    shutil.copyfile(b/k,Path('docs')/(variant+'-'+s+'.png'))
+    shutil.copyfile(b/k,delivery/'docs'/(variant+'-'+s+'.png'))
 report=dict(board=variant,size_mm=size,components=len(refs),pads=pads,schematic=sch['drc'],overlaps=sch['overlaps']['overlaps'],drc=pcb['drc'],ratlines=pcb['open'],format=summary,gerber_layers=sorted(layers),sha256={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in out.iterdir() if f.suffix in ('.zip','.csv')})
 (out/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 print(variant,len(refs),pads,'OK')

@@ -1,0 +1,25 @@
+{
+  "base": {
+    "wish": "我的开发板在舵机启动时复位，做一个记录 5 V 供电跌落的 STM32 盒子",
+    "expect": "generate",
+    "parts": 29
+  },
+  "upgrade": {
+    "wish": "保持板框与原接口，增加第二路电压对照电源端和负载端",
+    "expect": "extend",
+    "parts": 34
+  },
+  "conflict": {
+    "wish": "增加第二路，同时移动 USB-C 接口",
+    "expect": "blocked"
+  },
+  "source": {
+    "wish": "做一个只有手持万用表也能演示的故障源",
+    "expect": "generate",
+    "parts": 26
+  },
+  "range": {
+    "wish": "我要测 24V 电压",
+    "expect": "blocked"
+  }
+}

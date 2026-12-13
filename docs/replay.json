@@ -1,0 +1,135 @@
+{
+  "base": {
+    "command": "python agent/wish.py base --eda",
+    "steps": [
+      ">> PowerTrace generate",
+      ">> PowerTrace import",
+      ">> PowerTrace place",
+      "PowerTrace 227 segments, 34 vias",
+      ">> PowerTrace route",
+      ">> PowerTrace print",
+      ">> PowerTrace export",
+      ">> PowerTrace preview",
+      ">> PowerTrace inspect",
+      "PowerTrace 29 143 OK"
+    ],
+    "components": 29,
+    "pads": 143,
+    "drc": "passed",
+    "ratlines": 0,
+    "format": {
+      "P1.esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "PCB1.epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    }
+  },
+  "upgrade": {
+    "command": "python agent/wish.py upgrade --eda",
+    "steps": [
+      ">> PowerTrace extend",
+      ">> PowerTrace append",
+      ">> PowerTrace expand",
+      "PowerTrace 21 segments, 5 vias",
+      ">> PowerTrace patch",
+      ">> PowerTrace mark",
+      ">> PowerTrace export",
+      ">> PowerTrace preview",
+      ">> PowerTrace inspect",
+      "PowerTrace-B 34 154 OK"
+    ],
+    "components": 34,
+    "pads": 154,
+    "drc": "passed",
+    "ratlines": 0,
+    "format": {
+      "P1.esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "PCB1.epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    }
+  },
+  "source": {
+    "command": "python agent/wish.py source --eda",
+    "steps": [
+      ">> FaultBox generate",
+      ">> FaultBox import",
+      ">> FaultBox place",
+      "FaultBox 153 segments, 36 vias",
+      ">> FaultBox route",
+      ">> FaultBox print",
+      ">> FaultBox export",
+      ">> FaultBox preview",
+      ">> FaultBox inspect",
+      "FaultBox 26 96 OK"
+    ],
+    "components": 26,
+    "pads": 96,
+    "drc": "passed",
+    "ratlines": 0,
+    "format": {
+      "P1.esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      "PCB1.epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    }
+  },
+  "conflict": {
+    "command": "python agent/wish.py conflict --eda",
+    "exit": 2,
+    "result": {
+      "status": "blocked",
+      "reasons": [
+        "板框、原接口和 CH1 已锁定"
+      ],
+      "wish": "增加第二路，同时移动 USB-C 接口"
+    }
+  },
+  "range": {
+    "command": "python agent/wish.py range --eda",
+    "exit": 2,
+    "result": {
+      "status": "blocked",
+      "reasons": [
+        "量程超过 12 V"
+      ],
+      "wish": "我要测 24V 电压"
+    }
+  }
+}
