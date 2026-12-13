@@ -16,8 +16,8 @@ function design(name, channels=1) {
   add('U2',2687116,325,705,'DP GND DN DN VBUS DP')
   add('U3',2977777,325,625,'DP DN GND - V33 RX TX V33')
   box(35,390,405,190,'02     ME6211    /    3.3 V')
-  add('R1',23186,112,515,'CC1 GND')
-  add('R2',23186,112,455,'CC2 GND')
+  add('R1',23186,110,515,'CC1 GND')
+  add('R2',23186,110,455,'CC2 GND')
   add('U1',82942,310,510,'VBUS GND VBUS - V33')
   add('C1',15849,255,430,'VBUS GND')
   add('C2',15849,380,430,'V33 GND')
@@ -28,7 +28,7 @@ function design(name, channels=1) {
    add(a?'R7':'R9',4216,205,y,'IN'+ch+' '+n)
    add(a?'R8':'R10',25804,325,y,n+' GND')
    add(a?'C9':'C10',1588,210,y-70,n+' GND')
-   add(a?'D2':'D3',266597,350,y-76,{1:g,2:v,3:n})
+   add(a?'D2':'D3',266597,350,y-75,{1:g,2:v,3:n})
   }
   input(1,320)
   box(35,45,405,145,channels===2?'06     CH2     /     电源端同步对照':'06     PowerTrace    /    单通道记录仪')
@@ -45,7 +45,7 @@ function design(name, channels=1) {
   add('R5',23186,1050,580,'SDA V33')
   add('U5',179173,970,500,'CS MISO V33 GND MOSI SCK V33 V33')
   add('R6',21190,875,430,'LED ACT')
-  add('D1',72037,1040,435,'ACT GND')
+  add('D1',72037,1040,438,'ACT GND')
   for(const [i,x,y] of [[3,875,360],[4,1050,360],[5,875,300],[7,1050,300],[8,875,240]])add('C'+i,i===5?15849:14663,x,y,'V33 GND')
   add('R11',25804,1050,240,'CS V33')
  }else{
@@ -73,7 +73,7 @@ function design(name, channels=1) {
   add('R7',25803,760,260,'GA GND')
   add('R8',25803,970,260,'GB GND')
   add('R9',21190,545,335,'LED ACT')
-  add('D1',72037,545,265,'ACT GND')
+  add('D1',72037,545,268,'ACT GND')
   add('J3',124375,1090,360,'OUT GND')
   box(35,45,400,140,'05     FaultBox    /    只接高阻输入和万用表')
   notes.push([45,133,'K1   复位至正常输出      K2   5 ms      K3   20 ms'],[45,105,'K4   3 s 或按住维持      K5   100 次混合测试'],[45,77,'J3   1 = OUT    2 = GND     电压跟随 USB 实际电压'])
@@ -81,4 +81,3 @@ function design(name, channels=1) {
  return {name,parts,boxes,notes,channels:main?channels:0}
 }
 module.exports=design
-

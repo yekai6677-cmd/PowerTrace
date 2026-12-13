@@ -1,0 +1,23 @@
+// node agent/run.js <name> <session> <action> [channels]
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process')
+const [name,session,action,channels='1']=process.argv.slice(2)
+const root=path.join(__dirname,'..'), dir=path.join(root,'build',name)
+const job=require('./design')(name,+channels)
+fs.mkdirSync(dir,{recursive:true})
+const section=['generate','inspect','extend'].includes(action)?'sch':'pcb'
+Object.assign(job,{section,action,lib:require('../hardware/parts.json')})
+const script=path.join(dir,action+'.js')
+const read=f=>fs.readFileSync(path.join(__dirname,f+'.js'),'utf8')
+fs.writeFileSync(script,'const job='+JSON.stringify(job)+'\n'+read('eda')+'\n'+read(section))
+const command=process.env.LCEDA_CLI||'lceda-pro'
+const p=cp.spawnSync(command,['invoke','--session',session,'--timeout','150000','--code-file',script],{encoding:'utf8',maxBuffer:64<<20,windowsHide:true})
+if(p.error)throw p.error
+const result=JSON.parse(p.stdout)
+if(!result.ok)throw Error(JSON.stringify(result.error).slice(0,1400))
+const out=result.value
+for(const k of ['png','shot','gerber','bom','cpl'])if(out[k]){
+ fs.writeFileSync(path.join(dir,action+'-'+k),Buffer.from(out[k],'base64'))
+ delete out[k]
+}
+fs.writeFileSync(path.join(dir,action+'.json'),JSON.stringify(out,null,1))
+console.log(name,action,JSON.stringify(out).slice(0,300))
