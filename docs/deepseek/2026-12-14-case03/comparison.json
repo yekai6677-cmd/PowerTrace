@@ -1,0 +1,37 @@
+{
+  "scope": "Post-session comparison only. Editor project file key normalized to PowerTrace.eprj3. No pre-test hashes.",
+  "standard_mapping": {
+    "symbol": "STM32G030C8T6.1",
+    "pin_count": 48,
+    "pin": {
+      "number": "12",
+      "name": "PA1",
+      "x": 720,
+      "y": 650
+    }
+  },
+  "editor_mapping": {
+    "symbol": "STM32G030C8T6.1",
+    "pin_count": 48,
+    "pin": {
+      "number": "12",
+      "name": "PA1",
+      "x": 720,
+      "y": 650
+    }
+  },
+  "standard_sha256": {
+    "panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+    "pcb/PCB1.epcb2": "4d1a071f1b3688780c4c7310d47d75a2aa08c77dd3e1314cc4b7fda7b8b9484b",
+    "PowerTrace.eprj3": "83100322db0dcabbb63ad24f9b6165b79a7b1ec218ce31719d9917f2cc45caf5",
+    "sch/Schematic1/P1.esch2": "82d3db0f25742b2d13e941873e84c727b6df8e1546cd28c0458e0d1dbda498ae",
+    "sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+  },
+  "editor_sha256": {
+    "panel/Panel1.epan2": "adb6c733f5f23c03bd4ae45337edf2a671e2ba0e8e71bd68dcf46dabc4a99c11",
+    "pcb/PCB1.epcb2": "9428ab70ba619f5bf26bed7954ecd8486e19051849c1d6ea9d32236672691f28",
+    "PowerTrace.eprj3": "5bd8019ed8d4703bda776f2b74e5a9be286394575dfc882545dfaa6417388af4",
+    "sch/Schematic1/P1.esch2": "b36aeb27a6eb9f993f56bd44d35ed3046686ace3fda2efa258da6c598316f410",
+    "sch/Schematic1/Schematic1.ecfg": "f63d375e78936c7cc3008d77e1de9e9ea649e0781b0c51133c438b7202819a78"
+  }
+}
