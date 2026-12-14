@@ -6,7 +6,9 @@
 
 > 舵机启动时开发板偶尔复位。能不能做个小盒子，把复位前后的 5 V 电压留下来？
 
-PowerTrace 把这类愿望拆成一块独立供电的 STM32 记录板和一块可重复触发的测试源。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路，保留旧布局与布线。主板使用 USB-C 供电和串口，FaultBox 使用独立 USB-C 供电。两块板都不需要电池。
+PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。主机与测试源各用一颗 STM32。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路。分板版本各自供电，合板版本共用一个 USB-C。
+
+**Rev D 合板**　[接线、烧录与三档万用表核对](RevD/README.md) · [导入嘉立创 EDA](RevD/hardware/PowerTrace-D.epro) · [顶面布线](RevD/docs/PowerTrace-D-top-copper.png) · [单板制造包](RevD/fabrication/PowerTrace-D/)。56 × 56 mm，59 个器件全部从顶面装配。外测前拔掉 J6 的两只跳帽并断开 J9。
 
 **Rev C 主用固件**　[STM32CubeMX + Keil 5 + HAL 两板工程](RevC/STM32/README.md) · [主机 HEX](RevC/STM32/Images/PowerTraceC.hex) · [测试源 HEX](RevC/STM32/Images/FaultBoxC.hex)。两份工程均已在 µVision 中复编译，原版固件、设计文件及生成用例仍保留。
 
