@@ -51,12 +51,12 @@ def verify():
         archive = io.BytesIO(data)
     else:
         archive = io.BytesIO(subprocess.check_output(
-            ['git', 'archive', '--format=zip', info['commit'], 'RevE', 'RevC', 'RevD', 'studio'], cwd=HERE))
+            ['git', 'archive', '--format=zip', info['commit'], 'RevE', 'RevC', 'RevD', 'studio'], cwd=HERE.parents[2]))
     with zipfile.ZipFile(archive) as z:
         if len(sys.argv) == 2:
             check(z.read('SHA256SUMS') == manifest, 'ZIP manifest')
         for p, h in files.items():
-            data = z.read(p) if p in z.namelist() else (PRIOR / p).read_bytes()
+            data = z.read(p) if '/' in p or len(sys.argv) == 2 else (PRIOR / p).read_bytes()
             check(sha(data) == h, p)
         stored = json.loads(z.read('RevE/fabrication/PowerTrace-E/verification.json'))
     raw = (HERE / 'native-raw.json').read_bytes()
