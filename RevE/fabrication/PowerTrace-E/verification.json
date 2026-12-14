@@ -1,0 +1,107 @@
+{
+  "epro": {
+    "file": "RevE/hardware/PowerTrace-E.epro",
+    "bytes": 141932,
+    "entries": 62,
+    "crc": "OK",
+    "sha256": "92c2d4a83971599277e5cc774f94555d923d746adae283d312d067d2ca00478c"
+  },
+  "filled": 1,
+  "mismatches": 0,
+  "board": "PowerTrace-E",
+  "size_mm": [
+    47,
+    49
+  ],
+  "components": 59,
+  "pads": 242,
+  "schematic": [],
+  "overlaps": [],
+  "drc": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1797252409356,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "ratlines": 0,
+  "format": {
+    "P1.esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "P2.esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "PCB1.epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "gerber_layers": [
+    "DRL",
+    "GBL",
+    "GBO",
+    "GBS",
+    "GDD",
+    "GDL",
+    "GKO",
+    "GTL",
+    "GTO",
+    "GTP",
+    "GTS",
+    "json"
+  ],
+  "sha256": {
+    "BOM.csv": "09363aca869e9ef1c7b4b9fb1fe1380a9ecaa08426943383ded2483f70728a1a",
+    "CPL.csv": "9241f0ab3dcd52da87b880905996c87136f01ce486a740e8a61c2ee6bcd01002",
+    "Gerber.zip": "1a988d1d9e9c9abea32efba00226460389dca55ca7b8c540de1cc829839ea7a6"
+  }
+}

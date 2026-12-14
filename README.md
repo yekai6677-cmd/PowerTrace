@@ -8,6 +8,8 @@
 
 PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。主机与测试源各用一颗 STM32。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路。分板版本各自供电，合板版本共用一个 USB-C。
 
+**Rev E 紧凑合板**　[工程与装配说明](RevE/README.md) · [同尺度打印对比](RevE/docs/Size-DE.pdf) · [可编辑工程](RevE/hardware/PowerTrace-E.epro) · [制造文件](RevE/fabrication/PowerTrace-E/)。重新布局 55 件，缩至 47 × 49 mm，板框面积减少 26.6%。原理图、BOM、针序和固件不变。
+
 **Rev D 合板**　[接线、烧录与三档万用表核对](RevD/README.md) · [导入嘉立创 EDA](RevD/hardware/PowerTrace-D.epro) · [顶面布线](RevD/docs/PowerTrace-D-top-copper.png) · [单板制造包](RevD/fabrication/PowerTrace-D/)。56 × 56 mm，59 个器件全部从顶面装配。外测前拔掉 J6 的两只跳帽并断开 J9。
 
 **Rev C 主用固件**　[STM32CubeMX + Keil 5 + HAL 两板工程](RevC/STM32/README.md) · [主机 HEX](RevC/STM32/Images/PowerTraceC.hex) · [测试源 HEX](RevC/STM32/Images/FaultBoxC.hex)。两份工程均已在 µVision 中复编译，原版固件、设计文件及生成用例仍保留。
