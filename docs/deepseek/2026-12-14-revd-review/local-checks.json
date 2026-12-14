@@ -1,0 +1,22 @@
+{
+  "origin": "Codex offline checks in a temporary Git archive. No EDA invocation or hardware measurements.",
+  "commit": "6e3f0fbd0323669283328d7256532f9746b600dc",
+  "setup_note": "First partial archive lacked studio.trace. Retried with RevC, RevD and studio from the same commit.",
+  "checks": [
+    {
+      "script": "RevD/tools/verify.py",
+      "exit_code": 0,
+      "output": "PowerTrace-D 59 components, 242 pads, hashes and saved PCB OK"
+    },
+    {
+      "script": "RevD/tools/test_three_levels.py",
+      "exit_code": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.029s\n\nOK"
+    },
+    {
+      "script": "RevC/STM32/verify.py",
+      "exit_code": 0,
+      "output": "PowerTraceC BIN 26232 RAM 6528 bytes SHA256 10c7c1380b750cf2e82a360fa62b3ad223a48a40539ffd461f9a6e7c6459739e pads OK\nFaultBoxC BIN 5184 RAM 1416 bytes SHA256 bad57f03367b0b57d4579b017a0ab4452d2c1a6d314eb0d21d666255d816cc23 pads OK"
+    }
+  ]
+}
