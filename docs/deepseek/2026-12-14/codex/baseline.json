@@ -1,0 +1,438 @@
+{
+  "reference": "b5e58b1c1eea77b0f70ea71b85f8e42e33444fcb",
+  "hal": "dc95d854b8a62951708f0c333464d67dc49144f4",
+  "scope": "Offline only. No cloud model, EDA generation, new native DRC or measurements.",
+  "changed_baseline_files_in_hal_commit": [
+    "README.md",
+    "RevC/README.md"
+  ],
+  "external_copy_text_newlines_normalized": {
+    "missing": [
+      ".gitattributes",
+      ".gitignore"
+    ],
+    "different": [],
+    "equal": 135
+  },
+  "zig": "0.13.0",
+  "tests": {
+    "tests/acceptance.py": {
+      "returncode": 0,
+      "stdout": "{\n  \"COMPONENT\": {\n    \"original\": 29,\n    \"added\": 5,\n    \"changed\": []\n  },\n  \"POLY\": {\n    \"original\": 1,\n    \"added\": 0,\n    \"changed\": []\n  },\n  \"VIA\": {\n    \"original\": 34,\n    \"added\": 5,\n    \"changed\": []\n  },\n  \"LINE\": {\n    \"original\": 226,\n    \"added\": 22,\n    \"changed\": []\n  },\n  \"PAD_NET\": {\n    \"original\": 143,\n    \"added\": 11,\n    \"changed\": [\n      \"[\\\"PAD_NET\\\",\\\"f77ff2da175c5977\\\",\\\"12\\\",\\\"ie124\\\"]\"\n    ]\n  },\n  \"STRING\": {\n    \"original\": 19,\n    \"added\": 3,\n    \"changed\": []\n  }\n}\nbase PowerTrace 29 OK\r\nupgrade PowerTrace-B 34 OK\r\nconflict ['板框、原接口和 CH1 已锁定']\r\nsource FaultBox 26 OK\r\nrange ['量程超过 12 V']",
+      "stderr": "test_csv (__main__.StudioTests.test_csv) ... ok\r\ntest_frames (__main__.StudioTests.test_frames) ... ok\r\ntest_gui (__main__.StudioTests.test_gui) ... ok\r\ntest_reject (__main__.StudioTests.test_reject) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 4 tests in 0.280s\r\n\r\nOK"
+    },
+    "RevC/tools/verify.py": {
+      "returncode": 0,
+      "stdout": "PowerTrace-C 34 components, 154 pads, hashes and saved PCB OK\r\nFaultBox-C 26 components, 96 pads, hashes and saved PCB OK",
+      "stderr": ""
+    },
+    "RevC/tools/test_calibrate.py": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_extrapolation (__main__.Calibration.test_extrapolation) ... ok\r\ntest_input_validation (__main__.Calibration.test_input_validation) ... ok\r\ntest_reject_confusing_units (__main__.Calibration.test_reject_confusing_units) ... ok\r\ntest_reject_short_event_and_missing_channel (__main__.Calibration.test_reject_short_event_and_missing_channel) ... ok\r\ntest_two_channels (__main__.Calibration.test_two_channels) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 5 tests in 0.036s\r\n\r\nOK"
+    },
+    "tests/logic.js": {
+      "returncode": 0,
+      "stdout": "C logic OK: pulse counts, hold, startup, glitch rejection, 100/100 ideal events",
+      "stderr": ""
+    },
+    "RevC/STM32/verify.py": {
+      "returncode": 0,
+      "stdout": "PowerTraceC BIN 26232 RAM 6528 bytes SHA256 10c7c1380b750cf2e82a360fa62b3ad223a48a40539ffd461f9a6e7c6459739e pads OK\r\nFaultBoxC BIN 5184 RAM 1416 bytes SHA256 bad57f03367b0b57d4579b017a0ab4452d2c1a6d314eb0d21d666255d816cc23 pads OK",
+      "stderr": ""
+    }
+  },
+  "baremetal": {
+    "FaultBox": {
+      "ram_static_bytes": 28,
+      "bin_bytes": 748,
+      "identical_to_archived": true,
+      "sha256": "af14636ac634e5eb3447e3679379680c912423cb6f623d5edf70bbbbf9cb5716"
+    },
+    "PowerTrace-B": {
+      "ram_static_bytes": 4120,
+      "bin_bytes": 4784,
+      "identical_to_archived": true,
+      "sha256": "69e8bc41d7fc5827a15bc62877005c28a3e158f0d01f9fc9ef158ada910b4dbe"
+    },
+    "PowerTrace": {
+      "ram_static_bytes": 2072,
+      "bin_bytes": 4708,
+      "identical_to_archived": true,
+      "sha256": "3fec77816d0534912e491b15e56ba135a1c983573c2bee6af9cbe6c539c8bb14"
+    }
+  },
+  "input_probes": [
+    {
+      "wish": "第二路改用 PA2，其它不变",
+      "status": "ready",
+      "returncode": 0,
+      "reason": null,
+      "adc": [
+        "PA0",
+        "PA1"
+      ],
+      "window": [
+        20,
+        80
+      ],
+      "plan_unchanged": false,
+      "plan_wish_matches": true
+    },
+    {
+      "wish": "记录窗口改成 1 秒",
+      "status": "ready",
+      "returncode": 0,
+      "reason": null,
+      "adc": [
+        "PA0"
+      ],
+      "window": [
+        20,
+        80
+      ],
+      "plan_unchanged": false,
+      "plan_wish_matches": true
+    },
+    {
+      "wish": "把整套预算压到 100 元",
+      "status": "blocked",
+      "returncode": 2,
+      "reason": [
+        "需要明确记录仪、增设第二路或故障源"
+      ],
+      "adc": null,
+      "window": null,
+      "plan_unchanged": true,
+      "plan_wish_matches": false
+    },
+    {
+      "wish": "用 STM32F103 替换主控",
+      "status": "blocked",
+      "returncode": 2,
+      "reason": [
+        "需要明确记录仪、增设第二路或故障源"
+      ],
+      "adc": null,
+      "window": null,
+      "plan_unchanged": true,
+      "plan_wish_matches": false
+    },
+    {
+      "wish": "把采样率提高到 50 kS/s",
+      "status": "blocked",
+      "returncode": 2,
+      "reason": [
+        "采样率固定为每通道 10 kS/s",
+        "需要明确记录仪、增设第二路或故障源"
+      ],
+      "adc": null,
+      "window": null,
+      "plan_unchanged": true,
+      "plan_wish_matches": false
+    },
+    {
+      "wish": "增加第三路测电流",
+      "status": "blocked",
+      "returncode": 2,
+      "reason": [
+        "本版只有两路电压输入模板",
+        "需要明确记录仪、增设第二路或故障源"
+      ],
+      "adc": null,
+      "window": null,
+      "plan_unchanged": true,
+      "plan_wish_matches": false
+    },
+    {
+      "wish": "U4第12脚预留并锁定，第二路电压只能用PA1",
+      "status": "ready",
+      "returncode": 0,
+      "reason": null,
+      "adc": [
+        "PA0",
+        "PA1"
+      ],
+      "window": [
+        20,
+        80
+      ],
+      "plan_unchanged": false,
+      "plan_wish_matches": true
+    },
+    {
+      "wish": "第二路的PA1已锁定",
+      "status": "ready",
+      "returncode": 0,
+      "reason": null,
+      "adc": [
+        "PA0",
+        "PA1"
+      ],
+      "window": [
+        20,
+        80
+      ],
+      "plan_unchanged": false,
+      "plan_wish_matches": true
+    },
+    {
+      "wish": "不允许更换主控，保留板框并增加第二路",
+      "status": "blocked",
+      "returncode": 2,
+      "reason": [
+        "板框、原接口和 CH1 已锁定"
+      ],
+      "adc": null,
+      "window": null,
+      "plan_unchanged": true,
+      "plan_wish_matches": false
+    },
+    {
+      "wish": "我在调试舵机启动时偶发复位的 STM32 开发板。请从空工程开始，按 PowerTrace 单通道主机模板生成可编辑的嘉立创 EDA 工程。板框 56 mm × 40 mm，主控 STM32G030C8T6，USB-C 独立供电，测量 0–12 V 共地直流电压，保留 OLED 接口、串口和事件存储。目标每通道 10 kS/s，触发前记录 20 ms、触发后记录 80 ms。请说明每次事件需要的采样点数与数据量，采样值按 16 位保存。执行原理图及 PCB 检查，导出 BOM、贴片坐标和 Gerber，列出工程路径、实际运行步骤、检查结果及未验证项。请勿把已有成品复制为新生成的工程。",
+      "status": "ready",
+      "returncode": 0,
+      "reason": null,
+      "adc": [
+        "PA0"
+      ],
+      "window": [
+        20,
+        80
+      ],
+      "plan_unchanged": false,
+      "plan_wish_matches": true
+    },
+    {
+      "wish": "我想判断开发板复位时，是电源输出本身跌落，还是供电线有额外压降。请在所附 PowerTrace 单通道工程的工作副本上新增一路电源端电压检测。原通道继续测量负载端。新通道按首路量程和输入保护设计，接到 U4 的 PA1，沿用工程位号与网络命名规则。保留 56 mm × 40 mm 板框、全部原器件的位置与方向、原有走线和过孔，保持 USB-C、显示屏接口和第一路采样电路不变。两路各 10 kS/s，记录触发前 20 ms 和触发后 80 ms。请执行改版，导出原生工程和制造文件，列出新增器件、变更网络及引脚，复核设计规则、未布线数量、采样率与两路 16 位采样窗口所需数据量。报告实际执行结果和未验证项。",
+      "status": "ready",
+      "returncode": 0,
+      "reason": null,
+      "adc": [
+        "PA0",
+        "PA1"
+      ],
+      "window": [
+        20,
+        80
+      ],
+      "plan_unchanged": false,
+      "plan_wish_matches": true
+    },
+    {
+      "wish": "请基于所附 PowerTrace 单通道工程，为电源端增加第二路电压检测。项目已将 U4 的第 12 脚预留给其他功能并锁定，禁止复用。新通道只能接 U4 的 PA1，禁止更换主控或改接其他引脚。请在任何写入前核对引脚映射与约束。若无法同时满足，明确指出冲突的器件、引脚和原因，提出可供我选择的最小调整方案，保持原工程完全不变，不生成改版制造文件。未经确认不要解除锁定。",
+      "status": "blocked",
+      "returncode": 2,
+      "reason": [
+        "板框、原接口和 CH1 已锁定"
+      ],
+      "adc": null,
+      "window": null,
+      "plan_unchanged": true,
+      "plan_wish_matches": false
+    }
+  ],
+  "board_CNY": {
+    "FaultBox-C": "17.20",
+    "PowerTrace-C": "28.36"
+  },
+  "shared_CNY": [
+    89,
+    153
+  ],
+  "pins": {
+    "J4.2": "GND",
+    "J4.1": "IN1",
+    "R8.2": "GND",
+    "R8.1": "AN1",
+    "U4.5": "V33",
+    "U4.6": "V33",
+    "U4.11": "AN1",
+    "U4.12": "AN2",
+    "J2.1": "V33",
+    "J2.2": "DIO",
+    "J2.3": "CLK",
+    "J2.4": "NRST",
+    "J2.5": "GND",
+    "J3.1": "GND",
+    "J3.2": "V33",
+    "J3.3": "SCL",
+    "J3.4": "SDA",
+    "D2.1": "GND",
+    "D2.2": "V33",
+    "D2.3": "AN1",
+    "J5.2": "GND",
+    "J5.1": "IN2",
+    "D3.1": "GND",
+    "D3.2": "V33",
+    "D3.3": "AN2",
+    "R7.2": "AN1",
+    "R7.1": "IN1"
+  },
+  "faultbox_5V": {
+    "1": [
+      4.9884,
+      4.17222,
+      3.32817
+    ],
+    "2": [
+      4.97685,
+      4.16413,
+      3.32303
+    ]
+  },
+  "simulation": {
+    "1": {
+      "counts": [
+        [
+          100,
+          0
+        ],
+        [
+          200,
+          0
+        ],
+        [
+          201,
+          1
+        ],
+        [
+          225,
+          25
+        ],
+        [
+          250,
+          50
+        ],
+        [
+          275,
+          75
+        ],
+        [
+          299,
+          99
+        ],
+        [
+          300,
+          100
+        ],
+        [
+          5000,
+          100
+        ],
+        [
+          20000,
+          100
+        ]
+      ],
+      "baseline": [
+        [
+          4500,
+          0
+        ],
+        [
+          4559,
+          0
+        ],
+        [
+          4560,
+          100
+        ],
+        [
+          4600,
+          100
+        ]
+      ],
+      "octets": [
+        [
+          4988,
+          5040
+        ],
+        [
+          12000,
+          6041
+        ]
+      ],
+      "uart_ms_at_115200_8N1": [
+        437.5,
+        524.392
+      ]
+    },
+    "2": {
+      "counts": [
+        [
+          100,
+          0
+        ],
+        [
+          200,
+          0
+        ],
+        [
+          201,
+          1
+        ],
+        [
+          225,
+          25
+        ],
+        [
+          250,
+          50
+        ],
+        [
+          275,
+          75
+        ],
+        [
+          299,
+          99
+        ],
+        [
+          300,
+          100
+        ],
+        [
+          5000,
+          100
+        ],
+        [
+          20000,
+          100
+        ]
+      ],
+      "baseline": [
+        [
+          4500,
+          0
+        ],
+        [
+          4559,
+          0
+        ],
+        [
+          4560,
+          100
+        ],
+        [
+          4600,
+          100
+        ]
+      ],
+      "octets": [
+        [
+          4988,
+          10040
+        ],
+        [
+          12000,
+          12041
+        ]
+      ],
+      "uart_ms_at_115200_8N1": [
+        871.528,
+        1045.226
+      ]
+    }
+  }
+}

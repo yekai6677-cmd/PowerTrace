@@ -2,6 +2,8 @@
 
 #嘉立创EDA AI生态热身赛
 
+[DeepSeek-V4.1-Flash 开发记录与软件实测](docs/deepseek/README.md) · [调用时间线](docs/deepseek/2026-12-14/workbuddy/events.json) · [本地复核脚本](docs/deepseek/2026-12-14/verify.py)
+
 > 舵机启动时开发板偶尔复位。能不能做个小盒子，把复位前后的 5 V 电压留下来？
 
 PowerTrace 把这类愿望拆成一块独立供电的 STM32 记录板和一块可重复触发的测试源。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路，保留旧布局与布线。主板使用 USB-C 供电和串口，FaultBox 使用独立 USB-C 供电。两块板都不需要电池。

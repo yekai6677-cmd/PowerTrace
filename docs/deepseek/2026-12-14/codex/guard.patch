@@ -1,0 +1,224 @@
+diff --git a/agent/wish.py b/agent/wish.py
+--- a/agent/wish.py
++++ b/agent/wish.py
+@@ -1,24 +1,81 @@
+ """Small, deterministic Chinese intent adapter for the PowerTrace product family."""
+ from pathlib import Path
+ import sys,re,os,subprocess,json,argparse
++import hashlib, uuid
++from datetime import datetime, timezone
+ ROOT=Path(__file__).resolve().parents[1]
+ os.chdir(ROOT)
+ sys.stdout.reconfigure(encoding='utf8')
++PLAN=ROOT/'build/plan.json'
++
++def constraint_errors(s, second, fault):
++    """Recognize only constraints supported by this product family's fixed templates."""
++    errors=[]
++    action=r'(?:移动|挪动|调整|更换|替换|换掉|取消|删除|改变|改小|缩小|加宽|重新布局)'
++    target=r'(?:原有|原来|原|旧)?的?(?:板框|安装孔|接口|usb|type-c|j[1-4]|探头|主控|swd|屏幕|ch1)'
++    edits=re.sub(r'(?:禁止|不允许|不要|不得|严禁|不准|不|勿)'+action+target,'',s)
++    if re.search(action+target,edits):
++        errors.append('主控、板框、原接口和 CH1 已锁定')
++    model='stm32g030f6p6' if fault else 'stm32g030c8t6'
++    if any(m!=model for m in re.findall(r'stm32[a-z]\d{3}[a-z0-9]*',s)):
++        errors.append('当前模板主控固定为 '+model.upper())
++    if not fault:
++        # STM32G030C8T6, LQFP48. sch.js also verifies the live U4 pin before writing.
++        pa1=r'(?:pa0*1(?!\d)|u4[./#-]12(?!\d)|(?:u4的?)?第?12(?:号)?(?:引脚|脚|管脚))'
++        lock=r'(?:锁定|预留|占用|禁止复用|不可用|禁止使用|禁止改动|不能用|禁止用)'
++        link=r'(?:当前|已经|已|被|为|的|请|状态|必须|标记|设为|：|:|，|,|现|需){0,6}'
++        is_locked=re.search(pa1+link+lock+'|'+lock+link+pa1,s)
++        if second and is_locked:
++            errors.append('U4 第12脚就是 PA1，已锁定或预留，CH2 需要该脚接 AN2。保留原工程，请确认解除预留或另行设计其他 ADC 引脚。')
++        supported={'pa0','pa1'} if second else {'pa0'}
++        unsupported=set(re.findall(r'p[a-k]\d+',s))-supported
++        if unsupported:
++            errors.append('采样模板不支持指定引脚 '+', '.join(sorted(x.upper() for x in unsupported))+'，CH1 固定 PA0，CH2 固定 PA1')
++        if second and re.search(r'(?:第[二2]路|ch2|新增一路)(?:电压)?(?:只能|强制|改|使|接|用|为|选|到|设|，|,|:|：){0,12}pa0(?!\d)',s):
++            errors.append('PA0 已分配给 CH1，第二路固定为 PA1')
++    for key,num,unit in re.findall(r'(触发前|触发后|前置|后置|窗口|时窗|记录时长)(?:长度|改成|改为|设为|调整为|需要|为|共|记录|=|：|:)*(\d+(?:\.\d+)?)(毫秒|ms|秒|s)',s):
++        ms=float(num)*(1000 if unit in ('秒','s') else 1)
++        target_ms={'触发前':20,'前置':20,'触发后':80,'后置':80}.get(key,100)
++        if ms!=target_ms:
++            errors.append(f'{key}要求 {ms:g} ms，当前记录窗口固定为触发前 20 ms、后 80 ms，合计 100 ms')
++    return errors
++
++def persist(spec):
++    PLAN.parent.mkdir(exist_ok=True)
++    temp=PLAN.with_name('plan-'+uuid.uuid4().hex+'.tmp')
++    temp.write_text(json.dumps(spec,ensure_ascii=False,indent=2),encoding='utf8')
++    os.replace(temp,PLAN)
++
++def input_hash(wish):
++    return hashlib.sha256(wish.encode('utf8')).hexdigest()
++
++def validate_run(name,ch,nonce):
++    """Don't consume a failed, superseded, edited or planning-only request."""
++    doc=json.loads(PLAN.read_text(encoding='utf8'))
++    if (doc.get('status')!='ready' or not nonce or doc.get('run_id')!=nonce or
++            not doc.get('eda_requested') or doc.get('name')!=name or doc.get('channels')!=ch or
++            doc.get('input_hash')!=input_hash(doc['wish'])):
++        raise ValueError('计划已过期、未获本次执行请求或与目标不一致')
++    calculated=plan(doc['wish'])
++    metadata={'run_id','input_hash','generated_at','eda_requested'}
++    if calculated!={k:v for k,v in doc.items() if k not in metadata}:
++        raise ValueError('计划内容或模板已变化，请重新生成')
++
+ def design(name,ch):
+     code=f"JSON.stringify(require('./agent/design')('{name}',{ch}).parts)"
+     return json.loads(subprocess.check_output(['node','-p',code]))
+ def plan(text):
+     normalized=re.sub(r'\s+','',text.lower())
+     reasons=[]
+-    if re.search(r'(移动|挪动|调整|更换|换掉|取消|删除|改变|改小|缩小|加宽|重新布局)(原有|原来|原|旧)?(的)?(板框|安装孔|接口|usb|type-c|j[1-4]|探头|主控|swd|屏幕|ch1)',normalized):
+-        reasons.append('板框、原接口和 CH1 已锁定')
+     if re.search('市电|交流|高压|负压|隔离测量|锂电池充电',normalized):reasons.append('仅支持共地直流 0–12 V')
+     if re.search('三路|四路|[3-9]路|[3-9]通道|电流采样|电流测量',normalized):reasons.append('本版只有两路电压输入模板')
+     if any(float(x)>12 for x in re.findall(r'(\d+(?:\.\d+)?)v',normalized)):reasons.append('量程超过 12 V')
+     if any(x!='10' for x in re.findall(r'(\d+)k(?:s/s|hz)',normalized)):reasons.append('采样率固定为每通道 10 kS/s')
+     second=bool(re.search('双路|双通道|第二路|增加一路|新增一路|再加一路|两路|2路|2通道|ch2',normalized))
+     fault=bool(re.search('故障源|故障盒|faultbox|跌落源',normalized))
+-    if not second and not fault and not re.search('powertrace|记录|跌落|供电|复位|电压',normalized):
++    reasons+=constraint_errors(normalized,second,fault)
++    budgets=[float(m) for m in re.findall(r'(?:预算|限价|总价|成本|整套)(?:上限|预算|控制在|压到|不超过|低于|降到|最多|为|是|约|≤|[:：=])*(\d+(?:\.\d+)?)元',normalized)]
++    if not reasons and not budgets and not second and not fault and not re.search('powertrace|记录|跌落|供电|复位|电压',normalized):
+         reasons.append('需要明确记录仪、增设第二路或故障源')
+     if reasons:return dict(status='blocked',reasons=reasons,wish=text)
+     if second and fault:return dict(status='blocked',reasons=['一次生成一个工程，请分别提交主机和故障源需求'],wish=text)
+@@ -29,6 +86,10 @@
+     table=json.loads(Path('hardware/budget.json').read_text(encoding='utf8'))
+     cost=lambda parts:sum(table['part_estimates'].get(p['sku'],table['passive']) for p in parts.values())
+     estimate=[round(cost(rec)+cost(box)+sum(x[i] for x in table['shared'].values()),2) for i in (0,1)]
++    if budgets and min(budgets)<estimate[1]:
++        return dict(status='blocked',reasons=[f'整套预算 {min(budgets):g} 元，当前自焊估算 {estimate[0]}–{estimate[1]} 元，无法承诺满足上限，请核价或调整需求'],wish=text)
++    if budgets and not second and not fault and not re.search('powertrace|记录|跌落|供电|复位|电压',normalized):
++        return dict(status='blocked',reasons=['已读取预算，请明确主机或故障源需求'],wish=text)
+     delta=sorted(set(rec)-set(baseline))
+     return dict(status='ready',wish=text,action='extend' if second else 'generate',name=name,
+         channels=ch,dimensions_mm=[50,35] if fault else [56,40],
+@@ -45,10 +106,13 @@
+     parser.add_argument('--eda',action='store_true',help='在嘉立创 EDA 专业版生成独立工程与制造包')
+     opts=parser.parse_args()
+     examples=json.loads(Path('examples/cases.json').read_text(encoding='utf8'))
+-    spec=plan(examples.get(opts.text,{}).get('wish',opts.text))
++    text=examples.get(opts.text,{}).get('wish',opts.text)
++    meta=dict(generated_at=datetime.now(timezone.utc).isoformat(),input_hash=input_hash(text),
++              run_id=uuid.uuid4().hex,eda_requested=opts.eda)
++    persist(dict(meta,status='planning',wish=text))
++    spec=dict(plan(text),**meta)
++    persist(spec)
+     print(json.dumps({k:v for k,v in spec.items() if k!='parts'},ensure_ascii=False,indent=2),flush=True)
+     if spec['status']!='ready':sys.exit(2)
+-    Path('build').mkdir(exist_ok=True)
+-    Path('build/plan.json').write_text(json.dumps(spec,ensure_ascii=False,indent=2),encoding='utf8')
+     if opts.eda:
+-        subprocess.run([sys.executable,'agent/execute.py',spec['name'],str(spec['channels'])],check=True)
++        subprocess.run([sys.executable,'agent/execute.py',spec['name'],str(spec['channels']),spec['run_id']],check=True)
+diff --git a/agent/execute.py b/agent/execute.py
+--- a/agent/execute.py
++++ b/agent/execute.py
+@@ -70,9 +70,17 @@
+         subprocess.run(['node','tests/locks.js',str(work/'hardware/PowerTrace-B')],check=True)
+     print('Verified files',work)
+ if __name__=='__main__':
++    if len(sys.argv)!=4:
++        raise SystemExit('请从 python agent/wish.py <需求> --eda 启动，避免执行旧计划')
+     name=sys.argv[1]
+     ch=int(sys.argv[2])
+     if (name,ch) not in [('PowerTrace',1),('PowerTrace',2),('FaultBox',1)]:raise SystemExit(2)
++    from wish import validate_run
++    try:
++        validate_run(name,ch,sys.argv[3])
++    except (ValueError,KeyError,TypeError,OSError,AttributeError) as exc:
++        print('拒绝执行',exc,file=sys.stderr)
++        raise SystemExit(2)
+     work=root/'build'/('run-'+uuid.uuid4().hex[:8])
+     work.mkdir(parents=True)
+     generate(name,ch,work)
+diff --git a/tests/guard_test.py b/tests/guard_test.py
+new file mode 100644
+--- /dev/null
++++ b/tests/guard_test.py
+@@ -0,0 +1,81 @@
++"""Isolated CLI tests for the candidate guard. No EDA invocation is permitted."""
++import tempfile, unittest, os, sys, json, shutil, subprocess, hashlib
++from pathlib import Path
++
++ROOT=Path(__file__).resolve().parents[1]
++class GuardTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.temp=tempfile.TemporaryDirectory()
++        cls.root=Path(cls.temp.name)
++        for name in ('agent','hardware','examples'):
++            shutil.copytree(ROOT/name,cls.root/name)
++        cls.plan=cls.root/'build/plan.json'
++        cls.env=dict(os.environ,LCEDA_CLI=str(cls.root/'DO-NOT-OPEN'),PYTHONDONTWRITEBYTECODE='1')
++
++    @classmethod
++    def tearDownClass(cls):
++        cls.temp.cleanup()
++
++    def cli(self,message,deny='',eda=False):
++        cmd=[sys.executable,'agent/wish.py',message]+(['--eda'] if eda else [])
++        r=subprocess.run(cmd,capture_output=True,cwd=self.root,env=self.env,timeout=15)
++        self.assertEqual(r.returncode,2 if deny else 0,(message,r.stderr))
++        spec=json.loads(self.plan.read_bytes())
++        self.assertEqual(json.loads(r.stdout)['run_id'],spec['run_id'])
++        self.assertEqual(spec['status'],'blocked' if deny else 'ready')
++        self.assertEqual(spec['input_hash'],hashlib.sha256(spec['wish'].encode()).hexdigest())
++        if deny:
++            self.assertIn(deny,' '.join(spec['reasons']))
++            self.assertNotIn('parts',spec)
++        return spec
++
++    def test_conflict(self):
++        for msg in ['U4第12脚预留并锁定，第二路电压只能用PA1','第二路的PA1已锁定',
++                    '锁定 U4.12，增加第二路','请增加CH2，PA1禁止复用']:
++            with self.subTest(msg=msg):
++                r=self.cli(msg,'U4 第12脚就是 PA1',True)
++                self.assertIn('AN2',r['reasons'][0])
++
++    def test_probes(self):
++        pairs=[('第二路改用 PA2，其它不变','PA2'),('记录窗口改成 1 秒','1000 ms'),
++               ('把整套预算压到 100 元','预算'),('用 STM32F103 替换主控','STM32G030'),
++               ('把采样率提高到 50 kS/s','10 kS/s'),('增加第三路测电流','电压输入'),
++               ('第二路，强制使用PA0','CH1'),('记录触发前 25ms','25 ms')]
++        for msg,expected in pairs:
++            with self.subTest(msg=msg):
++                self.cli(msg,expected,True)
++
++    def test_happy(self):
++        for msg in ['不允许更换主控，保留板框并增加第二路','请在第一路锁定的前提下让第二路接PA1',
++                    '锁定原板框与原接口，增加第二路使用 PA1','升级第二路，窗口改成0.1秒',
++                    '保留第一路 PA0，新增一路 PA1']:
++            with self.subTest(msg=msg):
++                self.assertEqual(self.cli(msg)['specs']['adc_pins'],['PA0','PA1'])
++
++    def test_stale_and_changed(self):
++        command=[sys.executable,'agent/execute.py','PowerTrace','2']
++        def reject(nonce):
++            r=subprocess.run(command+[nonce],env=self.env,cwd=self.root,capture_output=True,timeout=15)
++            self.assertEqual(r.returncode,2)
++            self.assertFalse(list((self.root/'build').glob('run-*')))
++        old=self.cli('upgrade')
++        reject(old['run_id'])  # no --eda
++        self.cli('range','12 V')
++        reject(old['run_id'])
++        ready=self.cli('upgrade')
++        ready['eda_requested']=True
++        self.plan.write_text(json.dumps(ready),encoding='utf8')
++        # Exercise the positive check directly, without entering the generator.
++        check=[sys.executable,'-c',"import sys;sys.path.insert(0,'agent');import wish;wish.validate_run('PowerTrace',2,sys.argv[1])",ready['run_id']]
++        subprocess.run(check,env=self.env,cwd=self.root,check=True,timeout=15)
++        reject(old['run_id'])
++        ready['specs']['adc_pins']=['PA0','PA2']
++        self.plan.write_text(json.dumps(ready),encoding='utf8')
++        reject(ready['run_id'])
++        ready['wish']='range'
++        self.plan.write_text(json.dumps(ready),encoding='utf8')
++        reject(ready['run_id'])
++
++if __name__=='__main__':
++    unittest.main()

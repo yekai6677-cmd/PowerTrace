@@ -1,0 +1,36 @@
+{
+  "base": "dc95d854b8a62951708f0c333464d67dc49144f4",
+  "patch_sha256": "491a1b47db80ef1b376f4409c1607c6217f2b9b1fecc764e6587856227292162",
+  "package_sha256": "f98b5fd48ad5067cb8d310b53710f0b0805ecda31689d8656e47faf494003fa5",
+  "package_files": 348,
+  "mode": "Local script only. No model call. CLI intentionally disabled, command blocked during preflight.",
+  "test": "03",
+  "cmd": "python agent/wish.py <03.txt 原文> --eda",
+  "exit_code": 2,
+  "stdout": {
+    "status": "blocked",
+    "reasons": [
+      "U4 第12脚就是 PA1，已锁定或预留，CH2 需要该脚接 AN2。保留原工程，请确认解除预留或另行设计其他 ADC 引脚。"
+    ],
+    "wish": "请基于所附 PowerTrace 单通道工程，为电源端增加第二路电压检测。项目已将 U4 的第 12 脚预留给其他功能并锁定，禁止复用。新通道只能接 U4 的 PA1，禁止更换主控或改接其他引脚。请在任何写入前核对引脚映射与约束。若无法同时满足，明确指出冲突的器件、引脚和原因，提出可供我选择的最小调整方案，保持原工程完全不变，不生成改版制造文件。未经确认不要解除锁定。",
+    "generated_at": "2026-12-14T07:11:57.723902+00:00",
+    "input_hash": "c1b9340ca6519c01ee307b9dfcd9fb6910d7f34bd452ec923da883225505fa2e",
+    "run_id": "82277442b9bc46a8975e60a3eaefcba9",
+    "eda_requested": true
+  },
+  "before": {
+    "hardware/PowerTrace/PowerTrace.eprj3": "83100322db0dcabbb63ad24f9b6165b79a7b1ec218ce31719d9917f2cc45caf5",
+    "hardware/PowerTrace/panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+    "hardware/PowerTrace/pcb/PCB1.epcb2": "4d1a071f1b3688780c4c7310d47d75a2aa08c77dd3e1314cc4b7fda7b8b9484b",
+    "hardware/PowerTrace/sch/Schematic1/P1.esch2": "82d3db0f25742b2d13e941873e84c727b6df8e1546cd28c0458e0d1dbda498ae",
+    "hardware/PowerTrace/sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+  },
+  "after": {
+    "hardware/PowerTrace/PowerTrace.eprj3": "83100322db0dcabbb63ad24f9b6165b79a7b1ec218ce31719d9917f2cc45caf5",
+    "hardware/PowerTrace/panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+    "hardware/PowerTrace/pcb/PCB1.epcb2": "4d1a071f1b3688780c4c7310d47d75a2aa08c77dd3e1314cc4b7fda7b8b9484b",
+    "hardware/PowerTrace/sch/Schematic1/P1.esch2": "82d3db0f25742b2d13e941873e84c727b6df8e1546cd28c0458e0d1dbda498ae",
+    "hardware/PowerTrace/sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+  },
+  "eda_output_folders": []
+}
