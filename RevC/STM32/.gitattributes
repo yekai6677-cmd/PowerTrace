@@ -1,0 +1,7 @@
+*.hex -text
+*.bin binary
+**/Drivers/** -text
+*.uvoptx -text
+*.uvprojx -text
+*.ioc -text
+.mxproject -text

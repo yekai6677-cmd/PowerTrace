@@ -1,0 +1,14 @@
+# Local uVision build artifacts and debugger cache
+*/MDK-ARM/PowerTraceC/
+*/MDK-ARM/FaultBoxC/
+*/MDK-ARM/DebugConfig/
+*/MDK-ARM/RTE/
+*.uvguix.*
+*.uvgui.*
+*.uvprojx.bak
+*.uvoptx.bak
+*.bak
+*.old
+*.tmp
+MXTmpFiles/
+.settings/
