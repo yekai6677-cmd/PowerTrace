@@ -6,6 +6,8 @@
 
 PowerTrace 把这类愿望拆成一块独立供电的 STM32 记录板和一块可重复触发的测试源。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路，保留旧布局与布线。主板使用 USB-C 供电和串口，FaultBox 使用独立 USB-C 供电。两块板都不需要电池。
 
+**双通道 Rev C**　[打开主机和 FaultBox 新工程](RevC/README.md) · [主机布线](RevC/docs/PowerTrace-C-top-copper.png) · [测试源布线](RevC/docs/FaultBox-C-top-copper.png)。本次在 B 版与测试源副本上重新布局、手工布线并引入双通道离线校准。下方原始版本和复现用例仍可独立使用。
+
 **当前进度**　原生可编辑工程、制造包、可编译固件、上位机和五个用例均已提交。嘉立创 EDA 专业版已完成三次生成复跑。尚未打样、烧录或做电气实测。软件回放中的合成数据带有明确标志。
 
 [42 秒演示视频](docs/walkthrough.mp4) · [万用表现场演示与接线](docs/bench.md) · [复现记录](docs/replay.json) · [工程原理与边界](docs/design.md)
@@ -78,4 +80,3 @@ python agent/wish.py source --eda
 - 设计文件通过原生原理图检查、PCB DRC 和飞线检查。软件逻辑测试和串口模拟各有 100 次事件，均未接实物。采样误差、供电稳定性、插拔、实际事件捕获率和装配良率待验证。
 
 [赛事页面](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [试验记录空表](docs/bench-results.csv) · [GitHub 开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/)
-
