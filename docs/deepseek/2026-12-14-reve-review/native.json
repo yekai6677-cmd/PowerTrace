@@ -1,0 +1,100 @@
+{
+  "commit": "2497116a27c78efab2af0876e5fc257e735e6bc9",
+  "start": "2026-12-14T21:09:20.042+08:00",
+  "headless": true,
+  "source_before": {
+    "RevE/hardware/PowerTrace-E/PowerTrace.eprj3": "8625c228750ffa1bc9b3e0c177833a52f6bf23e8c2840ac70073ed1e59c13115",
+    "RevE/hardware/PowerTrace-E/panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+    "RevE/hardware/PowerTrace-E/pcb/PCB1.epcb2": "1a51302149e9dac6ba7794e0cd9299aff54d3c2b3e52cf22b9b9ae7f5e39d012",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/P1.esch2": "661cb72b00a8643c35ceb51a09866eb3e458de1d84b1fba49417679713e3ba17",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/P2.esch2": "437dd349b00e40990d9939dc44775b045e852fc90e1f0d490bd671ab562b03c0",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+  },
+  "copy_before": {
+    "RevE/hardware/PowerTrace-E/PowerTrace.eprj3": "8625c228750ffa1bc9b3e0c177833a52f6bf23e8c2840ac70073ed1e59c13115",
+    "RevE/hardware/PowerTrace-E/panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+    "RevE/hardware/PowerTrace-E/pcb/PCB1.epcb2": "1a51302149e9dac6ba7794e0cd9299aff54d3c2b3e52cf22b9b9ae7f5e39d012",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/P1.esch2": "661cb72b00a8643c35ceb51a09866eb3e458de1d84b1fba49417679713e3ba17",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/P2.esch2": "437dd349b00e40990d9939dc44775b045e852fc90e1f0d490bd671ab562b03c0",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+  },
+  "copy_path_verified": true,
+  "result": {
+    "checks": [
+      {
+        "page": "P1",
+        "consistent": true,
+        "diagnostics": []
+      },
+      {
+        "page": "P2",
+        "consistent": true,
+        "diagnostics": []
+      }
+    ],
+    "drc": {
+      "state": "passed",
+      "totalCount": 0,
+      "failedItems": 0,
+      "violations": [],
+      "checkedAt": 1797253772706,
+      "groups": [
+        {
+          "name": "Clearance Error",
+          "count": 0
+        },
+        {
+          "name": "Clearance Error in the same footprint",
+          "count": 0
+        },
+        {
+          "name": "Physical Error",
+          "count": 0
+        },
+        {
+          "name": "Differential Pair Error",
+          "count": 0
+        },
+        {
+          "name": "Connection Error",
+          "count": 0
+        },
+        {
+          "name": "Netlist Error",
+          "count": 0
+        },
+        {
+          "name": "Panel Interference",
+          "count": 0
+        },
+        {
+          "name": "Creepage Error",
+          "count": 0
+        }
+      ]
+    },
+    "ratlines": {
+      "items": [],
+      "hasMore": false,
+      "total": 0
+    }
+  },
+  "closed": true,
+  "source_after": {
+    "RevE/hardware/PowerTrace-E/PowerTrace.eprj3": "8625c228750ffa1bc9b3e0c177833a52f6bf23e8c2840ac70073ed1e59c13115",
+    "RevE/hardware/PowerTrace-E/panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+    "RevE/hardware/PowerTrace-E/pcb/PCB1.epcb2": "1a51302149e9dac6ba7794e0cd9299aff54d3c2b3e52cf22b9b9ae7f5e39d012",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/P1.esch2": "661cb72b00a8643c35ceb51a09866eb3e458de1d84b1fba49417679713e3ba17",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/P2.esch2": "437dd349b00e40990d9939dc44775b045e852fc90e1f0d490bd671ab562b03c0",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+  },
+  "copy_after": {
+    "RevE/hardware/PowerTrace-E/PowerTrace.eprj3": "8625c228750ffa1bc9b3e0c177833a52f6bf23e8c2840ac70073ed1e59c13115",
+    "RevE/hardware/PowerTrace-E/panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+    "RevE/hardware/PowerTrace-E/pcb/PCB1.epcb2": "1a51302149e9dac6ba7794e0cd9299aff54d3c2b3e52cf22b9b9ae7f5e39d012",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/P1.esch2": "661cb72b00a8643c35ceb51a09866eb3e458de1d84b1fba49417679713e3ba17",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/P2.esch2": "437dd349b00e40990d9939dc44775b045e852fc90e1f0d490bd671ab562b03c0",
+    "RevE/hardware/PowerTrace-E/sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+  },
+  "end": "2026-12-14T21:09:35.867+08:00"
+}

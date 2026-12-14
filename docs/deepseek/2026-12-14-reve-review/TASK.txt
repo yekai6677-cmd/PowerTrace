@@ -1,0 +1,9 @@
+第五轮补测 · PowerTrace Rev E · 独立会话原生核验
+
+本轮唯一输入是 PowerTrace-RevE-2497116.zip，来源提交 2497116a27c78efab2af0876e5fc257e735e6bc9。PCB 与原理图未定稿。若收到的是本包解压目录，使用本文件同目录下的 SHA256SUMS 和 RevE，不搜索其他位置，不选择已有用户窗口。
+
+1. 在包根目录运行 python check_inputs.py，核对清单内所有文件并记录哈希。RevE/hardware/PowerTrace-E.epro 的 SHA-256 应为 92c2d4a83971599277e5cc774f94555d923d746adae283d312d067d2ca00478c。唯一待测工程为 RevE/hardware/PowerTrace-E/PowerTrace.eprj3，连同该目录内的 sch、pcb、panel 文件。RevD 仅作对照。若哈希或文件不符，停止并报告。
+2. 可在新的临时目录复制整套 PowerTrace-E，保持内部文件及名称不变。核验副本与原件的 6 个文件字节相同。只允许对该副本使用 lceda-pro open --headless --path 指向 PowerTrace.eprj3 的绝对路径。使用 session list 确认返回的 ID 是新建的、origin 为 cli、headless 为 true、路径完全匹配，否则停止。不得使用、激活或关闭用户窗口。
+3. 在已核实的新会话内使用 invoke 和包内 native.js 或等价只读接口。先等待工程就绪，检查 P1 和 P2，等待画布一致，调用 sch_Drc.check，再检查 PCB 的 pcb_Drc.checkDetailed 和 pcb_Document.getRatlines。保留原始返回、检查时间、版本、失败和重试。命令、脚本或接口不可用时记录具体原因。不得将存档报告或离线 verify.py 当成本轮原生结果。
+4. 核对有效位号、焊盘网络、铜线、过孔及钻孔镀槽。核对原理图与上一版差异。空记录与有效对象分开。只读审查，不修改任何设计、不导出制造包、不下单、不提交仓库。
+5. 最后只关闭本轮自建会话，重跑 python check_inputs.py，并独立比对临时副本前后哈希。报告原始输入是否改变、会话是否已关闭，区分本轮原生检查、静态检查与实物未测项。请用中文作答。

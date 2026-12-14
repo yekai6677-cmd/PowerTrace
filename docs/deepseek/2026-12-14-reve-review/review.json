@@ -1,0 +1,18 @@
+{
+  "refs_by_page": [
+    34,
+    25
+  ],
+  "distinct_designator_keys": 60,
+  "null_key": true,
+  "components": 59,
+  "pad_nets": 242,
+  "tracks": 389,
+  "vias": 69,
+  "plated_slots_T02": [
+    "X12.45296Y1.68813G85X12.45296Y1.28814",
+    "X12.45296Y6.01806G85X12.45296Y5.31806",
+    "X3.80304Y6.01803G85X3.80304Y5.31804",
+    "X3.80304Y1.68813G85X3.80304Y1.28814"
+  ]
+}
