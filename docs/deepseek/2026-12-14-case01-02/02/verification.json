@@ -1,0 +1,90 @@
+{
+  "board": "PowerTrace-B",
+  "size_mm": [
+    56,
+    40
+  ],
+  "components": 34,
+  "pads": 154,
+  "schematic": [],
+  "overlaps": [],
+  "drc": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1797234256217,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "ratlines": 0,
+  "format": {
+    "P1.esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "PCB1.epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "gerber_layers": [
+    "DRL",
+    "GBL",
+    "GBO",
+    "GBS",
+    "GDD",
+    "GDL",
+    "GKO",
+    "GTL",
+    "GTO",
+    "GTP",
+    "GTS",
+    "json"
+  ],
+  "sha256": {
+    "BOM.csv": "c8c38b2bf64aa687993278014ec1ac5cd7b52bfff0efbc87272f8d56d393e178",
+    "CPL.csv": "71dd58cae8a6e4e0229ab3c9205b132ba612bddbd9d2b90d12a418a5e4a05700",
+    "Gerber.zip": "d57fc8157328495fab05e040006d136c5f3e5ddab0678f75d9c3eb404868a83b"
+  }
+}

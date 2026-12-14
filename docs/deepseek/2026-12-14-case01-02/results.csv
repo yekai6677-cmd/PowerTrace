@@ -1,0 +1,4 @@
+﻿题号,尝试,模型,命令,启动时间,任务时长,结果,运行目录,实际愿望,导出DRC错误,导出未布线,适用范围
+01,1,DeepSeek-V4.1-Flash,python agent/wish.py base --eda,2026-12-14T15:41:57.403+08:00,1m 3s,通过,run-3dace6fc,我的开发板在舵机启动时复位，做一个记录 5 V 供电跌落的 STM32 盒子,0,0,阶段工程，非最终版，仓库短愿望
+02,1,DeepSeek-V4.1-Flash,python agent/wish.py upgrade --eda,2026-12-14T15:43:10.077+08:00,26s,中断 SERVER_SHUTTING_DOWN,run-b6490a7e,保持板框与原接口，增加第二路电压对照电源端和负载端,,,阶段工程，非最终版，仓库短愿望
+02,2,DeepSeek-V4.1-Flash,python agent/wish.py upgrade --eda,2026-12-14T15:43:47.680+08:00,44s,通过,run-1ea5f0c0,保持板框与原接口，增加第二路电压对照电源端和负载端,0,0,阶段工程，非最终版，仓库短愿望

@@ -1,0 +1,67 @@
+{
+  "01": {
+    "run": "run-3dace6fc",
+    "project": {
+      "panel/Panel1.epan2": "b09824f1667cc9425e4f7cefb685ca0b5cc0a66ae71a0f953f51ba5583055585",
+      "pcb/PCB1.epcb2": "677c3ee4aa1816c2361c67222b967a793d5ca659fe074464ab93348063b0c693",
+      "PowerTrace-07e14a2e.eprj3": "5ea99c5c46780ec4d512477eaff897f7f5f4b2187e8d9fccbfb5a2b24188a171",
+      "sch/Schematic1/P1.esch2": "074751081229306ff3bd8d4a2fb59ad62263f53840902b5e7a03b4404f05b757",
+      "sch/Schematic1/Schematic1.ecfg": "ca5c10b0268d308ef980b3f0cff5618f10d3cc3ac4c0060604462de961cf7ca7"
+    },
+    "fabrication": {
+      "BOM.csv": "06ab505a421779ca0e5610966521a8bfa91de9ff8389f0b3b0e2b55b0666074f",
+      "CPL.csv": "3f59601aff774bbc6d4f99ac4afdd63311f83a977831b5a290b10188752f832b",
+      "Gerber.zip": "08ef9e520170a1c5637db0cee24ce6236d0b1612de645f423cc55f51b05e6dfc",
+      "verification.json": "2955a6044b4c6049518bec09bbe9c81fd52b1e6612ba4bd2fa2846041db05c97"
+    },
+    "previews": {
+      "PowerTrace-pcb.png": "cc8265679d922cc325c86bb12f195769c941342a7e80fd2869051753adb9cf88",
+      "PowerTrace-sch.png": "1c83dde5610db97691ec30aec20e847e2b44c8d7da6705a1c35091e682066d15"
+    }
+  },
+  "02": {
+    "run": "run-1ea5f0c0",
+    "project": {
+      "panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+      "pcb/PCB1.epcb2": "d2bc5ec2a2ebc3ebd0f7532c3298822e7daa8e2cdbee35bb69c5e327d3144668",
+      "PowerTrace.eprj3": "393fb878ef058f2fa7bbf67baff3e7ef65fcb0eda8cdef7b73c453c8bc04f9a4",
+      "sch/Schematic1/P1.esch2": "eeb2bb44cae3cc7201106a4be21787508a24312a904b2ef39f9a9732ee136bec",
+      "sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+    },
+    "fabrication": {
+      "BOM.csv": "c8c38b2bf64aa687993278014ec1ac5cd7b52bfff0efbc87272f8d56d393e178",
+      "CPL.csv": "71dd58cae8a6e4e0229ab3c9205b132ba612bddbd9d2b90d12a418a5e4a05700",
+      "Gerber.zip": "d57fc8157328495fab05e040006d136c5f3e5ddab0678f75d9c3eb404868a83b",
+      "verification.json": "b7685aa5442fd95206be18299e7d39145ebd3f726433a4853424458fb6c639f8"
+    },
+    "previews": {
+      "PowerTrace-B-pcb.png": "7755d37c04495797d5f50b69e75f3470831f55620d2dc5ee55c850e34e263c25",
+      "PowerTrace-B-sch.png": "1554f6c90cbee968fc7b65569e910f8049ca405437e80423ae9d8a95ffe24e76"
+    },
+    "source_after": {
+      "panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+      "pcb/PCB1.epcb2": "d2bc5ec2a2ebc3ebd0f7532c3298822e7daa8e2cdbee35bb69c5e327d3144668",
+      "PowerTrace.eprj3": "393fb878ef058f2fa7bbf67baff3e7ef65fcb0eda8cdef7b73c453c8bc04f9a4",
+      "sch/Schematic1/P1.esch2": "eeb2bb44cae3cc7201106a4be21787508a24312a904b2ef39f9a9732ee136bec",
+      "sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+    },
+    "reference": {
+      "panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+      "pcb/PCB1.epcb2": "4d1a071f1b3688780c4c7310d47d75a2aa08c77dd3e1314cc4b7fda7b8b9484b",
+      "PowerTrace.eprj3": "83100322db0dcabbb63ad24f9b6165b79a7b1ec218ce31719d9917f2cc45caf5",
+      "sch/Schematic1/P1.esch2": "82d3db0f25742b2d13e941873e84c727b6df8e1546cd28c0458e0d1dbda498ae",
+      "sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+    }
+  },
+  "interrupted": {
+    "run": "run-b6490a7e",
+    "source_after": {
+      "panel/Panel1.epan2": "fcc64b98da5a3ff4c0b82aef72142bc78e0dca8a6d55c622fec2d847f93a4b67",
+      "pcb/PCB1.epcb2": "1eff7d1433a375dcbb91baef0ffb7fc334c9f881f17e661f85a9645728800a6a",
+      "PowerTrace.eprj3": "7e52649f77e3c76af6bf6335deb7569d56b38c6b47f7f9cef971ee8c6729d5a0",
+      "sch/Schematic1/P1.esch2": "feabd6c6930df5cfcaf681b457d182b91456db9afd7014fba10701733bcf3966",
+      "sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+    },
+    "fabrication_exists": false
+  }
+}

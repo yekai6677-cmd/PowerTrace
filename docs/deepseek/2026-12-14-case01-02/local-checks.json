@@ -1,0 +1,17 @@
+{
+  "reference": "9ff5ff7d9d09cd611fab08aba0965fca43b437c9",
+  "inputs": "Temporary archive. Both fabrication folders and PowerTrace-B hardware replaced by fresh run outputs. PowerTrace hardware remains the repository input for identity checks.",
+  "zig": "0.13.0",
+  "node": "v24.24.0",
+  "python": "3.15.0",
+  "tests/acceptance.py": {
+    "exit_code": 0,
+    "stdout": "{\n  \"COMPONENT\": {\n    \"original\": 29,\n    \"added\": 5,\n    \"changed\": []\n  },\n  \"POLY\": {\n    \"original\": 1,\n    \"added\": 0,\n    \"changed\": []\n  },\n  \"VIA\": {\n    \"original\": 34,\n    \"added\": 5,\n    \"changed\": []\n  },\n  \"LINE\": {\n    \"original\": 226,\n    \"added\": 22,\n    \"changed\": []\n  },\n  \"PAD_NET\": {\n    \"original\": 143,\n    \"added\": 11,\n    \"changed\": [\n      \"[\\\"PAD_NET\\\",\\\"f77ff2da175c5977\\\",\\\"12\\\",\\\"ie124\\\"]\"\n    ]\n  },\n  \"STRING\": {\n    \"original\": 19,\n    \"added\": 3,\n    \"changed\": []\n  }\n}\nbase PowerTrace 29 OK\r\nupgrade PowerTrace-B 34 OK\r\nconflict ['板框、原接口和 CH1 已锁定']\r\nsource FaultBox 26 OK\r\nrange ['量程超过 12 V']\r\n",
+    "stderr": "test_csv (__main__.StudioTests.test_csv) ... ok\r\ntest_frames (__main__.StudioTests.test_frames) ... ok\r\ntest_gui (__main__.StudioTests.test_gui) ... ok\r\ntest_reject (__main__.StudioTests.test_reject) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 4 tests in 0.283s\r\n\r\nOK\r\n"
+  },
+  "tests/logic.js": {
+    "exit_code": 0,
+    "stdout": "C logic OK: pulse counts, hold, startup, glitch rejection, 100/100 ideal events\n",
+    "stderr": ""
+  }
+}
