@@ -1,0 +1,99 @@
+{
+  "epro": {
+    "file": "RevC/hardware/FaultBox-C.epro",
+    "bytes": 85173,
+    "entries": 48,
+    "crc": "OK",
+    "sha256": "5fdb987b7cd21d290d388a63ce7e81b0509f90bb780f77867e014c00f534b281"
+  },
+  "filled": 1,
+  "mismatches": 0,
+  "board": "FaultBox-C",
+  "size_mm": [
+    50,
+    35
+  ],
+  "components": 26,
+  "pads": 96,
+  "schematic": [],
+  "overlaps": [],
+  "drc": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1797214318334,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "ratlines": 0,
+  "format": {
+    "P1.esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "PCB1.epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "gerber_layers": [
+    "DRL",
+    "GBL",
+    "GBO",
+    "GBS",
+    "GDD",
+    "GDL",
+    "GKO",
+    "GTL",
+    "GTO",
+    "GTP",
+    "GTS",
+    "json"
+  ],
+  "sha256": {
+    "BOM.csv": "97355cb779b84a4037f629b0651849e4692ac206d7ab5b85ed572a58be8b6ad0",
+    "CPL.csv": "873d2d838aa78bc997a36b7f8105e6036f5ead62a9891401bc6ea12439ecf7f1",
+    "Gerber.zip": "dc18adeb4a1967c633cc0866b2a87ba1e6fb2dba70733eb23ab22df3031505eb"
+  }
+}

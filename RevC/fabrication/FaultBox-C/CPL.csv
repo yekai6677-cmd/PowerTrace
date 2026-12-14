@@ -1,0 +1,27 @@
+﻿Designator,Device,Footprint,Mid X,Mid Y,Ref X,Ref Y,Pad X,Pad Y,Pins,Layer,Rotation,SMD,Comment,Value,Type,Supplier,Datasheet
+C1,CL10A105KB8NNNC,C0603,16.027mm,4.521mm,16.027mm,4.521mm,15.327mm,4.521mm,2,T,0,Yes,1uF,1uF,,LCSC,https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html
+C2,CL10A105KB8NNNC,C0603,16.027mm,11.887mm,16.027mm,11.887mm,15.327mm,11.887mm,2,T,0,Yes,1uF,1uF,,LCSC,https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html
+C3,CC0603KRX7R9BB104,C0603,21.92mm,11.684mm,21.92mm,11.684mm,21.22mm,11.684mm,2,T,0,Yes,100nF,100nF,,LCSC,https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+C4,CC0603KRX7R9BB104,C0603,27.026mm,11.684mm,27.026mm,11.684mm,26.326mm,11.684mm,2,T,0,Yes,100nF,100nF,,LCSC,https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+D1,17-21SURC/S530-A3/TR8,LED0805-R-RD,5.131mm,17.12mm,5.131mm,17.12mm,6.181mm,17.12mm,2,T,0,Yes,17-21SURC/S530-A3/TR8,,,LCSC,
+J1,TYPE-C-31-M-17,USB-C-SMD_10P-P1.00-L6.8-W8.9,7.442mm,3.556mm,7.442mm,3.556mm,4.693mm,5.606mm,10,T,0,No,TYPE-C-31-M-17,,,LCSC,https://item.szlcsc.com/datasheet/TYPE-C-31-M-17/269351.html
+J2,B-2100S05P-A110,HDR-TH_5P-P2.54-V-M,30.988mm,3.353mm,30.988mm,3.353mm,25.908mm,3.353mm,5,T,0,No,B-2100S05P-A110,,,LCSC,https://item.szlcsc.com/datasheet/B-2100S05P-A110/125654.html
+J3,B-2100S02P-A110,HDR-TH_2P-P2.54-V-M-1,46.99mm,17.526mm,46.99mm,17.526mm,46.99mm,16.256mm,2,T,90,No,B-2100S02P-A110,,,LCSC,https://item.szlcsc.com/datasheet/B-2100S02P-A110/125650.html
+K1,TS-1187A-B-A-B,SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5,5.182mm,28.524mm,5.182mm,28.524mm,2.182mm,30.374mm,4,T,0,Yes,TS-1187A-B-A-B,,,LCSC,https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+K2,TS-1187A-B-A-B,SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5,15.088mm,28.524mm,15.088mm,28.524mm,12.088mm,30.374mm,4,T,0,Yes,TS-1187A-B-A-B,,,LCSC,https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+K3,TS-1187A-B-A-B,SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5,24.994mm,28.524mm,24.994mm,28.524mm,21.994mm,30.374mm,4,T,0,Yes,TS-1187A-B-A-B,,,LCSC,https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+K4,TS-1187A-B-A-B,SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5,34.9mm,28.524mm,34.9mm,28.524mm,31.9mm,30.374mm,4,T,0,Yes,TS-1187A-B-A-B,,,LCSC,https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+K5,TS-1187A-B-A-B,SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5,44.806mm,28.524mm,44.806mm,28.524mm,41.806mm,30.374mm,4,T,0,Yes,TS-1187A-B-A-B,,,LCSC,https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Q1,AO3400A_C20917,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,35.56mm,19.939mm,35.56mm,19.939mm,34.56mm,20.889mm,3,T,180,Yes,AO3400A,,N沟道,LCSC,https://item.szlcsc.com/datasheet/AO3400A/21629.html
+Q2,AO3400A_C20917,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,35.56mm,12.192mm,35.56mm,12.192mm,34.56mm,13.142mm,3,T,180,Yes,AO3400A,,N沟道,LCSC,https://item.szlcsc.com/datasheet/AO3400A/21629.html
+R1,0603WAF5101T5E,R0603,4.623mm,8.509mm,4.623mm,8.509mm,5.376mm,8.509mm,2,T,180,Yes,5.1kΩ,5.1kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html
+R2,0603WAF5101T5E,R0603,10.262mm,8.509mm,10.262mm,8.509mm,9.508mm,8.509mm,2,T,0,Yes,5.1kΩ,5.1kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0603WAF5101T5E/23913.html
+R3,0603WAF1002T5E,R0603,26.06mm,8.382mm,26.06mm,8.382mm,26.814mm,8.382mm,2,T,180,Yes,10kΩ,10kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html
+R7,0603WAF1003T5E,R0603,30.988mm,20.117mm,30.988mm,20.117mm,30.988mm,20.87mm,2,T,270,Yes,100kΩ,100kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0603WAF1003T5E/26546.html
+R8,0603WAF1003T5E,R0603,30.988mm,12.37mm,30.988mm,12.37mm,30.988mm,13.123mm,2,T,270,Yes,100kΩ,100kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0603WAF1003T5E/26546.html
+R9,0603WAF1001T5E,R0603,10.287mm,17.12mm,10.287mm,17.12mm,11.04mm,17.12mm,2,T,180,Yes,1kΩ,1kΩ,厚膜电阻,LCSC,https://item.szlcsc.com/datasheet/0603WAF1001T5E/21904.html
+U1,ME6211C33M5G-N,SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL,16.256mm,8.509mm,16.256mm,8.509mm,15.306mm,7.355mm,5,T,0,Yes,ME6211C33M5G-N,,,LCSC,https://item.szlcsc.com/datasheet/ME6211C33M5G-N/84106.html
+U2,STM32G030F6P6,TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL,23.495mm,17.78mm,23.495mm,17.78mm,20.57mm,14.909mm,20,T,0,Yes,STM32G030F6P6,,,LCSC,https://item.szlcsc.com/datasheet/STM32G030F6P6/769428.html
+R4,RT0603BRD07100RL,R0603,41.402mm,8.382mm,41.402mm,8.382mm,41.402mm,7.629mm,2,T,90,Yes,100Ω,100Ω,薄膜电阻,LCSC,https://item.szlcsc.com/datasheet/RT0603BRD07100RL/124240.html
+R5,RT0603BRD07510RL,R0603,40.64mm,19.939mm,40.64mm,19.939mm,41.393mm,19.939mm,2,T,180,Yes,510Ω,510Ω,薄膜电阻,LCSC,https://item.szlcsc.com/datasheet/RT0603BRD07510RL/921791.html
+R6,RT0603BRD07200RL,R0603,40.64mm,12.192mm,40.64mm,12.192mm,41.393mm,12.192mm,2,T,180,Yes,200Ω,200Ω,薄膜电阻,LCSC,https://atta.szlcsc.com/upload/public/pdf/source/20181009/C309664_C7CEF5A7F4D0541F96EF5E54D941D229.pdf

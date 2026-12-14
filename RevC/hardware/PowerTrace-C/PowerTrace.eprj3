@@ -1,0 +1,96 @@
+{
+  "name": "PowerTrace",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-13 17:51:03",
+  "updated_at": "2026-12-13 17:51:03",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "低压电源跌落事件记录仪",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "4fd5ae37d61a5ca9",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "73a317a22ad81480": {
+        "uuid": "73a317a22ad81480",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "2ea766fda9647e30": {
+        "uuid": "2ea766fda9647e30",
+        "name": "Schematic1",
+        "board": "73a317a22ad81480",
+        "source": "",
+        "version": "1797172311586",
+        "updateTime": 1797172311586
+      }
+    },
+    "sheets": {
+      "2e4e51dec19d2ddc": {
+        "uuid": "2e4e51dec19d2ddc",
+        "title": "P1",
+        "schematic_uuid": "2ea766fda9647e30",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797172311586",
+        "updateTime": 1797172311586
+      }
+    },
+    "pcbs": {
+      "e68f22e609107597": {
+        "uuid": "e68f22e609107597",
+        "title": "PCB1",
+        "board": "73a317a22ad81480",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797214269080",
+        "updateTime": 1797214269080
+      }
+    },
+    "panels": {
+      "fa377ff5c8be52d3": {
+        "uuid": "fa377ff5c8be52d3",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "4fd5ae37d61a5ca9",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
