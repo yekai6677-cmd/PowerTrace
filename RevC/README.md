@@ -1,6 +1,6 @@
 # PowerTrace 与 FaultBox · 双通道 Rev C
 
-用两个顺序采样的通道观察电源端和负载端在一次跌落中的差别。FaultBox 可重复产生测试信号，手持万用表可核对稳定档位。此版沿用原主机的 STM32G030C8T6、测试源的 STM32G030F6P6 及各自的固件。两板使用独立 USB-C 5 V 供电。
+用两个顺序采样的通道观察电源端和负载端在一次跌落中的差别。FaultBox 可重复产生测试信号，手持万用表可核对稳定档位。此版沿用原主机的 STM32G030C8T6、测试源的 STM32G030F6P6。主用固件已迁移至 [CubeMX、Keil 5 与 HAL](STM32/README.md)。两板使用独立 USB-C 5 V 供电。
 
 | 文件 | 双通道记录仪 | 测试源 |
 |---|---|---|
@@ -10,7 +10,9 @@
 | 顶层 / 底层布线 | [顶层](docs/PowerTrace-C-top-copper.png) · [底层](docs/PowerTrace-C-bottom-copper.png) | [顶层](docs/FaultBox-C-top-copper.png) · [底层](docs/FaultBox-C-bottom-copper.png) |
 | 顶层 / 底层丝印 | [顶层](docs/PowerTrace-C-top-silk.png) · [底层](docs/PowerTrace-C-bottom-silk.png) | [顶层](docs/FaultBox-C-top-silk.png) · [底层](docs/FaultBox-C-bottom-silk.png) |
 | Gerber、钻孔、BOM、CPL、检查报告 | [主机制造包](fabrication/PowerTrace-C/) | [测试源制造包](fabrication/FaultBox-C/) |
-| 烧录文件 | [PowerTrace-B.bin](../firmware/bin/PowerTrace-B.bin) | [FaultBox.bin](../firmware/bin/FaultBox.bin) |
+| HAL 工程 | [PowerTraceC](STM32/PowerTraceC/MDK-ARM/PowerTraceC.uvprojx) | [FaultBoxC](STM32/FaultBoxC/MDK-ARM/FaultBoxC.uvprojx) |
+| HAL 烧录文件 | [PowerTraceC.hex](STM32/Images/PowerTraceC.hex) | [FaultBoxC.hex](STM32/Images/FaultBoxC.hex) |
+| 旧版固件备份 | [PowerTrace-B.bin](../firmware/bin/PowerTrace-B.bin) | [FaultBox.bin](../firmware/bin/FaultBox.bin) |
 
 导入时另建工程名，保留已有工程。打开本地 .eprj3 时须保留所在目录的完整结构。每块板独立使用本表的制造包，勿与根目录旧版混用。图像为制造层预览，底层已镜像便于从背面阅读。USB-C 的库轮廓伸到板边外，送厂时以 GKO 为准，核对外伸线裁切、壳体开口、槽孔、阻焊、装配方向和实际板厚。两板 J2 均为 SWD，从方焊盘起依次为 3V3 电压参考、DIO、CLK、RST、GND。
 
