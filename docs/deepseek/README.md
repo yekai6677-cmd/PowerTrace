@@ -1,5 +1,11 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
+## 2026-12-15　投板前补充评审
+
+[DeepSeek 记录与采纳结果](2026-12-15-preflight/README.md) · [Rev F 候选实验](../../RevF/README.md) · [复验输出](2026-12-15-preflight/results.txt)
+
+主机候选通过 Keil 编译和桌面模拟，面板接点仅做离线检查。没有新增硬件实测。
+
 ## 2026-12-14　Rev E 改版提议与离线复核
 
 [修订建议](2026-12-14-reve-proposals/README.md) · [58 次工具调用](2026-12-14-reve-proposals/events.json) · [交互评审图](2026-12-14-reve-proposals/review.html)

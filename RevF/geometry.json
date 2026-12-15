@@ -1,0 +1,113 @@
+{
+  "scope": "Rev E archive + hypothetical panel contacts, no hardware test",
+  "layer_mm": {
+    "1": 578.854,
+    "2": 341.944
+  },
+  "vias": 69,
+  "GND_vias": 38,
+  "GND_vias_on_track_ends": 38,
+  "centres_mm": {
+    "J2_J8": 4.699,
+    "J4_J6_nearest": 3.302,
+    "J6_J5_nearest": 3.378
+  },
+  "ideal_stiff_OUT12_VBUS5_W": {
+    "R13": 0.49,
+    "R14_Q1_on": 0.28235,
+    "R15_Q2_on_or_J9_closed": 0.72
+  },
+  "DNP_header_savings_CNY": 2.65,
+  "panel_contact_states": {
+    "EXT/EXT": [
+      [
+        "IN1",
+        "EXT1"
+      ],
+      [
+        "IN2",
+        "EXT2"
+      ]
+    ],
+    "EXT/OPEN": [
+      [
+        "IN1",
+        "EXT1"
+      ],
+      [
+        "IN2",
+        null
+      ]
+    ],
+    "EXT/TEST": [
+      [
+        "IN1",
+        "EXT1"
+      ],
+      [
+        "IN2",
+        "OUT"
+      ]
+    ],
+    "OPEN/EXT": [
+      [
+        "IN1",
+        null
+      ],
+      [
+        "IN2",
+        "EXT2"
+      ]
+    ],
+    "OPEN/OPEN": [
+      [
+        "IN1",
+        null
+      ],
+      [
+        "IN2",
+        null
+      ]
+    ],
+    "OPEN/TEST": [
+      [
+        "IN1",
+        null
+      ],
+      [
+        "IN2",
+        "OUT"
+      ]
+    ],
+    "TEST/EXT": [
+      [
+        "IN1",
+        "OUT"
+      ],
+      [
+        "IN2",
+        "EXT2"
+      ]
+    ],
+    "TEST/OPEN": [
+      [
+        "IN1",
+        "OUT"
+      ],
+      [
+        "IN2",
+        null
+      ]
+    ],
+    "TEST/TEST": [
+      [
+        "IN1",
+        "OUT"
+      ],
+      [
+        "IN2",
+        "OUT"
+      ]
+    ]
+  }
+}

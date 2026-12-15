@@ -1,0 +1,20 @@
+2026-12-15 | Codex | Desktop simulation only. No device attached.
+
+python -B RevF/tests/run.py
+50 synthetic events; final summary bytes=25
+last PT1 bytes=10041
+200 ms model, 50 inputs: assumed stop 60 ms -> 50; 130 ms -> 25
+OK: trigger, modes, reread, legacy, CRC, erase, clipping, overrun, RAM fallback
+Studio decoded 1000 pairs, ID 51, synthetic 20 ms
+
+python -B RevF/tests/ui.py
+Studio F controls and split UART lines OK
+
+python -B RevF/hardware.py
+9 contact states and 4 negative controls OK. See RevF/geometry.json.
+
+Archived baseline e34c49f, temporary clean export, separate from candidate tests
+python tests/acceptance.py PASS (five wishes, locks and four Studio tests)
+node tests/logic.js PASS (100/100 ideal events)
+python tools/build.py PASS (748, 4708, 4784 bytes)
+python RevC/STM32/verify.py PASS (both baselines)
