@@ -1,5 +1,11 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
+## 2026-12-14　Rev E 改版提议与离线复核
+
+[修订建议](2026-12-14-reve-proposals/README.md) · [58 次工具调用](2026-12-14-reve-proposals/events.json) · [交互评审图](2026-12-14-reve-proposals/review.html)
+
+这是改版前的设计讨论，记录自测切换、记录容量和安装孔的复算。现有 Rev E 未改变。
+
 ## 2026-12-14　第五轮补测 · DeepSeek 原生检查通过
 
 [补测报告](2026-12-14-reve-native/README.md) · [原生返回](2026-12-14-reve-native/native-raw.json) · [43 次工具调用](2026-12-14-reve-native/events.json) · [输入清单](2026-12-14-reve-native/input-SHA256SUMS)

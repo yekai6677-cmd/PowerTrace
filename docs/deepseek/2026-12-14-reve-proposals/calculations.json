@@ -1,0 +1,72 @@
+{
+  "top_lines": 315,
+  "bottom_lines": 74,
+  "vias": 69,
+  "H1": {
+    "center_mm": [
+      35,
+      3.6
+    ],
+    "drill_mm": 3.2,
+    "closest_track_mil": [
+      "IN1",
+      1,
+      1330,
+      365,
+      1580,
+      365,
+      10
+    ],
+    "track_edge_gap_mm": 3.944,
+    "closest_via_mil": [
+      "GND",
+      1180,
+      348,
+      12,
+      26
+    ],
+    "via_edge_gap_mm": 5.33134,
+    "board_edge_gap_mm": 2.0
+  },
+  "H2": {
+    "center_mm": [
+      40.3,
+      3.6
+    ],
+    "drill_mm": 2.7,
+    "closest_track_mil": [
+      "IN1",
+      1,
+      1580,
+      290,
+      1653,
+      217,
+      10
+    ],
+    "track_edge_gap_mm": 1.07217,
+    "closest_via_mil": [
+      "GND",
+      1575,
+      498,
+      12,
+      26
+    ],
+    "via_edge_gap_mm": 7.37381,
+    "board_edge_gap_mm": 2.25
+  },
+  "inline_1k_ratio": 0.977273,
+  "rc_kHz": {
+    "1": 20.738,
+    "4.7": 4.412
+  },
+  "bytes_s": 40000,
+  "ten_minutes_bytes": 24000000,
+  "minimum_raw_link_baud_8N1": 400000,
+  "uart_115200_max_bytes_s": 11520,
+  "event_bytes": 4032,
+  "sector_bytes": 4096,
+  "event_ms": 100.0,
+  "ring_bytes": 4096,
+  "raw_ring_seconds": 104.8576,
+  "calibration_AB_event_slots": 1022
+}
