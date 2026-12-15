@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "rf-retest-20261215\RevF\tests\ui.py", line 4, in <module>
+    import tkinter as tk
+ModuleNotFoundError: No module named 'tkinter'

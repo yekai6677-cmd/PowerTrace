@@ -1,0 +1,10 @@
+TP2 None
+TP3 None
+TP4 None
+TP1 net OUT center 47.244 29.82 D 1.0668 foreign copper clearance 1.47 ('freepad', 'TP2', 'GND') edge margin 2.22
+TP2 net GND center 47.244 32.36 D 1.0668 foreign copper clearance 1.47 ('freepad', 'TP1', 'OUT') edge margin 2.22
+TP3 net VBUS center 43.18 32.004 D 1.0668 foreign copper clearance 1.47 ('line', 'OUT', 1, 37.82, 29.82, 47.24, 29.82) edge margin 6.29
+TP4 net V33 center 28.194 6.858 D 1.0668 foreign copper clearance 1.42 ('via', 'GND', 27.05, 8.84) edge margin 6.32
+H1 center 35.052 3.5814 holeD 2.7 edge margin 2.23
+H2 center 46.482 36.83 holeD 2.7 edge margin 2.17
+SW1 pad8 copper edge to board edge 0.648 mm; pad8 copper centerline gap 1.348 mm

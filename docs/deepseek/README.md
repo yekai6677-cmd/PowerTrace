@@ -1,5 +1,11 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
+## 2026-12-15　Rev F R1 独立复测
+
+[两次原生检查对照](2026-12-15-revf-r1/README.md) · [WorkBuddy 报告](2026-12-15-revf-r1/deepseek/REPORT.md) · [111 次工具调用](2026-12-15-revf-r1/events.json) · [17 对走线 ID](2026-12-15-revf-r1/copper.json)
+
+58 个器件、244 个焊盘、42 个网络，DRC 和飞线均为 0。WorkBuddy 缺少 tkinter，界面测试退出 1。Codex 在带 Tk 的环境补跑通过。首板与真实连续捕获率待测。
+
 ## 2026-12-15　投板前补充评审
 
 [DeepSeek 记录与采纳结果](2026-12-15-preflight/README.md) · [Rev F 候选实验](../../RevF/README.md) · [复验输出](2026-12-15-preflight/results.txt)

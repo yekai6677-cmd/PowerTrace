@@ -1,0 +1,51 @@
+{
+  "zip": "935f85fa2ea3609bb3b334426de7ae024a807872fb50d1f38350f31c515c0706",
+  "python": "3.15.0",
+  "tcl": "9.0.4",
+  "tk": 9.0,
+  "tests": [
+    {
+      "script": "RevF/retest/check_inputs.py",
+      "start": "2026-12-15T18:35:42.337+08:00",
+      "finish": "2026-12-15T18:35:42.462+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 255 files; epro c2761d9d92f27e09c58303ce5c87d5be0bab793fa9f161b064b454b2082f4bf5",
+      "stderr": ""
+    },
+    {
+      "script": "RevF/tools/verify.py",
+      "start": "2026-12-15T18:35:42.462+08:00",
+      "finish": "2026-12-15T18:35:42.550+08:00",
+      "exit": 0,
+      "stdout": "PowerTrace-F 58 components, 244 pads, hashes and saved PCB OK",
+      "stderr": ""
+    },
+    {
+      "script": "RevF/tests/run.py",
+      "start": "2026-12-15T18:35:42.550+08:00",
+      "finish": "2026-12-15T18:35:43.805+08:00",
+      "exit": 0,
+      "stdout": "50 synthetic events; final summary bytes=25\r\nlast PT1 bytes=10041\r\n200 ms model, 50 inputs: assumed stop 60 ms -> 50; 130 ms -> 25\r\nOK: trigger, modes, reread, legacy, CRC, erase, clipping, overrun, RAM fallback\r\nStudio decoded 1000 pairs, ID 51, synthetic 20 ms",
+      "stderr": ""
+    },
+    {
+      "script": "RevF/tests/ui.py",
+      "start": "2026-12-15T18:35:43.805+08:00",
+      "finish": "2026-12-15T18:35:43.994+08:00",
+      "exit": 0,
+      "stdout": "Studio F controls and split UART lines OK",
+      "stderr": ""
+    },
+    {
+      "script": "RevF/retest/check_inputs.py",
+      "start": "2026-12-15T18:35:43.994+08:00",
+      "finish": "2026-12-15T18:35:44.153+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 255 files; epro c2761d9d92f27e09c58303ce5c87d5be0bab793fa9f161b064b454b2082f4bf5",
+      "stderr": ""
+    }
+  ],
+  "manifest": "6b34f0bffd59b27be5fe4146c4f591c493506b555f1fb2c7d0ab0a5a43555869",
+  "before": 255,
+  "after": 255
+}

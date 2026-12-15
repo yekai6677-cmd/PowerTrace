@@ -1,0 +1,5 @@
+50 synthetic events; final summary bytes=25
+last PT1 bytes=10041
+200 ms model, 50 inputs: assumed stop 60 ms -> 50; 130 ms -> 25
+OK: trigger, modes, reread, legacy, CRC, erase, clipping, overrun, RAM fallback
+Studio decoded 1000 pairs, ID 51, synthetic 20 ms

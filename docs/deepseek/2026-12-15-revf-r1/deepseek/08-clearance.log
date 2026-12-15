@@ -1,0 +1,25 @@
+J9 {'id': '53bbd304ca8dbac7', 'x': 1565, 'y': 1500, 'angle': 0, 'layer': 1, 'fp': '673725d12c79acab', 'des': 'J9'}
+H1 None
+H2 None
+TP1 None
+TP2 None
+TP3 None
+TP4 None
+=== H1/H2 clearances (mm) ===
+H1 center 35.052 3.5814 holeD 2.70002 copper clearance 2.96 ('via', 'GND', 31.24, 6.22) edge 2.23
+   nearest courtyard/card: [(4.48, 'R7'), (6.52, 'J3'), (6.91, 'C5'), (7.86, 'R8'), (7.88, 'D2')]
+H2 center 46.482 36.83 holeD 2.70002 copper clearance 2.0 ('line', 'VBUS', 2, 42.93, 45.36, 42.93, 34.9) edge 2.17
+   nearest courtyard/card: [(4.26, 'J9'), (4.84, 'K5'), (7.78, 'R13'), (9.2, 'R15'), (9.24, 'J5')]
+=== SW1 slot/pad edge clearances ===
+pad 8 center 48.652 17.272 hole {'holeType': 'SLOT', 'width': 59.0551, 'height': 35.4331} pad {'padType': 'OVAL', 'width': 55.1181, 'height': 78.7402} edgeX 1.348
+pad 7 center 40.452 17.272 hole {'holeType': 'SLOT', 'width': 59.0551, 'height': 35.4331} pad {'padType': 'OVAL', 'width': 55.1181, 'height': 78.7402} edgeX 9.548
+pad 1 center 42.552 16.022 hole {'holeType': 'ROUND', 'width': 39.37, 'height': 39.37} pad {'padType': 'ELLIPSE', 'width': 62.992, 'height': 62.992} edgeX 7.448
+SW1 courtyard (40.45160058, 16.0219898, 48.651599420000004, 18.5218578)
+=== TP clearances ===
+TP1 center 47.244 29.819599999999998 D 1.0668 nearest -0.71 ('line', 'OUT', 1, 37.82, 29.82, 47.24, 29.82) edge 2.76
+TP2 center 47.244 32.3596 D 1.0668 nearest 1.47 ('freepad', 'TP1', 47.24, 29.82) edge 2.76
+TP3 center 43.18 32.004 D 1.0668 nearest -0.69 ('line', 'VBUS', 1, 40.03, 32.0, 43.18, 32.0) edge 6.82
+TP4 center 28.194 6.858 D 1.0668 nearest -0.66 ('line', 'V33', 2, 26.59, 6.86, 28.19, 6.86) edge 6.86
+J2-J8 center spacing 6.858
+J4-J5 center spacing 18.364
+J4-SW1 10.49 J5-SW1 7.874
