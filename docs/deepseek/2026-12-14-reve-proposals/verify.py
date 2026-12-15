@@ -65,7 +65,12 @@ if __name__ == '__main__':
     trace = json.loads((HERE / 'events.json').read_bytes())
     check(len(trace['matched_at_archive']) == 5, 'input count')
     for rel, h in trace['matched_at_archive'].items():
-        check(hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == h, rel)
+        data = (ROOT / rel).read_bytes()
+        if hashlib.sha256(data).hexdigest() == h:
+            continue
+        check(Path(rel).suffix in {'.json', '.c', '.h'}, rel)
+        check(hashlib.sha256(data.replace(b'\r\n', b'\n')).hexdigest() == h, rel)
+        print('Matches after CRLF to LF normalization only:', rel)
     check([e['seq'] for e in trace['events']] == list(range(1, 59)), 'sequence')
     check([e['seq'] for e in trace['events'] if e['tool_status'] == 'incomplete'] == [45, 46], 'incomplete')
     print('Verified 5 input hashes, 58 calls, 389 traces, 69 vias and Rev E storage calculations. Offline only.')
