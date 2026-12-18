@@ -8,11 +8,49 @@
 
 PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。主机与测试源各用一颗 STM32。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路。分板版本各自供电，合板版本共用一个 USB-C。
 
-[目标验收表](docs/competition-acceptance.md) · [三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
+[目标验收表](docs/competition-acceptance.md) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
+
+## Rev F R2 手焊候选版
+
+**板上元件用量约 41.02 元，50 × 49 mm，双层板，55 个器件全在顶面。** R2 取消外接 OLED，通过 USB 在电脑上读数。断开电脑后可独立存储。与 R1 相比板上约省 3.87 元，加上省去外接屏共约省 13.87–21.87 元。预算按单板用量计算，不含 PCB、最低起订差额、工具或运费。
+
+[可编辑工程](RevF-R2/hardware/PowerTrace-F-R2/) · [单文件导入包](RevF-R2/hardware/PowerTrace-F-R2.epro) · [主机原理图](RevF-R2/docs/P1.png) · [测试源原理图](RevF-R2/docs/P2.png) · [制造文件](RevF-R2/fabrication/PowerTrace-F-R2/) · [手焊和接线](RevF-R2/README.md) · [程序源码与烧录](RevF-R2/FIRMWARE.md)
+
+| 顶层布线与表线孔 | 底层布线与测试点 |
+|:---:|:---:|
+| ![R2 顶层](RevF-R2/docs/PowerTrace-F-R2-top-copper.png) | ![R2 底层](RevF-R2/docs/PowerTrace-F-R2-bottom-copper.png) |
+
+- 依据 [DeepSeek 的 R1 复测](docs/deepseek/2026-12-15-revf-r1/README.md)，移除两组 SWD 的直接电源脚，改成四针。去掉屏幕接口与两只上拉，精密分压器保持不变。清理旧电源支线并重铺地。保留 R1 的 359 段铜线、86 个过孔和 53 个器件的位置，走线总长约从 938.35 降至 898.46 mm。[改版依据与预算](RevF-R2/DESIGN.md)
+- **只有万用表也能做三档稳态检查。** 将表线焊在 TP1（OUT）和 TP2（GND），用 J9 低档与 K1 高档分别拟合两路，再用 K4 保持档核对误差。软件导出原始读数、系数和校正值。换档或改跳帽前先断开 USB 和外部输入。[读数与校准步骤](RevF-R2/FIRMWARE.md#用手持万用表核对稳态)
+- 固件支持 CH1、CH2、任意路触发。软件模拟中，当下一槽为空且后台预检完成，连发模式停采期间读取的 Flash 数据从 8128 降到 4032 字节。满片擦除和整帧传输仍会停采。实际停采时长、动态精度及漏记率待测。
+- 嘉立创 EDA 原生检查覆盖 55 件、234 个器件焊盘和 40 个网络，原理图与 PCB 逐脚一致，ERC 无诊断，DRC 错误及飞线均为 0。[检查和返修记录](RevF-R2/CHECKLIST.md) 中列出首板风险。尚未打样、烧录或完成板厂 DFM。R2 的 DeepSeek 复测仍待执行。
+
+## Rev F R2 复现
+
+Windows 安装 Git、Python 3.10 或更新版（选装 Tcl/Tk）、MinGW-w64 GCC，将 python、git、gcc 加入 PATH。打开 PowerShell。已克隆仓库时直接进入仓库根目录。仅连接实物串口才需要安装 pyserial。
+
+```powershell
+git clone https://github.com/yekai6677-cmd/PowerTrace.git
+cd PowerTrace
+python -c "import tkinter, sys; print(sys.version, tkinter.TkVersion)"
+gcc --version
+python -m pip install -r studio/requirements.txt
+```
+
+| 案例 | 在根目录运行 | 预期结果 |
+|---|---|---|
+| 1 · 工程与制造文件 | `python -B RevF-R2/tools/verify.py` | 输出 `PowerTrace-F-R2 55 components, 234 pads, hashes and saved PCB OK`。比对存档和实存文件，无需打开 EDA |
+| 2 · 固件对照仿真 | `python -B RevF-R2/tests/run.py` | CH2 独立触发、50 个交替合成事件、回卷和 CRC 通过，重启后解码 1000 对采样 |
+| 3 · 万用表校准算法 | `python -B RevF-R2/tests/calibration_test.py` | 两路分别拟合，核对保留点有符号误差，拒绝不稳或重复输入，JSON 与 CSV 读写通过 |
+| 4 · 桌面界面 | `python -B RevF-R2/tests/ui.py` | 输出 `OK: DC lines` 与 `OK: R2 controls` 两组结果，覆盖重连、分段串口和错误帧 |
+
+运行 `python -B RevF-R2/studio_f.py` 可查看离线合成波形。用 `python -B RevF-R2/prepare.py build/PowerTraceR2` 生成独立 Keil 工程，输出目录需尚不存在。U7 沿用 [FaultBoxC](RevC/STM32/FaultBoxC/)。
+
+**复跑原生 EDA**　执行 `python -B RevF-R2/retest/package.py ../PowerTrace-RevF-R2-DeepSeek.zip` 从 Git HEAD 打包。解压到新目录并进入含 SHA256SUMS 的目录，按 [任务单](RevF-R2/retest/TASK.txt) 执行。使用嘉立创 EDA 专业版 4.1.128 和 PATH 中的 lceda-pro，运行 `python -B RevF-R2/retest/run_native.py ../R2-EDA-run01`。预期返回 `PASS: native check, independent copy unchanged, session closed`，结果在包外新目录。
 
 ## Rev F R1 原理图与 PCB 改版
 
-**当前候选版**把外测和自测的切换移到板上。Rev E 用 J6 跳帽选择通道，R1 移除 J6、J7，改用双刀双掷开关 SW1 同时切换两路。外测时 J4 接负载端、J5 接电源端，自测时两路接同一测试信号。切换前先断开 USB 和外部输入。实物拨向、触点和插拔间隙待首板核验。
+**R1** 把外测和自测的切换移到板上。Rev E 用 J6 跳帽选择通道，R1 移除 J6、J7，改用双刀双掷开关 SW1 同时切换两路。外测时 J4 接负载端、J5 接电源端，自测时两路接同一测试信号。切换前先断开 USB 和外部输入。实物拨向、触点和插拔间隙待首板核验。
 
 | Rev F R1 顶层布线 | Rev F R1 底层布线 |
 |:---:|:---:|

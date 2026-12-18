@@ -1,0 +1,20 @@
+PowerTrace Rev F R2 · 独立复测任务
+#嘉立创EDA AI生态热身赛
+
+仅使用收到的 PowerTrace-RevF-R2-DeepSeek.zip。先核对发送者给出的 ZIP SHA-256，解压到新目录，进入含 SHA256SUMS 的目录。缺包、散列不符或输入不唯一时停止并说明，禁止代用 R1 或从其他窗口挑选工程。RevF 目录仅含只读基线资料。不要覆盖工程、写回用户会话、下单或发布。输出均写到包外新目录。
+
+报告实际模型标识来源和环境版本、开始结束时间、完整命令、退出码与输出文件。未暴露可核验模型 ID 时明说。不要提供思维过程。保留原始测试日志，包括失败和重试。分开列出原生执行、存档核验、软件仿真、理论估计、实物测试与未完成项。
+
+Windows，Python 3.10+ 含 Tk、GCC、嘉立创 EDA 专业版和 PATH 中的 lceda-pro。无 GUI、CLI 或编译器时记录缺项，独立项目继续执行。使用包外尚不存在的输出路径。所有命令在解压根目录执行。
+1. python -B RevF-R2/retest/check_inputs.py
+2. python -B RevF-R2/tools/verify.py
+3. python -B RevF-R2/retest/run_native.py ../R2-EDA-run01
+4. python -B RevF-R2/tests/run.py
+5. python -B RevF-R2/tests/calibration_test.py
+6. python -B RevF-R2/tests/ui.py
+7. python -B RevF-R2/prepare.py ../PowerTrace-R2-check
+8. python -B RevF-R2/retest/check_inputs.py
+
+第 3 项只允许新建临时无头副本，只关闭脚本自身核对过路径的会话。检查 run.json、native-raw.json，确认副本未变和会话关闭。核对 31+24 件、234 个封装焊盘、40 个网络、0 差异、0 DRC 错误与 0 飞线。用原生板图与 Gerber 钻孔、阻焊、锡膏复核 7 个测试点。依据 RevF/hardware 下的只读 PCB 基线重算保留铜线和过孔数，核对 R2 逐脚变更，报告与存档不同的地方。
+
+核对 SW1 真值表、J2/J8 四针、J9 低档与 K4 保持档的不同支路、ADC 分压阻值和误差来源。复核只有手持万用表时能取得哪些证据，核算两点拟合与第三点残差，评审断电重连、CSV 原始值和拒绝不稳定读数。复查 CH2 单独触发、50 个交替合成事件、预读前提、回卷时擦除和长停采。不得将字节数折算为实测停采时间，不能用仿真代替实板检出率。评估元件预算与手焊风险。按影响排序列出 P0 和 P1，给出复现步骤、证据路径及修改建议。
