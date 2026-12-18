@@ -8,7 +8,36 @@
 
 PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。主机与测试源各用一颗 STM32。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路。分板版本各自供电，合板版本共用一个 USB-C。
 
-[目标验收表](docs/competition-acceptance.md) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
+[目标验收表](docs/competition-acceptance.md) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
+
+## Rev F R2.1 复现
+
+**R2.1 使用 R2 原板。** 本次更新记录仪 U4 的固件与电脑工具，原理图、PCB、物料和 U7 测试源保持不变。手持万用表测量 TP1 相对 TP2 的三档稳态电压。向导按 J9 和 K1 分通道拟合，保留 K4 检查误差。只有两路 K4 残差均在 ±100 mV 以内，才允许确认同板并下发临时门限。主机复位后两路恢复 4500 mV。
+
+[固件、编译和开发记录](RevF-R2.1/README.md) · [万用表操作](RevF-R2.1/METER.md) · [串口协议](RevF-R2.1/PROTOCOL.md) · [U4 镜像](RevF-R2.1/Images/) · [R2 原板](RevF-R2/README.md) · [复测任务](RevF-R2.1/retest/TASK.txt)
+
+- **现场查看**　点击「状态快照」查看实际布防、后窗、预读命中与擦除统计。查询不主动停采。摘要恢复采集后再发送，整帧读取和回卷擦除仍会停采。板上统计无法给出漏记总数。
+- **旧记录兼容**　启动读取失败先重试，持续失败则停写 Flash。先校验记录内容，最后写有效标记。模拟故障与跨版本互读通过。实际停采、掉电恢复、整机精度与检出率待首板验证。
+
+Windows 安装 Git、含 Tcl/Tk 的 Python 3.10+、MinGW-w64 GCC，均加入 PATH。已有克隆时进入仓库根目录即可。下列离线案例无需开发板、Keil 或 EDA。
+
+```powershell
+git clone https://github.com/yekai6677-cmd/PowerTrace.git
+cd PowerTrace
+python -c "import sys, tkinter; print(sys.executable, tkinter.TkVersion)"
+gcc --version
+```
+
+| 案例 | 根目录命令 | 预期结果 |
+|---|---|---|
+| 1 · 原板和镜像 | `python -B RevF-R2.1/retest/verify.py` | R2 267 个基线条目匹配，55 件、234 焊盘，新 BIN 与 HEX 同为 35720 字节程序 |
+| 2 · 固件与电脑联调 | `python -B RevF-R2.1/tests/run.py` | 合成 4500 mV 目标反算为 4460、4431 mV，4449 mV 仅触发 CH1。回卷、写头中断和 R2 跨版互读通过 |
+| 3 · 万用表核验 | `python -B RevF-R2.1/tests/meter_test.py` | 两组测试输出 OK，覆盖两路 K4 残差、边界和拒绝错误下发 |
+| 4 · 向导与串口 | `python -B RevF-R2.1/tests/ui.py` | Tk 桌面输出六组 OK，覆盖 J9 重连、状态快照、回执、报告、超时与重启 |
+
+如出现 `No module named tkinter`，用 `py -0p` 查看 Windows 的 Python 安装，选带 Tk 的解释器重试。连接实物前运行 `python -m pip install -r studio/requirements.txt`，用 `python -B RevF-R2.1/studio_f.py` 启动。首次打开为合成波形。
+
+运行 `python -B RevF-R2.1/prepare.py build/PowerTraceR21` 可生成独立 Keil 工程。运行 `python -B RevF-R2.1/retest/package.py ../PowerTrace-RevF-R2.1-DeepSeek.zip` 可从已提交的 R2.1 和原 R2 复测包重建同题材料。两个输出路径均须尚不存在。
 
 ## Rev F R2 手焊候选版
 
