@@ -1,0 +1,5 @@
+*.json -text
+*.epro binary
+*.epan2 -text
+*.ecfg -text
+*.eprj3 -text
