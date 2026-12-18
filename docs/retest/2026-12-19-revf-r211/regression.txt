@@ -1,0 +1,276 @@
+2026-12-19T00:14:49+08:00  python -B docs/deepseek/2026-12-18-revf-r21/verify.py  exit=0
+OK: R2.1 289 inputs, 36 returned files, 64 calls, 7 first passes + Tk retry, 8 outputs, BIN/HEX
+
+2026-12-19T00:14:49+08:00  python -B docs/retest/2026-12-18-revf-r21/verify.py  exit=0
+OK: 289 files, R2.1 source, archived packet 8/8 and public clone 4/4
+
+2026-12-19T00:14:49+08:00  python -B tests/acceptance.py  exit=0
+{
+  "COMPONENT": {
+    "original": 29,
+    "added": 5,
+    "changed": []
+  },
+  "POLY": {
+    "original": 1,
+    "added": 0,
+    "changed": []
+  },
+  "VIA": {
+    "original": 34,
+    "added": 5,
+    "changed": []
+  },
+  "LINE": {
+    "original": 226,
+    "added": 22,
+    "changed": []
+  },
+  "PAD_NET": {
+    "original": 143,
+    "added": 11,
+    "changed": [
+      "[\"PAD_NET\",\"f77ff2da175c5977\",\"12\",\"ie124\"]"
+    ]
+  },
+  "STRING": {
+    "original": 19,
+    "added": 3,
+    "changed": []
+  }
+}
+base PowerTrace 29 OK
+upgrade PowerTrace-B 34 OK
+conflict ['板框、原接口和 CH1 已锁定']
+source FaultBox 26 OK
+range ['量程超过 12 V']
+test_csv (__main__.StudioTests.test_csv) ... ok
+test_frames (__main__.StudioTests.test_frames) ... ok
+test_gui (__main__.StudioTests.test_gui) ... ok
+test_reject (__main__.StudioTests.test_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.246s
+
+OK
+
+2026-12-19T00:14:51+08:00  node tests/logic.js  exit=0
+C logic OK: pulse counts, hold, startup, glitch rejection, 100/100 ideal events
+
+2026-12-19T00:14:51+08:00  python -B tools/build.py  exit=0
+FaultBox 748 bytes af14636ac634e5eb3447e3679379680c912423cb6f623d5edf70bbbbf9cb5716
+PowerTrace 4708 bytes 3fec77816d0534912e491b15e56ba135a1c983573c2bee6af9cbe6c539c8bb14
+PowerTrace-B 4784 bytes 69e8bc41d7fc5827a15bc62877005c28a3e158f0d01f9fc9ef158ada910b4dbe
+
+2026-12-19T00:14:51+08:00  python -B RevF-R2/tests/run.py  exit=0
+R1 b: stopped NOR reads 8128 B, background 0 B
+OK: R2 read R1 sector after reboot
+OK: DC low at startup, insufficient history, wrap, changing input and CH2 only
+d: stopped NOR reads 8128 B, background 0 B
+OK: default CH1 and opt-in CH2 event
+b: stopped NOR reads 4032 B, background 4096 B
+OK: CRC, source, legacy sum
+OK: CH2 only, glitches, tie, clipping, overlapping CH1 glitch
+OK: torn slot, no early erase, overrun
+OK: 50 alternating synthetic events (no timing model)
+OK: no idle budget, wrap to sector 1 and read previous sector
+OK: live, RAM fallback
+Cold read CH2: 10049 B including TRIG and PT1
+OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot
+
+2026-12-19T00:14:54+08:00  python -B RevF-R2/tests/ui.py  exit=0
+OK: DC lines, reconnect, calibration, unstable rejection and result invalidation
+OK: R2 controls, split UART, R1 messages, CH2 metrics, CSV, mismatched/corrupt frames
+
+2026-12-19T00:14:54+08:00  python -B RevF-R2/tests/calibration_test.py  exit=0
+OK: two independent corrections and signed held-out residuals
+OK: unstable, missing, duplicate, reversed and invalid inputs rejected
+OK: JSON reload, raw and corrected CSV, extrapolation and overwrite guard
+
+2026-12-19T00:14:54+08:00  python -B agent/wish.py base  exit=0
+{
+  "status": "ready",
+  "wish": "我的开发板在舵机启动时复位，做一个记录 5 V 供电跌落的 STM32 盒子",
+  "action": "generate",
+  "name": "PowerTrace",
+  "channels": 1,
+  "dimensions_mm": [
+    56,
+    40
+  ],
+  "specs": {
+    "mcu": "STM32G030C8T6",
+    "adc_pins": [
+      "PA0"
+    ],
+    "range_V": [
+      0,
+      12
+    ],
+    "mV_at_adc_for_12V": 2791,
+    "per_channel_Hz": 10000,
+    "window_ms": [
+      20,
+      80
+    ],
+    "threshold_mV": 4500,
+    "DMA_bytes": 2048,
+    "flash_record_bytes": 2032
+  },
+  "locked": [],
+  "added": [],
+  "added_CNY": 0.0,
+  "kit_CNY": [
+    127.03,
+    191.03
+  ],
+  "confirm_if_quote_above_CNY": 200
+}
+
+2026-12-19T00:14:54+08:00  python -B agent/wish.py upgrade  exit=0
+{
+  "status": "ready",
+  "wish": "保持板框与原接口，增加第二路电压对照电源端和负载端",
+  "action": "extend",
+  "name": "PowerTrace",
+  "channels": 2,
+  "dimensions_mm": [
+    56,
+    40
+  ],
+  "specs": {
+    "mcu": "STM32G030C8T6",
+    "adc_pins": [
+      "PA0",
+      "PA1"
+    ],
+    "range_V": [
+      0,
+      12
+    ],
+    "mV_at_adc_for_12V": 2791,
+    "per_channel_Hz": 10000,
+    "window_ms": [
+      20,
+      80
+    ],
+    "threshold_mV": 4500,
+    "DMA_bytes": 4096,
+    "flash_record_bytes": 4032
+  },
+  "locked": [
+    "outline",
+    "existing placement",
+    "existing copper",
+    "CH1"
+  ],
+  "added": [
+    "C10",
+    "D3",
+    "J5",
+    "R10",
+    "R9"
+  ],
+  "added_CNY": 1.09,
+  "kit_CNY": [
+    128.12,
+    192.12
+  ],
+  "confirm_if_quote_above_CNY": 200
+}
+
+2026-12-19T00:14:54+08:00  python -B agent/wish.py source  exit=0
+{
+  "status": "ready",
+  "wish": "做一个只有手持万用表也能演示的故障源",
+  "action": "generate",
+  "name": "FaultBox",
+  "channels": 1,
+  "dimensions_mm": [
+    50,
+    35
+  ],
+  "specs": {
+    "mcu": "STM32G030F6P6",
+    "keys": 5,
+    "pulse_ms": [
+      5,
+      20,
+      3000
+    ]
+  },
+  "locked": [],
+  "added": [],
+  "added_CNY": 0.0,
+  "kit_CNY": [
+    127.03,
+    191.03
+  ],
+  "confirm_if_quote_above_CNY": 200
+}
+
+2026-12-19T00:14:54+08:00  python -B agent/wish.py conflict  exit=2
+{
+  "status": "blocked",
+  "reasons": [
+    "板框、原接口和 CH1 已锁定"
+  ],
+  "wish": "增加第二路，同时移动 USB-C 接口"
+}
+
+2026-12-19T00:14:55+08:00  python -B agent/wish.py range  exit=2
+{
+  "status": "blocked",
+  "reasons": [
+    "量程超过 12 V"
+  ],
+  "wish": "我要测 24V 电压"
+}
+
+2026-12-19T00:14:55+08:00  python -B RevF-R2.1/retest/verify.py  exit=0
+PowerTrace-F-R2 55 components, 234 pads, hashes and saved PCB OK
+R21: 267 R2 baseline entries verified; BIN and HEX agree, 35720 bytes
+
+2026-12-19T00:14:55+08:00  python -B RevF-R2.1/tests/run.py  exit=0
+R1 b: stopped NOR reads 8128 B, background 0 B
+R21: TX timeout, incomplete configuration and query during capture
+R21: 800 B blank prefix reused, dirty suffix erased only on event
+R21: pair applied atomically, rejected bad checksum, saved CH2 raw threshold
+OK: R2 read R1 sector after reboot
+R21: query preserves armed channels and DMA
+OK: DC low at startup, insufficient history, wrap, changing input and CH2 only
+d: stopped NOR reads 8156 B, background 0 B
+OK: default CH1 and opt-in CH2 event
+R21: entire burst summary sent after restart
+b: stopped NOR reads 4060 B, background 4096 B
+OK: CRC, source, legacy sum
+OK: CH2 only, glitches, tie, clipping, overlapping CH1 glitch
+R21: precheck hit/miss and injected 47 ms erase accounting
+OK: torn slot, no early erase, overrun
+OK: 50 alternating synthetic events (no timing model)
+OK: no idle budget, wrap to sector 1 and read previous sector
+OK: live, RAM fallback
+Cold read CH2: 10049 B including TRIG and PT1
+R21: transient startup read retried, latest ID retained
+R21: persistent startup read failure protects historical records
+Cold read CH2: 10049 B including TRIG and PT1
+Cold read CH2: 10049 B including TRIG and PT1
+R21: simulated meter to firmware: 4500 -> 4460/4431 mV, 4449 triggers only CH1
+R21: interrupted CH2 header never reappears as a legacy CH1
+R21: R2 and R2.1 cross-read both channels and match NOR byte for byte
+OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot
+
+2026-12-19T00:14:59+08:00  python -B RevF-R2.1/tests/meter_test.py  exit=0
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+2026-12-19T00:14:59+08:00  python -B RevF-R2.1/tests/ui.py  exit=0
+OK: live query, split R21, BUSY and disconnect
+OK: J9 reconnect, K1/K4 readings, unstable rejection, pass/fail and stale preview
+OK: explicit physical threshold, compatible query, exact framed limits and matching ACK
+OK: report includes raw readings, result, optional confirmation, invalidation
+OK: post-trigger, SETERR, editing during query and ACK
+OK: limits, malformed status, timeout and restart

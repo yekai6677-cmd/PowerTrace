@@ -1,0 +1,65 @@
+2026-12-19T00:14:36+08:00  python -B RevF-R2.1.1/verify.py  exit=0
+PowerTrace-F-R2 55 components, 234 pads, hashes and saved PCB OK
+R21: 267 R2 baseline entries verified; BIN and HEX agree, 35720 bytes
+R211: R2.1 verified; BIN and HEX agree, 35912 bytes
+
+2026-12-19T00:14:36+08:00  python -B RevF-R2.1.1/tests/meter_test.py  exit=0
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+
+2026-12-19T00:14:36+08:00  python -B RevF-R2.1.1/tests/ui.py  exit=0
+OK: inconsistent channel bitmaps rejected
+OK: live query, split R21, BUSY and disconnect
+OK: one outstanding command, match mode, BUSY and empty history
+OK: 4990 mV too close to K1, no query or threshold command
+OK: J9 reconnect, K1/K4 readings, unstable rejection, pass/fail and stale preview
+OK: explicit physical threshold, compatible query, exact framed limits and matching ACK
+OK: report includes raw readings, result, optional confirmation, invalidation
+OK: post-trigger, SETERR, editing during query and ACK
+OK: lost SET receipt, single readback, matching limits still unarmed
+OK: limits, malformed status, timeout and restart
+
+2026-12-19T00:14:42+08:00  python -B RevF-R2.1.1/tests/run.py  exit=0
+R1 b: stopped NOR reads 8128 B, background 0 B
+R211: precheck I/O failure discarded 800 B prefix, full slot rescan
+R211: two failed reads, RAM frame only, no erase or false SAVED
+R211: transient slot read retried, counted, saved and readable
+R21: TX timeout, incomplete configuration and query during capture
+R21: 800 B blank prefix reused, dirty suffix erased only on event
+R21: pair applied atomically, rejected bad checksum, saved CH2 raw threshold
+OK: R2 read R1 sector after reboot
+R21: query preserves armed channels and DMA
+OK: DC low at startup, insufficient history, wrap, changing input and CH2 only
+d: stopped NOR reads 8156 B, background 0 B
+OK: default CH1 and opt-in CH2 event
+R21: entire burst summary sent after restart
+b: stopped NOR reads 4060 B, background 4096 B
+OK: CRC, source, legacy sum
+OK: CH2 only, glitches, tie, clipping, overlapping CH1 glitch
+R21: precheck hit/miss and injected 47 ms erase accounting
+OK: torn slot, no early erase, overrun
+OK: 50 alternating synthetic events (no timing model)
+OK: no idle budget, wrap to sector 1 and read previous sector
+OK: live, RAM fallback
+Cold read CH2: 10049 B including TRIG and PT1
+R21: transient startup read retried, latest ID retained
+R21: persistent startup read failure protects historical records
+Cold read CH2: 10049 B including TRIG and PT1
+Cold read CH2: 10049 B including TRIG and PT1
+Cold read CH2: 10049 B including TRIG and PT1
+Cold read CH2: 10049 B including TRIG and PT1
+R211: both SET accepted, after 200 frames armed=0 (4990) vs 3 (4940)
+R21: simulated meter to firmware: 4500 -> 4460/4431 mV, 4449 triggers only CH1
+R211: reboot after cutdata -> repair
+R211: reboot after cutmagic -> repair
+R211: reboot after payload -> repair
+R211: reboot after prepared -> repair
+R211: reboot after erase -> repair
+R211: reboot after readback -> committed
+R21: interrupted CH2 header never reappears as a legacy CH1
+R211: R2.1 and R2.1.1 cross-read both channels, same NOR and PT1
+R211: R2 and R2.1.1 cross-read both channels and match NOR byte for byte
+OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot

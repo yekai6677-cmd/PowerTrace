@@ -8,7 +8,31 @@
 
 PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。主机与测试源各用一颗 STM32。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路。分板版本各自供电，合板版本共用一个 USB-C。
 
-[目标验收表](docs/competition-acceptance.md) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
+[目标验收表](docs/competition-acceptance.md) · [R2.1.1 修正版四个案例](#rev-f-r211-复现) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
+
+## Rev F R2.1.1 复现
+
+**手持万用表用户请用这个修正版。** [接收 DeepSeek 报告](docs/deepseek/2026-12-18-revf-r21/README.md)后，向导新增逐路布防余量检查、串口回执处理和掉线保护。U4 对事件写入前的空槽读错最多补读一次。R2 原理图、PCB、物料与 U7 未改，R2.1 原输入和回传包保留。以下为开发侧验证，尚未烧录或完成修正版独立复测。
+
+[三档验收与源码](RevF-R2.1.1/README.md) · [U4 固件](RevF-R2.1.1/Images/) · [运行记录和失败重试](docs/retest/2026-12-19-revf-r211/README.md) · [原版独立报告](docs/deepseek/2026-12-18-revf-r21/REPORT.md)
+
+Windows 安装 Git、含 Tcl/Tk 的 Python 3.10+、MinGW-w64 GCC 并加入 PATH。使用有图形桌面的环境，已有仓库直接进入根目录。以下四例无需 EDA、Keil 或实板。
+
+```powershell
+git clone https://github.com/yekai6677-cmd/PowerTrace.git
+cd PowerTrace
+python -c "import tkinter; print(tkinter.TkVersion)"
+gcc --version
+```
+
+| 案例 | 在仓库根目录运行 | 预期结果 |
+|---|---|---|
+| 镜像和原版 | `python -B RevF-R2.1.1/verify.py` | 通过 R2、R2.1 基线核对，新 BIN 与 HEX 程序一致，35912 字节 |
+| 万用表门限 | `python -B RevF-R2.1.1/tests/meter_test.py` | 3 组 OK，核对 K4 独立残差与两路 60 mV 余量 |
+| 界面与串口 | `python -B RevF-R2.1.1/tests/ui.py` | 10 组 OK，拒绝矛盾快照、过高门限、并发命令和过期确认，回执丢失只补查一次 |
+| 固件与存储 | `python -B RevF-R2.1.1/tests/run.py` | 合成高档 200 帧后两组布防位为 0、3，Flash 读错、六种故障重启及 R2、R2.1 互读通过 |
+
+若首条环境检查缺少 tkinter，用 `py -0p` 选择带 Tk 的解释器。连接实物前运行 `python -m pip install -r studio/requirements.txt`，再用 `python -B RevF-R2.1.1/studio_f.py` 启动。首次显示合成波形。收到 SET 后还要看快照确认布防。只有手持表时可核验三档稳态，无法据此证明动态精度、停采时长或检出率。
 
 ## Rev F R2.1 复现
 

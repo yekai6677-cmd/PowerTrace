@@ -1,0 +1,110 @@
+[
+  {
+    "started": "2026-12-19T00:06:21+08:00",
+    "command": "python -B RevF-R2.1.1/tests/meter_test.py",
+    "exitCode": 1,
+    "excerpt": "AssertionError: ValueError not raised"
+  },
+  {
+    "started": "2026-12-19T00:06:30+08:00",
+    "command": "python -B RevF-R2.1.1/tests/meter_test.py",
+    "exitCode": 0,
+    "excerpt": "OK"
+  },
+  {
+    "started": "2026-12-19T00:06:39+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 1,
+    "excerpt": "AssertionError: 快照  #9   连发   已选 CH1   布防 CH2   后窗 无   门限 CH1 / CH2  4460 / 4430 mV   Flash 可用"
+  },
+  {
+    "started": "2026-12-19T00:06:54+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 0,
+    "excerpt": "OK: limits, malformed status, timeout and restart"
+  },
+  {
+    "started": "2026-12-19T00:07:09+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 1,
+    "excerpt": "AssertionError: reuse after RAM fallback"
+  },
+  {
+    "started": "2026-12-19T00:07:28+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 0,
+    "excerpt": "OK: limits, malformed status, timeout and restart"
+  },
+  {
+    "started": "2026-12-19T00:07:40+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 1,
+    "excerpt": "AssertionError: queued behind unacknowledged mode"
+  },
+  {
+    "started": "2026-12-19T00:07:59+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 0,
+    "excerpt": "OK: limits, malformed status, timeout and restart"
+  },
+  {
+    "started": "2026-12-19T00:08:13+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 1,
+    "excerpt": "AssertionError: lost SET must read back without retransmission"
+  },
+  {
+    "started": "2026-12-19T00:08:34+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 0,
+    "excerpt": "OK: limits, malformed status, timeout and restart"
+  },
+  {
+    "started": "2026-12-19T00:08:48+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 1,
+    "excerpt": "AssertionError: editing must still drain the pending reply"
+  },
+  {
+    "started": "2026-12-19T00:09:02+08:00",
+    "command": "python -B RevF-R2.1.1/tests/ui.py",
+    "exitCode": 0,
+    "excerpt": "OK: limits, malformed status, timeout and restart"
+  },
+  {
+    "started": "2026-12-19T00:09:27+08:00",
+    "command": "python -B RevF-R2.1.1/tests/run.py",
+    "exitCode": 1,
+    "excerpt": "Expression: strstr(uart,\"SAVED,1,\") && !erases"
+  },
+  {
+    "started": "2026-12-19T00:09:42+08:00",
+    "command": "python -B RevF-R2.1.1/tests/run.py",
+    "exitCode": 1,
+    "excerpt": "error: unused variable 'retried' [-Werror=unused-variable]"
+  },
+  {
+    "started": "2026-12-19T00:09:52+08:00",
+    "command": "python -B RevF-R2.1.1/tests/run.py",
+    "exitCode": 0,
+    "excerpt": "OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot"
+  },
+  {
+    "started": "2026-12-19T00:10:28+08:00",
+    "command": "python -B RevF-R2.1.1/tests/run.py",
+    "exitCode": 0,
+    "excerpt": "OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot"
+  },
+  {
+    "started": "2026-12-19T00:11:03+08:00",
+    "command": "python -B RevF-R2.1.1/tests/run.py",
+    "exitCode": 0,
+    "excerpt": "OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot"
+  },
+  {
+    "started": "2026-12-19T00:12:34+08:00",
+    "command": "python -B RevF-R2.1.1/tests/run.py",
+    "exitCode": 0,
+    "excerpt": "OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot"
+  }
+]
