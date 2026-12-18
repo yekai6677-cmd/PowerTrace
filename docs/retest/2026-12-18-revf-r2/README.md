@@ -1,6 +1,6 @@
 # Rev F R2 提交前复跑
 
-2026-12-18 · 本轮由 Codex 在 Windows 本地执行，供独立复测对照。尚无 DeepSeek 对 R2 的返回记录，也没有实板数据。[R1 独立记录](../../deepseek/2026-12-15-revf-r1/README.md) 单独保留。
+2026-12-18 · 本轮由 Codex 在 Windows 本地执行，供独立复测对照。本地复跑后收到了 [DeepSeek R2 独立复测](../../deepseek/2026-12-18-revf-r2/README.md)。尚无实板数据。[R1 独立记录](../../deepseek/2026-12-15-revf-r1/README.md) 单独保留。
 
 [公开源码快照](https://github.com/yekai6677-cmd/PowerTrace/tree/362e59c63800b5553324abe6dd48de6b1185d92a) · [测试原包](../../PowerTrace-RevF-R2-DeepSeek.zip) · [任务单](../../../RevF-R2/retest/TASK.txt) · [完整散列](hashes.json)
 

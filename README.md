@@ -2,7 +2,7 @@
 
 #嘉立创EDA AI生态热身赛
 
-[DeepSeek-V4.1-Flash 开发记录与软件实测](docs/deepseek/README.md) · [调用时间线](docs/deepseek/2026-12-14/workbuddy/events.json) · [本地复核脚本](docs/deepseek/2026-12-14/verify.py)
+[DeepSeek-V4.1-Flash 开发记录与软件实测](docs/deepseek/README.md) · [R2 调用时间线](docs/deepseek/2026-12-18-revf-r2/events.json) · [同题复核脚本](docs/deepseek/2026-12-18-revf-r2/verify.py)
 
 > 舵机启动时开发板偶尔复位。能不能做个小盒子，把复位前后的 5 V 电压留下来？
 
@@ -23,7 +23,7 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 - 依据 [DeepSeek 的 R1 复测](docs/deepseek/2026-12-15-revf-r1/README.md)，移除两组 SWD 的直接电源脚，改成四针。去掉屏幕接口与两只上拉，精密分压器保持不变。清理旧电源支线并重铺地。保留 R1 的 359 段铜线、86 个过孔和 53 个器件的位置，走线总长约从 938.35 降至 898.46 mm。[改版依据与预算](RevF-R2/DESIGN.md)
 - **只有万用表也能做三档稳态检查。** 将表线焊在 TP1（OUT）和 TP2（GND），用 J9 低档与 K1 高档分别拟合两路，再用 K4 保持档核对误差。软件导出原始读数、系数和校正值。换档或改跳帽前先断开 USB 和外部输入。[读数与校准步骤](RevF-R2/FIRMWARE.md#用手持万用表核对稳态)
 - 固件支持 CH1、CH2、任意路触发。软件模拟中，当下一槽为空且后台预检完成，连发模式停采期间读取的 Flash 数据从 8128 降到 4032 字节。满片擦除和整帧传输仍会停采。实际停采时长、动态精度及漏记率待测。
-- 嘉立创 EDA 原生检查覆盖 55 件、234 个器件焊盘和 40 个网络，原理图与 PCB 逐脚一致，ERC 无诊断，DRC 错误及飞线均为 0。[检查和返修记录](RevF-R2/CHECKLIST.md) 中列出首板风险。尚未打样、烧录或完成板厂 DFM。R2 的 DeepSeek 复测仍待执行。
+- 嘉立创 EDA 原生检查覆盖 55 件、234 个器件焊盘和 40 个网络，原理图与 PCB 逐脚一致，ERC 无诊断，DRC 错误及飞线均为 0。[检查和返修记录](RevF-R2/CHECKLIST.md) 中列出首板风险。尚未打样、烧录或完成板厂 DFM。[DeepSeek R2 独立复测](docs/deepseek/2026-12-18-revf-r2/README.md)已完成，原生结果与本地一致。八步中七步首次通过，界面用例缺少 tkinter，换用带 Tk 的 Python 后通过。
 
 ## Rev F R2 复现
 
@@ -46,7 +46,9 @@ python -m pip install -r studio/requirements.txt
 
 运行 `python -B RevF-R2/studio_f.py` 可查看离线合成波形。用 `python -B RevF-R2/prepare.py build/PowerTraceR2` 生成独立 Keil 工程，输出目录需尚不存在。U7 沿用 [FaultBoxC](RevC/STM32/FaultBoxC/)。
 
-**直接复测**　下载 [R2 复测 ZIP](docs/PowerTrace-RevF-R2-DeepSeek.zip)，核对 [SHA-256 与本地执行记录](docs/retest/2026-12-18-revf-r2/README.md)。运行 `python -B docs/retest/2026-12-18-revf-r2/verify.py`，预期显示 `R2 archive OK`。包内 267 个文件已在提交前复跑，尚待 DeepSeek 独立核对。
+**直接复测**　下载 [R2 复测 ZIP](docs/PowerTrace-RevF-R2-DeepSeek.zip)，核对 [SHA-256 与本地执行记录](docs/retest/2026-12-18-revf-r2/README.md)。运行 `python -B docs/retest/2026-12-18-revf-r2/verify.py`，预期显示 `R2 archive OK`。包内 267 个文件在两次执行前后均通过校验。[独立报告](docs/deepseek/2026-12-18-revf-r2/REPORT.md) · [回传包](docs/deepseek/2026-12-18-revf-r2/return.zip) · [100 次工具调用](docs/deepseek/2026-12-18-revf-r2/events.json)
+
+**比对两次执行**　运行 `python -B docs/deepseek/2026-12-18-revf-r2/verify.py`，预期输出 `7 first-pass + Tk retry`，并重算自测高、中、低三档。两路同时接入时等效负载为 21.5 kΩ。理想 5 V 供电下，K1、K4、J9 分别约为 4.977、4.164、3.323 V。填表使用实际读数。[布防条件与测量边界](docs/deepseek/2026-12-18-revf-r2/README.md#三项风险的处理) · [手持表记录模板](docs/deepseek/2026-12-18-revf-r2/steady.csv)
 
 **复跑原生 EDA**　也可执行 `python -B RevF-R2/retest/package.py ../PowerTrace-RevF-R2-DeepSeek.zip` 从 Git HEAD 打包。解压到新目录并进入含 SHA256SUMS 的目录，按 [任务单](RevF-R2/retest/TASK.txt) 执行。使用嘉立创 EDA 专业版 4.1.128 和 PATH 中的 lceda-pro，运行 `python -B RevF-R2/retest/run_native.py ../R2-EDA-run01`。预期返回 `PASS: native check, independent copy unchanged, session closed`，结果在包外新目录。
 

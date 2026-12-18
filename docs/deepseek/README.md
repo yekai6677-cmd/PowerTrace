@@ -1,5 +1,11 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
+## 2026-12-18　Rev F R2 独立复测
+
+[两次原生结果与风险处置](2026-12-18-revf-r2/README.md) · [原报告](2026-12-18-revf-r2/REPORT.md) · [回传包](2026-12-18-revf-r2/return.zip) · [100 次调用](2026-12-18-revf-r2/events.json) · [复核脚本](2026-12-18-revf-r2/verify.py)
+
+两轮原生检查均为 55 件、234 个器件焊盘、40 个网络，DRC 错误和飞线均为 0。八步中七步首次通过。界面用例因缺少 tkinter 失败，改用 Python 3.15 和 Tk 9 后通过。WorkBuddy 请求侧标识为 deepseek-v4.1-flash，未取得厂商独立回执。未上板。
+
 ## 2026-12-15　Rev F R1 独立复测
 
 [两次原生检查对照](2026-12-15-revf-r1/README.md) · [WorkBuddy 报告](2026-12-15-revf-r1/deepseek/REPORT.md) · [111 次工具调用](2026-12-15-revf-r1/events.json) · [17 对走线 ID](2026-12-15-revf-r1/copper.json)
