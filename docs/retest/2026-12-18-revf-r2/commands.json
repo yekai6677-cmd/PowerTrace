@@ -1,0 +1,42 @@
+[
+ {
+  "command": "python -B RevF-R2/retest/check_inputs.py",
+  "start": "2026-12-18T15:54:40+08:00",
+  "exitCode": 0
+ },
+ {
+  "command": "python -B RevF-R2/tools/verify.py",
+  "start": "2026-12-18T15:54:40+08:00",
+  "exitCode": 0
+ },
+ {
+  "command": "python -B RevF-R2/retest/run_native.py ../R2-EDA-run01",
+  "start": "2026-12-18T15:54:40+08:00",
+  "exitCode": 0
+ },
+ {
+  "command": "python -B RevF-R2/tests/run.py",
+  "start": "2026-12-18T15:54:57+08:00",
+  "exitCode": 0
+ },
+ {
+  "command": "python -B RevF-R2/tests/calibration_test.py",
+  "start": "2026-12-18T15:55:03+08:00",
+  "exitCode": 0
+ },
+ {
+  "command": "python -B RevF-R2/tests/ui.py",
+  "start": "2026-12-18T15:55:03+08:00",
+  "exitCode": 0
+ },
+ {
+  "command": "python -B RevF-R2/prepare.py ../PowerTrace-R2-check",
+  "start": "2026-12-18T15:55:03+08:00",
+  "exitCode": 0
+ },
+ {
+  "command": "python -B RevF-R2/retest/check_inputs.py",
+  "start": "2026-12-18T15:55:04+08:00",
+  "exitCode": 0
+ }
+]

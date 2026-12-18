@@ -1,0 +1,42 @@
+2026-12-18T15:54:40+08:00  exit=0  python -B RevF-R2/retest/check_inputs.py
+SHA256 OK: 267 files; epro 7a8f2e5af12af009d7a01214921931221fa93651a9cf15036a3b77ac61fb01ab
+
+2026-12-18T15:54:40+08:00  exit=0  python -B RevF-R2/tools/verify.py
+PowerTrace-F-R2 55 components, 234 pads, hashes and saved PCB OK
+
+2026-12-18T15:54:40+08:00  exit=0  python -B RevF-R2/retest/run_native.py ../R2-EDA-run01
+PowerTrace-F-R2 55 components, 234 pads, hashes and saved PCB OK
+SHA256 OK: 267 files; epro 7a8f2e5af12af009d7a01214921931221fa93651a9cf15036a3b77ac61fb01ab
+SHA256 OK: 267 files; epro 7a8f2e5af12af009d7a01214921931221fa93651a9cf15036a3b77ac61fb01ab
+PASS: native check, independent copy unchanged, session closed
+
+2026-12-18T15:54:57+08:00  exit=0  python -B RevF-R2/tests/run.py
+R1 b: stopped NOR reads 8128 B, background 0 B
+OK: R2 read R1 sector after reboot
+OK: DC low at startup, insufficient history, wrap, changing input and CH2 only
+d: stopped NOR reads 8128 B, background 0 B
+OK: default CH1 and opt-in CH2 event
+b: stopped NOR reads 4032 B, background 4096 B
+OK: CRC, source, legacy sum
+OK: CH2 only, glitches, tie, clipping, overlapping CH1 glitch
+OK: torn slot, no early erase, overrun
+OK: 50 alternating synthetic events (no timing model)
+OK: no idle budget, wrap to sector 1 and read previous sector
+OK: live, RAM fallback
+Cold read CH2: 10049 B including TRIG and PT1
+OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot
+
+2026-12-18T15:55:03+08:00  exit=0  python -B RevF-R2/tests/calibration_test.py
+OK: two independent corrections and signed held-out residuals
+OK: unstable, missing, duplicate, reversed and invalid inputs rejected
+OK: JSON reload, raw and corrected CSV, extrapolation and overwrite guard
+
+2026-12-18T15:55:03+08:00  exit=0  python -B RevF-R2/tests/ui.py
+OK: DC lines, reconnect, calibration, unstable rejection and result invalidation
+OK: R2 controls, split UART, R1 messages, CH2 metrics, CSV, mismatched/corrupt frames
+
+2026-12-18T15:55:03+08:00  exit=0  python -B RevF-R2/prepare.py ../PowerTrace-R2-check
+<work>\PowerTrace-R2-check\MDK-ARM\PowerTraceC.uvprojx
+
+2026-12-18T15:55:04+08:00  exit=0  python -B RevF-R2/retest/check_inputs.py
+SHA256 OK: 267 files; epro 7a8f2e5af12af009d7a01214921931221fa93651a9cf15036a3b77ac61fb01ab

@@ -46,7 +46,9 @@ python -m pip install -r studio/requirements.txt
 
 运行 `python -B RevF-R2/studio_f.py` 可查看离线合成波形。用 `python -B RevF-R2/prepare.py build/PowerTraceR2` 生成独立 Keil 工程，输出目录需尚不存在。U7 沿用 [FaultBoxC](RevC/STM32/FaultBoxC/)。
 
-**复跑原生 EDA**　执行 `python -B RevF-R2/retest/package.py ../PowerTrace-RevF-R2-DeepSeek.zip` 从 Git HEAD 打包。解压到新目录并进入含 SHA256SUMS 的目录，按 [任务单](RevF-R2/retest/TASK.txt) 执行。使用嘉立创 EDA 专业版 4.1.128 和 PATH 中的 lceda-pro，运行 `python -B RevF-R2/retest/run_native.py ../R2-EDA-run01`。预期返回 `PASS: native check, independent copy unchanged, session closed`，结果在包外新目录。
+**直接复测**　下载 [R2 复测 ZIP](docs/PowerTrace-RevF-R2-DeepSeek.zip)，核对 [SHA-256 与本地执行记录](docs/retest/2026-12-18-revf-r2/README.md)。运行 `python -B docs/retest/2026-12-18-revf-r2/verify.py`，预期显示 `R2 archive OK`。包内 267 个文件已在提交前复跑，尚待 DeepSeek 独立核对。
+
+**复跑原生 EDA**　也可执行 `python -B RevF-R2/retest/package.py ../PowerTrace-RevF-R2-DeepSeek.zip` 从 Git HEAD 打包。解压到新目录并进入含 SHA256SUMS 的目录，按 [任务单](RevF-R2/retest/TASK.txt) 执行。使用嘉立创 EDA 专业版 4.1.128 和 PATH 中的 lceda-pro，运行 `python -B RevF-R2/retest/run_native.py ../R2-EDA-run01`。预期返回 `PASS: native check, independent copy unchanged, session closed`，结果在包外新目录。
 
 ## Rev F R1 原理图与 PCB 改版
 
