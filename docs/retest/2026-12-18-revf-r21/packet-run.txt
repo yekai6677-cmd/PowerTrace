@@ -1,0 +1,72 @@
+2026-12-18T23:39:41+08:00  python -B RevF-R2/retest/check_inputs.py  exit=0
+SHA256 OK: 289 files; epro 7a8f2e5af12af009d7a01214921931221fa93651a9cf15036a3b77ac61fb01ab
+
+2026-12-18T23:39:42+08:00  python -B RevF-R2.1/retest/verify.py  exit=0
+PowerTrace-F-R2 55 components, 234 pads, hashes and saved PCB OK
+R21: 267 R2 baseline entries verified; BIN and HEX agree, 35720 bytes
+
+2026-12-18T23:39:42+08:00  python -B RevF-R2/tests/run.py  exit=0
+R1 b: stopped NOR reads 8128 B, background 0 B
+OK: R2 read R1 sector after reboot
+OK: DC low at startup, insufficient history, wrap, changing input and CH2 only
+d: stopped NOR reads 8128 B, background 0 B
+OK: default CH1 and opt-in CH2 event
+b: stopped NOR reads 4032 B, background 4096 B
+OK: CRC, source, legacy sum
+OK: CH2 only, glitches, tie, clipping, overlapping CH1 glitch
+OK: torn slot, no early erase, overrun
+OK: 50 alternating synthetic events (no timing model)
+OK: no idle budget, wrap to sector 1 and read previous sector
+OK: live, RAM fallback
+Cold read CH2: 10049 B including TRIG and PT1
+OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot
+
+2026-12-18T23:39:44+08:00  python -B RevF-R2.1/tests/run.py  exit=0
+R1 b: stopped NOR reads 8128 B, background 0 B
+R21: TX timeout, incomplete configuration and query during capture
+R21: 800 B blank prefix reused, dirty suffix erased only on event
+R21: pair applied atomically, rejected bad checksum, saved CH2 raw threshold
+OK: R2 read R1 sector after reboot
+R21: query preserves armed channels and DMA
+OK: DC low at startup, insufficient history, wrap, changing input and CH2 only
+d: stopped NOR reads 8156 B, background 0 B
+OK: default CH1 and opt-in CH2 event
+R21: entire burst summary sent after restart
+b: stopped NOR reads 4060 B, background 4096 B
+OK: CRC, source, legacy sum
+OK: CH2 only, glitches, tie, clipping, overlapping CH1 glitch
+R21: precheck hit/miss and injected 47 ms erase accounting
+OK: torn slot, no early erase, overrun
+OK: 50 alternating synthetic events (no timing model)
+OK: no idle budget, wrap to sector 1 and read previous sector
+OK: live, RAM fallback
+Cold read CH2: 10049 B including TRIG and PT1
+R21: transient startup read retried, latest ID retained
+R21: persistent startup read failure protects historical records
+Cold read CH2: 10049 B including TRIG and PT1
+Cold read CH2: 10049 B including TRIG and PT1
+R21: simulated meter to firmware: 4500 -> 4460/4431 mV, 4449 triggers only CH1
+R21: interrupted CH2 header never reappears as a legacy CH1
+R21: R2 and R2.1 cross-read both channels and match NOR byte for byte
+OK: zlib CRC32, original Studio decoder, 1000 pairs after reboot
+
+2026-12-18T23:39:49+08:00  python -B RevF-R2.1/tests/meter_test.py  exit=0
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+2026-12-18T23:39:49+08:00  python -B RevF-R2.1/tests/ui.py  exit=0
+OK: live query, split R21, BUSY and disconnect
+OK: J9 reconnect, K1/K4 readings, unstable rejection, pass/fail and stale preview
+OK: explicit physical threshold, compatible query, exact framed limits and matching ACK
+OK: report includes raw readings, result, optional confirmation, invalidation
+OK: post-trigger, SETERR, editing during query and ACK
+OK: limits, malformed status, timeout and restart
+
+2026-12-18T23:39:52+08:00  python -B RevF-R2.1/prepare.py ../PowerTrace-R21-check  exit=0
+<work>\PowerTrace-R21-check\MDK-ARM\PowerTraceC.uvprojx
+
+2026-12-18T23:39:53+08:00  python -B RevF-R2/retest/check_inputs.py  exit=0
+SHA256 OK: 289 files; epro 7a8f2e5af12af009d7a01214921931221fa93651a9cf15036a3b77ac61fb01ab

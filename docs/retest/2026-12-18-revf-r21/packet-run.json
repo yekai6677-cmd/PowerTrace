@@ -1,0 +1,50 @@
+[
+  {
+    "command": "python -B RevF-R2/retest/check_inputs.py",
+    "started": "2026-12-18T23:39:41+08:00",
+    "finished": "2026-12-18T23:39:42+08:00",
+    "exitCode": 0
+  },
+  {
+    "command": "python -B RevF-R2.1/retest/verify.py",
+    "started": "2026-12-18T23:39:42+08:00",
+    "finished": "2026-12-18T23:39:42+08:00",
+    "exitCode": 0
+  },
+  {
+    "command": "python -B RevF-R2/tests/run.py",
+    "started": "2026-12-18T23:39:42+08:00",
+    "finished": "2026-12-18T23:39:44+08:00",
+    "exitCode": 0
+  },
+  {
+    "command": "python -B RevF-R2.1/tests/run.py",
+    "started": "2026-12-18T23:39:44+08:00",
+    "finished": "2026-12-18T23:39:49+08:00",
+    "exitCode": 0
+  },
+  {
+    "command": "python -B RevF-R2.1/tests/meter_test.py",
+    "started": "2026-12-18T23:39:49+08:00",
+    "finished": "2026-12-18T23:39:49+08:00",
+    "exitCode": 0
+  },
+  {
+    "command": "python -B RevF-R2.1/tests/ui.py",
+    "started": "2026-12-18T23:39:49+08:00",
+    "finished": "2026-12-18T23:39:52+08:00",
+    "exitCode": 0
+  },
+  {
+    "command": "python -B RevF-R2.1/prepare.py ../PowerTrace-R21-check",
+    "started": "2026-12-18T23:39:52+08:00",
+    "finished": "2026-12-18T23:39:53+08:00",
+    "exitCode": 0
+  },
+  {
+    "command": "python -B RevF-R2/retest/check_inputs.py",
+    "started": "2026-12-18T23:39:53+08:00",
+    "finished": "2026-12-18T23:39:53+08:00",
+    "exitCode": 0
+  }
+]

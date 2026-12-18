@@ -16,6 +16,8 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [固件、编译和开发记录](RevF-R2.1/README.md) · [万用表操作](RevF-R2.1/METER.md) · [串口协议](RevF-R2.1/PROTOCOL.md) · [U4 镜像](RevF-R2.1/Images/) · [R2 原板](RevF-R2/README.md) · [复测任务](RevF-R2.1/retest/TASK.txt)
 
+[R2.1 复测 ZIP](docs/PowerTrace-RevF-R2.1-DeepSeek.zip) · [发给 DeepSeek 的说明](docs/retest/2026-12-18-revf-r21/send.txt) · [开发侧复跑与重编译记录](docs/retest/2026-12-18-revf-r21/README.md)。R2.1 的 DeepSeek 独立复测待回传。
+
 - **现场查看**　点击「状态快照」查看实际布防、后窗、预读命中与擦除统计。查询不主动停采。摘要恢复采集后再发送，整帧读取和回卷擦除仍会停采。板上统计无法给出漏记总数。
 - **旧记录兼容**　启动读取失败先重试，持续失败则停写 Flash。先校验记录内容，最后写有效标记。模拟故障与跨版本互读通过。实际停采、掉电恢复、整机精度与检出率待首板验证。
 
@@ -36,6 +38,8 @@ gcc --version
 | 4 · 向导与串口 | `python -B RevF-R2.1/tests/ui.py` | Tk 桌面输出六组 OK，覆盖 J9 重连、状态快照、回执、报告、超时与重启 |
 
 如出现 `No module named tkinter`，用 `py -0p` 查看 Windows 的 Python 安装，选带 Tk 的解释器重试。连接实物前运行 `python -m pip install -r studio/requirements.txt`，用 `python -B RevF-R2.1/studio_f.py` 启动。首次打开为合成波形。
+
+核对交付包和历史日志可运行 `python -B docs/retest/2026-12-18-revf-r21/verify.py`。预期显示 289 项文件、包内 8/8 和公开克隆 4/4。重新执行测试请使用上表命令。
 
 运行 `python -B RevF-R2.1/prepare.py build/PowerTraceR21` 可生成独立 Keil 工程。运行 `python -B RevF-R2.1/retest/package.py ../PowerTrace-RevF-R2.1-DeepSeek.zip` 可从已提交的 R2.1 和原 R2 复测包重建同题材料。两个输出路径均须尚不存在。
 

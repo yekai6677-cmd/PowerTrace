@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "fa1b40cdd961aacf79e508d852767e852904b34e",
+  "zip": "PowerTrace-RevF-R2.1-DeepSeek.zip",
+  "bytes": 5108839,
+  "sha256": "72ca958a34d45aa0675e6b60a303db899e0b41e719d06d6b43b45de61b737816",
+  "manifestEntries": 289,
+  "entries": {
+    "SHA256SUMS": "7f1ac5d7d66498e6ad0cb2cf0141719d30e1097198b6392ded62302d89154366",
+    "RevF-R2.1/Images/PowerTrace-R2.1.bin": "22752f0e59af222cd950522b9955f121d5a3cf7211742ff0569983d37aafe92c",
+    "RevF-R2.1/Images/PowerTrace-R2.1.hex": "85bf39307bc9e7714b813e637ebf0c0d8f704d1550a7275ad3d48e3e1371473a",
+    "RevF-R2/hardware/PowerTrace-F-R2.epro": "7a8f2e5af12af009d7a01214921931221fa93651a9cf15036a3b77ac61fb01ab"
+  },
+  "logs": {
+    "keil.txt": "3efab8284c714d911e2d067b6088c7875235bb738ab0b3899fb1ba886f7e3a0c",
+    "packet-run.json": "7ecd36ac1f77bd03f397bf925b01e6481339bd9a45aa4a99ef3e4138e61fbb05",
+    "packet-run.txt": "cf8640b47da5a0461c1636e992718c3061e6bbe7ad21234c50f8722384b99665",
+    "public-run.json": "dd95a7cfd7b72de55962ce94676202556687dbc8557b1c8721d4f192a80e116a",
+    "public-run.txt": "cbb544bc39e908ac83be32f476d477291d64e6bda8e4a827093ab48a99857788",
+    "send.txt": "343ed0250c5807ef00a001b4fc7330fb794f509f03cab20dbca72a5921fb7c4e"
+  }
+}
