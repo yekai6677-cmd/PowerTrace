@@ -3,3 +3,4 @@
 *.epan2 -text
 *.ecfg -text
 *.eprj3 -text
+*.hex -text
