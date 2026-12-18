@@ -2,7 +2,7 @@
 
 #嘉立创EDA AI生态热身赛
 
-[DeepSeek-V4.1-Flash 开发记录与软件实测](docs/deepseek/README.md) · [R2 调用时间线](docs/deepseek/2026-12-18-revf-r2/events.json) · [同题复核脚本](docs/deepseek/2026-12-18-revf-r2/verify.py)
+[DeepSeek-V4.1-Flash 开发记录与软件实测](docs/deepseek/README.md) · [R2.1 调用时间线](docs/deepseek/2026-12-18-revf-r21/events.json) · [同题复核脚本](docs/deepseek/2026-12-18-revf-r21/verify.py)
 
 > 舵机启动时开发板偶尔复位。能不能做个小盒子，把复位前后的 5 V 电压留下来？
 
@@ -16,7 +16,7 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [固件、编译和开发记录](RevF-R2.1/README.md) · [万用表操作](RevF-R2.1/METER.md) · [串口协议](RevF-R2.1/PROTOCOL.md) · [U4 镜像](RevF-R2.1/Images/) · [R2 原板](RevF-R2/README.md) · [复测任务](RevF-R2.1/retest/TASK.txt)
 
-[R2.1 复测 ZIP](docs/PowerTrace-RevF-R2.1-DeepSeek.zip) · [发给 DeepSeek 的说明](docs/retest/2026-12-18-revf-r21/send.txt) · [开发侧复跑与重编译记录](docs/retest/2026-12-18-revf-r21/README.md)。R2.1 的 DeepSeek 独立复测待回传。
+[R2.1 复测 ZIP](docs/PowerTrace-RevF-R2.1-DeepSeek.zip) · [发给 DeepSeek 的说明](docs/retest/2026-12-18-revf-r21/send.txt) · [开发侧复跑与重编译记录](docs/retest/2026-12-18-revf-r21/README.md)。[DeepSeek 独立复测](docs/deepseek/2026-12-18-revf-r21/README.md) 七步首次通过，界面测试换用带 Tk 的解释器后通过。重编译的 BIN 和 HEX 与原版一致。核对原始证据可运行 `python -B docs/deepseek/2026-12-18-revf-r21/verify.py`，预期显示 36 份回传文件、64 次调用和 8 项输出匹配。
 
 - **现场查看**　点击「状态快照」查看实际布防、后窗、预读命中与擦除统计。查询不主动停采。摘要恢复采集后再发送，整帧读取和回卷擦除仍会停采。板上统计无法给出漏记总数。
 - **旧记录兼容**　启动读取失败先重试，持续失败则停写 Flash。先校验记录内容，最后写有效标记。模拟故障与跨版本互读通过。实际停采、掉电恢复、整机精度与检出率待首板验证。

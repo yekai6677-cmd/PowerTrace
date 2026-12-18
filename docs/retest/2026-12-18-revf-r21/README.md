@@ -1,6 +1,6 @@
 # Rev F R2.1 复测包与交付前验证
 
-2026-12-18，UTC+08:00。以下是开发侧在 Windows 上的实际运行记录。**DeepSeek 的 R2.1 独立复测待回传。** [上一轮 DeepSeek 复测](../../deepseek/2026-12-18-revf-r2/)对应 R2，不能替代本轮结果。
+2026-12-18，UTC+08:00。以下是开发侧在 Windows 上的实际运行记录。**[DeepSeek 的 R2.1 报告及失败重试记录](../../deepseek/2026-12-18-revf-r21/README.md)已于 12 月 19 日核对。** [上一轮 DeepSeek 复测](../../deepseek/2026-12-18-revf-r2/)对应 R2，不能替代本轮结果。
 
 [下载同题 ZIP](../../PowerTrace-RevF-R2.1-DeepSeek.zip) · [发给 DeepSeek 的指令](send.txt) · [完整散列](hashes.json) · [原始任务单](../../../RevF-R2.1/retest/TASK.txt) · [源码快照](https://github.com/yekai6677-cmd/PowerTrace/tree/fa1b40cdd961aacf79e508d852767e852904b34e)
 

@@ -1,5 +1,11 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
+## 2026-12-18　Rev F R2.1 独立复测
+
+[接收核验与勘误](2026-12-18-revf-r21/README.md) · [原报告](2026-12-18-revf-r21/REPORT.md) · [原始回传包](2026-12-18-revf-r21/return.zip) · [64 次调用](2026-12-18-revf-r21/events.json) · [离线核验](2026-12-18-revf-r21/verify.py)
+
+同题八步有七步首次通过。Tk 首次缺失，换解释器后通过。Keil 重编译的 BIN、HEX 与发布版一致。未烧录或上板。报告提出高档布防余量、串口回执和 Flash 故障覆盖问题。模型 ID 来自宿主记录。
+
 ## 2026-12-18　Rev F R2 独立复测
 
 [两次原生结果与风险处置](2026-12-18-revf-r2/README.md) · [原报告](2026-12-18-revf-r2/REPORT.md) · [回传包](2026-12-18-revf-r2/return.zip) · [100 次调用](2026-12-18-revf-r2/events.json) · [复核脚本](2026-12-18-revf-r2/verify.py)
