@@ -8,6 +8,33 @@
 
 PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。主机与测试源各用一颗 STM32。用户追加“再看一下电源端”时，工具会在原工程副本上增加第二路。分板版本各自供电，合板版本共用一个 USB-C。
 
+[目标验收表](docs/competition-acceptance.md) · [三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
+
+## Rev F R1 原理图与 PCB 改版
+
+**当前候选版**把外测和自测的切换移到板上。Rev E 用 J6 跳帽选择通道，R1 移除 J6、J7，改用双刀双掷开关 SW1 同时切换两路。外测时 J4 接负载端、J5 接电源端，自测时两路接同一测试信号。切换前先断开 USB 和外部输入。实物拨向、触点和插拔间隙待首板核验。
+
+| Rev F R1 顶层布线 | Rev F R1 底层布线 |
+|:---:|:---:|
+| ![顶层，双通道模拟走线与右侧开关](RevF/docs/PowerTrace-F-top-copper.png) | ![底层，信号走线与接地铺铜](RevF/docs/PowerTrace-F-bottom-copper.png) |
+
+| 布局与布线 | Rev E | Rev F R1 |
+|---|---:|---:|
+| 板框 | 47 × 49 mm | 50 × 49 mm |
+| 元器件 / 封装焊盘 | 59 / 242 | 58 / 244 |
+| 两组 SWD 排针中心距 | 4.70 mm | 6.86 mm |
+| 走线段数 | 389 | 388 |
+| 过孔总数 / 接地过孔 | 69 / 38 | 86 / 55 |
+
+新增的 3 mm 板宽用于开关、测试点和装配间隙。54 个器件保留原位，J2、J5、J8 调整位置。双路 ADC 走线保留在顶层，增设 17 个接地缝合孔、4 个测试点和 2 个支撑孔。
+
+**347 段走线的网络和几何一致**，其中 330 段保留原对象 ID，另有 17 段仅更换 ID。两次原生 EDA 复测都核对了 244 个焊盘和 42 个网络，DRC 错误与飞线均为 0。[逐段对照](docs/deepseek/2026-12-15-revf-r1/copper.json) · [原生复测与失败记录](docs/deepseek/2026-12-15-revf-r1/README.md)
+
+- **设计源文件**　[嘉立创 EDA 工程目录](RevF/hardware/PowerTrace-F/) · [单文件导入包](RevF/hardware/PowerTrace-F.epro) · [主机原理图](RevF/docs/P1.png) · [自测原理图](RevF/docs/P2.png)
+- **装配与程序**　[设计和接线](RevF/README.md) · [顶面装配图](RevF/docs/PowerTrace-F-top-silk.png) · [Gerber、BOM、CPL](RevF/fabrication/PowerTrace-F/) · [主机固件](RevF/App/) · [测试源固件](RevC/STM32/FaultBoxC/) · [上位机](RevF/studio_f.py)
+
+## 历史版本
+
 **Rev E 紧凑合板**　[工程与装配说明](RevE/README.md) · [同尺度打印对比](RevE/docs/Size-DE.pdf) · [可编辑工程](RevE/hardware/PowerTrace-E.epro) · [制造文件](RevE/fabrication/PowerTrace-E/)。重新布局 55 件，缩至 47 × 49 mm，板框面积减少 26.6%。原理图、BOM、针序和固件不变。
 
 **Rev D 合板**　[接线、烧录与三档万用表核对](RevD/README.md) · [导入嘉立创 EDA](RevD/hardware/PowerTrace-D.epro) · [顶面布线](RevD/docs/PowerTrace-D-top-copper.png) · [单板制造包](RevD/fabrication/PowerTrace-D/)。56 × 56 mm，59 个器件全部从顶面装配。外测前拔掉 J6 的两只跳帽并断开 J9。
@@ -33,7 +60,7 @@ python tests/acceptance.py
 
 Studio 默认打开合成波形。切换 5 ms、20 ms 和长跌落，移动光标读电压，再把数据导出 CSV 并重新打开。样例文件为 [synthetic-5ms.csv](examples/synthetic-5ms.csv)。实时串口需额外安装 `python -m pip install -r studio/requirements.txt`。
 
-## 选哪两块板
+## A、B 分板版本选型
 
 需要比较电源端和负载端时选 B 版主机。只做单点演示可选 A 版。**两版主机二选一，另配一块 FaultBox**。原生工程按目录保存，需要下载整个仓库并解压，打开对应的 `.eprj3`，保留同级的 sch、pcb、panel 目录。A 和 B 共享工程身份，建议先关闭一个版本再打开另一个。
 
@@ -78,6 +105,33 @@ python agent/wish.py source --eda
 ```
 
 每次运行输出独立的 `build/run-*/` 目录。base 和 source 在专业版项目目录创建带随机后缀的新工程，upgrade 读取随仓库提供的 A 版并复制后局部修改。请逐条运行，同一版本的中间文件共用 build 子目录。发生 DRC 或一致性错误时脚本停止，保留中间数据。不要直接把未完成的中间文件送厂。当前改版适用于本仓库已验证的基线。更改器件库版本、引脚或布局后应重新评估布线和锁定范围。
+
+## Rev F R1 复现
+
+三个案例均可在电脑上离线运行。Windows 复现环境使用 Python 3.15、MinGW-w64 GCC 和 Tk。
+
+1. 安装 Git 和 Python 3.10 或更高版本，在 Python 安装器中勾选 Tcl/Tk 和加入 PATH。
+2. 安装支持 C11 的 GCC，例如 Windows 的 MinGW-w64，并将其 `bin` 目录加入 PATH。打开新终端，运行 `gcc --version` 确认安装。
+3. 在桌面会话中运行 `python -m tkinter`，看到示例窗口后关闭。克隆仓库并进入项目目录。
+
+```sh
+git clone https://github.com/yekai6677-cmd/PowerTrace.git
+cd PowerTrace
+```
+
+| 案例 | 在仓库根目录运行 | 预期结果 |
+|---|---|---|
+| 1 · 核对 PCB 与制造文件 | `python -B RevF/tools/verify.py` | 输出 `PowerTrace-F 58 components, 244 pads, hashes and saved PCB OK`，开关网络、走线、钻孔和文件哈希检查通过 |
+| 2 · 固件主机仿真 | `python -B RevF/tests/run.py` | 50 个合成事件，触发、CRC、旧记录和存储异常测试通过。Studio 解出 1000 对采样值，事件 ID 51，合成脉宽 20 ms |
+| 3 · Tk 控件与分段串口解析 | `python -B RevF/tests/ui.py` | 输出 `Studio F controls and split UART lines OK`，退出码为 0 |
+
+**复算 Rev E 到 R1 的走线差异**。下列命令核验两次 EDA 复测输出和原包的 255 个文件，再读取两版 PCB。预期输出含 `330 same ID + 17 new IDs = 347 matching` 和 `68 vias`。[R1 原始复测包](docs/PowerTrace-RevF-DeepSeek-R1.zip)
+
+```sh
+python -B docs/deepseek/2026-12-15-revf-r1/verify.py docs/PowerTrace-RevF-DeepSeek-R1.zip
+```
+
+**在嘉立创 EDA 中重新检查**。解压上面的复测包，进入含 `SHA256SUMS` 和 `TASK.txt` 的解压根目录。准备好嘉立创 EDA 专业版及 PATH 中的 `lceda-pro`，按 `TASK.txt` 运行 `python -B RevF/retest/run_native.py ../RevF-run01`。脚本在临时副本中执行原生检查，成功时输出 `PASS: native check, independent copy unchanged, session closed`。每次运行使用新的输出目录。
 
 ## 预算和验证
 
