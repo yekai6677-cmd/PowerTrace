@@ -1,0 +1,13 @@
+{
+  "task": "upgrade",
+  "clauses": [
+    {
+      "text": "我想把供电端和舵机那端的波形放在一起看",
+      "kind": "goal"
+    },
+    {
+      "text": "原接口保留",
+      "kind": "lock"
+    }
+  ]
+}

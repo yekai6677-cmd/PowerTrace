@@ -70,7 +70,7 @@ return roots""",encoding='utf8')
         subprocess.run(['node','tests/locks.js',str(work/'hardware/PowerTrace-B')],check=True)
     print('Verified files',work)
 if __name__=='__main__':
-    from wish import plan, input_hash
+    from wish import make_plan, input_hash
     try:
         spec = json.loads((root/'build/plan.json').read_text(encoding='utf8'))
         if len(sys.argv) != 2 or spec.get('status') != 'ready':
@@ -78,8 +78,7 @@ if __name__=='__main__':
         text = spec['wish']
         if not isinstance(text, str) or input_hash(text) != sys.argv[1]:
             raise ValueError
-        expected = plan(text)
-        expected['input_hash'] = input_hash(text)
+        expected = make_plan(text, spec.get('intent'))
         if spec != expected or expected['status'] != 'ready':
             raise ValueError
     except (OSError, ValueError, AttributeError, KeyError, TypeError):

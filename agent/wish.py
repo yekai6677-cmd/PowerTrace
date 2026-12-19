@@ -2,8 +2,10 @@
 from pathlib import Path
 import hashlib,tempfile
 if __package__:
+    from . import model, preflight
     from .requirements import normalize, conflicts
 else:
+    import model, preflight
     from requirements import normalize, conflicts
 import sys,re,os,subprocess,json,argparse
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,12 +14,29 @@ sys.stdout.reconfigure(encoding='utf8')
 def design(name,ch):
     code=f"JSON.stringify(require('./agent/design')('{name}',{ch}).parts)"
     return json.loads(subprocess.check_output(['node','-p',code]))
-def plan(text):
+def plan(text, intent=None):
+    if not text.strip() or len(text)>4096:
+        raise ValueError('请提供不超过 4096 字符的非空需求')
+    task = None if intent is None else model.validate(text, intent)
     t = normalize(text)
+    review = 'r2' in t and re.search('检查|核对|审查|评估|查验|复核|风险|只读',t)
+    if task=='review_r2' or (not task and review):
+        if not review or re.search('生成|改版|重新布|加一路|更换|下单|改成', t):
+            raise ValueError('只允许明确检查现有 R2，不执行改板或下单')
+        return preflight.review(text)
+    if review:
+        raise ValueError('原文要求检查 R2，模型未选择只读审查')
     second = bool(re.search('双路|双通道|第二路|加一路|增一路|两路|2路|2通道|ch2|新通道', t))
     fault = bool(re.search('故障源|故障盒|faultbox|跌落源', t))
-    reasons = conflicts(t, second, fault)
-    if not reasons and not second and not fault and not re.search('powertrace|记录|跌落|供电|复位|电压', t):
+    reasons = conflicts(t, second or task=='upgrade', fault or task=='source')
+    if task:
+        if task=='source' and not fault and re.search('记录|检测|监测|测量|采集|复位',t):
+            reasons.append('原文要求记录或测量，不能改为故障源')
+        if (second and task!='upgrade') or (fault and task!='source') or (
+                task!='base' and re.search('单路|单通道|仅一路',t)):
+            reasons.append('模型任务与原文指定的通道或故障源不符')
+        second, fault = task=='upgrade', task=='source'
+    if not reasons and not task and not second and not fault and not re.search('powertrace|记录|跌落|供电|复位|电压', t):
         reasons.append('需要明确记录仪、增设第二路或故障源')
     if reasons:
         return dict(status='blocked',reasons=reasons,wish=text)
@@ -50,19 +69,62 @@ def save(spec):
     os.replace(f.name, dest)
 
 
+def make_plan(text, intent=None):
+    spec = plan(text, intent)
+    if intent is not None:
+        spec['intent'] = intent
+        spec['origin'] = 'host'
+    spec['input_hash'] = input_hash(text)
+    return spec
+
+
+class PlannerParser(argparse.ArgumentParser):
+    def error(self, message):
+        save(dict(status='blocked',reasons=['命令行参数错误']))
+        super().error(message)
+
+
 def main():
-    parser = argparse.ArgumentParser()
+    parser = PlannerParser(allow_abbrev=False)
     parser.add_argument('text', help='一句愿望或 examples 下的案例编号')
     parser.add_argument('--eda',action='store_true',help='在嘉立创 EDA 专业版生成独立工程与制造包')
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--provider',choices=model.ENDPOINTS,help='仅显式指定时联网')
+    source.add_argument('--prompt',action='store_true',help='生成宿主大模型所需的消息')
+    parser.add_argument('--model', help='API 模型 ID')
+    source.add_argument('--intent',metavar='JSON',help='宿主模型输出文件，- 从 stdin 读取')
     opts = parser.parse_args()
     examples = json.loads(Path('examples/cases.json').read_text(encoding='utf8'))
     text = examples.get(opts.text,{}).get('wish',opts.text)
     key = input_hash(text)
     save(dict(status='pending', input_hash=key))
-    spec = plan(text)
-    spec['input_hash'] = key
+    try:
+        intent = None
+        if opts.model and not opts.provider:
+            raise ValueError('--model 必须与 --provider 一起指定')
+        if opts.eda and (opts.prompt or opts.provider):
+            raise ValueError('联网规划或生成提示词时禁止同时运行 EDA')
+        if opts.prompt:
+            result = dict(status='awaiting_model',input_hash=key,messages=model.prompt(text))
+            save(result)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0
+        if opts.provider:
+            intent, actual = model.ask(opts.provider,opts.model,text)
+        elif opts.intent is not None:
+            intent = model.read_intent(opts.intent)
+        if opts.intent is not None and intent is None:
+            raise ValueError('模型没有给出任务')
+        spec = make_plan(text, intent)
+        if opts.provider:
+            spec.update(origin=opts.provider,requested_model=opts.model,returned_model=actual)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        reason = str(exc) if type(exc) is ValueError else '无法获取有效的计划或 JSON，已停止'
+        spec = dict(status='blocked',wish=text,input_hash=key,reasons=[reason])
     save(spec)
     print(json.dumps({k:v for k,v in spec.items() if k!='parts'},ensure_ascii=False,indent=2),flush=True)
+    if spec['status']=='hold':
+        return 3
     if spec['status']!='ready':
         return 2
     if opts.eda:

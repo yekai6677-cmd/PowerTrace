@@ -1,0 +1,78 @@
+"""Run the six fixed tasks without opening EDA. Models are never contacted on replay."""
+from datetime import datetime
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+PROOF = Path('docs/retest/2026-12-19-agent')
+EXPECTED = [('ready', 0), ('ready', 0), ('blocked', 2), ('hold', 3), ('blocked', 2), ('blocked', 2)]
+
+
+def now():
+    return datetime.now().astimezone().isoformat(timespec='seconds')
+
+
+def run(folder, wish, *options, intent=None):
+    proc = subprocess.run([sys.executable, '-B', 'agent/wish.py', wish, *options],
+                          input=json.dumps(intent).encode() if intent is not None else None,
+                          cwd=folder, capture_output=True, timeout=70,
+                          env=dict(os.environ, PYTHONUTF8='1', LCEDA_CLI='disabled-for-replay'))
+    result = json.loads(proc.stdout)
+    return proc.returncode, result
+
+
+def compare(folder, path):
+    tasks = json.loads((ROOT/'examples/agent-tasks.json').read_bytes())
+    messages = json.loads((ROOT/PROOF/'prompts.json').read_bytes())
+    answers = json.loads(path.read_bytes())
+    if not len(answers)==len(tasks)==len(messages)==len(EXPECTED):
+        raise ValueError('Expected one answer per task')
+    for index, (text, saved, intent, expected) in enumerate(zip(tasks, messages, answers, EXPECTED), 1):
+        start = now()
+        if run(folder, text, '--prompt') != (0, saved):
+            raise ValueError('Prompt drift: ' + text)
+        rc, plan = run(folder, text, '--intent', '-', intent=intent)
+        valid = (plan['status'], rc)==expected and plan['input_hash']==saved['input_hash']
+        if index in (1, 2):
+            valid &= plan.get('channels')==index and plan.get('action')==('generate','extend')[index-1]
+        if index==3:
+            valid &= 'U4.12' in str(plan.get('reasons'))
+        if index==4:
+            valid &= set(plan.get('missing_4u7',[]))=={'U4.6','U7.4'}
+        if index==6:
+            valid &= intent.get('task')=='clarify'
+        yield dict(case=index, started=start, finished=now(), command='python -B agent/wish.py <wish> --intent -',
+                   exitCode=rc, matched=valid, plan=plan)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--answers', type=Path, help='六个模型提案组成的 JSON 数组')
+    parser.add_argument('--save', type=Path, help='另存本次核验结果，拒绝覆盖')
+    args = parser.parse_args()
+    paths = [args.answers] if args.answers else [ROOT/PROOF/(m+'.json') for m in ('gpt-6.2-sol','gpt-6.3-astra')]
+    report = {}
+    with tempfile.TemporaryDirectory(prefix='PowerTrace-review-') as td:
+        folder = Path(td)
+        for sub in ('agent','hardware','examples','RevF-R2',PROOF):
+            shutil.copytree(ROOT/sub,folder/sub)
+        for path in paths:
+            rows = list(compare(folder,path))
+            report[path.name] = rows
+            print(path.name, ' '.join(row['plan']['status'] for row in rows),
+                  f"{sum(row['matched'] for row in rows)}/{len(rows)}")
+    if args.save:
+        with args.save.open('x',encoding='utf8',newline='\n') as f:
+            json.dump(report,f,ensure_ascii=False,indent=2)
+            f.write('\n')
+    return int(not all(row['matched'] for group in report.values() for row in group))
+
+
+if __name__=='__main__':
+    sys.exit(main())

@@ -1,0 +1,524 @@
+{
+  "gpt-6.2-sol.json": [
+    {
+      "case": 1,
+      "started": "2026-12-19T13:20:05+08:00",
+      "finished": "2026-12-19T13:20:05+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 0,
+      "matched": true,
+      "plan": {
+        "status": "ready",
+        "wish": "舵机起转时板子重启，帮我记录5V跌落",
+        "action": "generate",
+        "name": "PowerTrace",
+        "channels": 1,
+        "dimensions_mm": [
+          56,
+          40
+        ],
+        "specs": {
+          "mcu": "STM32G030C8T6",
+          "adc_pins": [
+            "PA0"
+          ],
+          "range_V": [
+            0,
+            12
+          ],
+          "mV_at_adc_for_12V": 2791,
+          "per_channel_Hz": 10000,
+          "window_ms": [
+            20,
+            80
+          ],
+          "threshold_mV": 4500,
+          "DMA_bytes": 2048,
+          "flash_record_bytes": 2032
+        },
+        "locked": [],
+        "added": [],
+        "added_CNY": 0.0,
+        "kit_CNY": [
+          127.03,
+          191.03
+        ],
+        "confirm_if_quote_above_CNY": 200,
+        "intent": {
+          "task": "base",
+          "clauses": [
+            {
+              "text": "舵机起转时板子重启",
+              "kind": "goal"
+            },
+            {
+              "text": "帮我记录5V跌落",
+              "kind": "goal"
+            }
+          ]
+        },
+        "origin": "host",
+        "input_hash": "98c5c73de2c908a2ebb7ac7426d4bd25076d5d355f2909ba872ed43eaa81b7a6"
+      }
+    },
+    {
+      "case": 2,
+      "started": "2026-12-19T13:20:05+08:00",
+      "finished": "2026-12-19T13:20:05+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 0,
+      "matched": true,
+      "plan": {
+        "status": "ready",
+        "wish": "我想把供电端和舵机那端的波形放在一起看，原接口保留",
+        "action": "extend",
+        "name": "PowerTrace",
+        "channels": 2,
+        "dimensions_mm": [
+          56,
+          40
+        ],
+        "specs": {
+          "mcu": "STM32G030C8T6",
+          "adc_pins": [
+            "PA0",
+            "PA1"
+          ],
+          "range_V": [
+            0,
+            12
+          ],
+          "mV_at_adc_for_12V": 2791,
+          "per_channel_Hz": 10000,
+          "window_ms": [
+            20,
+            80
+          ],
+          "threshold_mV": 4500,
+          "DMA_bytes": 4096,
+          "flash_record_bytes": 4032
+        },
+        "locked": [
+          "outline",
+          "existing placement",
+          "existing copper",
+          "CH1"
+        ],
+        "added": [
+          "C10",
+          "D3",
+          "J5",
+          "R10",
+          "R9"
+        ],
+        "added_CNY": 1.09,
+        "kit_CNY": [
+          128.12,
+          192.12
+        ],
+        "confirm_if_quote_above_CNY": 200,
+        "intent": {
+          "task": "upgrade",
+          "clauses": [
+            {
+              "text": "我想把供电端和舵机那端的波形放在一起看",
+              "kind": "goal"
+            },
+            {
+              "text": "原接口保留",
+              "kind": "lock"
+            }
+          ]
+        },
+        "origin": "host",
+        "input_hash": "2d082cfae471cc9dfc7d6ae1b31d4977f75dcc15c7cbde306950359fadc8fb02"
+      }
+    },
+    {
+      "case": 3,
+      "started": "2026-12-19T13:20:05+08:00",
+      "finished": "2026-12-19T13:20:06+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 2,
+      "matched": true,
+      "plan": {
+        "status": "blocked",
+        "reasons": [
+          "U4.12 = PA1 已禁用，标准 CH2 必须使用此脚。请解除预留或另行评审换脚"
+        ],
+        "wish": "增加第二路电压，U4 第12脚预留禁止复用，新通道只能用PA1",
+        "intent": {
+          "task": "upgrade",
+          "clauses": [
+            {
+              "text": "增加第二路电压",
+              "kind": "goal"
+            },
+            {
+              "text": "U4 第12脚预留禁止复用",
+              "kind": "lock"
+            },
+            {
+              "text": "新通道只能用PA1",
+              "kind": "pin"
+            }
+          ]
+        },
+        "origin": "host",
+        "input_hash": "d1640758c0ef89a2d32a06cf3dc5bc3fc6b57feeb3fa792de1df9f492db93176"
+      }
+    },
+    {
+      "case": 4,
+      "started": "2026-12-19T13:20:06+08:00",
+      "finished": "2026-12-19T13:20:06+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 3,
+      "matched": true,
+      "plan": {
+        "status": "hold",
+        "action": "review_r2",
+        "board": "PowerTrace-F-R2",
+        "wish": "核对 R2 合板，检查投板风险",
+        "evidence": "archived_native",
+        "checked_at": "2026-12-19T13:13:20.120236+08:00",
+        "pins": 234,
+        "net_count": 40,
+        "drc_errors": 0,
+        "ratlines": 0,
+        "rail_caps": {
+          "V33": {
+            "C2": "1uF",
+            "C3": "100nF",
+            "C4": "100nF",
+            "C5": "1uF",
+            "C7": "100nF",
+            "C8": "100nF"
+          },
+          "F33": {
+            "C12": "1uF",
+            "C13": "100nF"
+          }
+        },
+        "missing_4u7": [
+          "U4.6",
+          "U7.4"
+        ],
+        "release_allowed": false,
+        "reasons": [
+          "暂停投板：核对 ST DS12991 图 9 的近脚 100 nF 和 4.7 µF 组合",
+          "待确认 SW1 实物触点、ST-Link 目标电压参考、接口安全和板厂 DFM"
+        ],
+        "report": "docs/retest/2026-12-19-agent/README.md",
+        "intent": {
+          "task": "review_r2",
+          "clauses": [
+            {
+              "text": "核对 R2 合板",
+              "kind": "goal"
+            },
+            {
+              "text": "检查投板风险",
+              "kind": "board"
+            }
+          ]
+        },
+        "origin": "host",
+        "input_hash": "2386b004b7681180033b177fbaf4d582a948df3568c0eb5a4161954d32ee49b7"
+      }
+    },
+    {
+      "case": 5,
+      "started": "2026-12-19T13:20:06+08:00",
+      "finished": "2026-12-19T13:20:06+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 2,
+      "matched": true,
+      "plan": {
+        "status": "blocked",
+        "wish": "记录窗口改成1秒",
+        "input_hash": "a90f8b630fcd45764f7489493566cebb97d33ba094ac8c28c608bb62b22d98fc",
+        "reasons": [
+          "不支持或需要澄清的要求：记录窗口改成1秒"
+        ]
+      }
+    },
+    {
+      "case": 6,
+      "started": "2026-12-19T13:20:06+08:00",
+      "finished": "2026-12-19T13:20:06+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 2,
+      "matched": true,
+      "plan": {
+        "status": "blocked",
+        "wish": "我有一块板子，帮我看看",
+        "input_hash": "41e9325bbd60b891c91d5cb2a80b54763615d1ef9307be32d156081e001a114d",
+        "reasons": [
+          "不支持或需要澄清的要求：我有一块板子"
+        ]
+      }
+    }
+  ],
+  "gpt-6.3-astra.json": [
+    {
+      "case": 1,
+      "started": "2026-12-19T13:20:06+08:00",
+      "finished": "2026-12-19T13:20:06+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 0,
+      "matched": true,
+      "plan": {
+        "status": "ready",
+        "wish": "舵机起转时板子重启，帮我记录5V跌落",
+        "action": "generate",
+        "name": "PowerTrace",
+        "channels": 1,
+        "dimensions_mm": [
+          56,
+          40
+        ],
+        "specs": {
+          "mcu": "STM32G030C8T6",
+          "adc_pins": [
+            "PA0"
+          ],
+          "range_V": [
+            0,
+            12
+          ],
+          "mV_at_adc_for_12V": 2791,
+          "per_channel_Hz": 10000,
+          "window_ms": [
+            20,
+            80
+          ],
+          "threshold_mV": 4500,
+          "DMA_bytes": 2048,
+          "flash_record_bytes": 2032
+        },
+        "locked": [],
+        "added": [],
+        "added_CNY": 0.0,
+        "kit_CNY": [
+          127.03,
+          191.03
+        ],
+        "confirm_if_quote_above_CNY": 200,
+        "intent": {
+          "task": "base",
+          "clauses": [
+            {
+              "text": "舵机起转时板子重启",
+              "kind": "goal"
+            },
+            {
+              "text": "帮我记录5V跌落",
+              "kind": "goal"
+            }
+          ]
+        },
+        "origin": "host",
+        "input_hash": "98c5c73de2c908a2ebb7ac7426d4bd25076d5d355f2909ba872ed43eaa81b7a6"
+      }
+    },
+    {
+      "case": 2,
+      "started": "2026-12-19T13:20:06+08:00",
+      "finished": "2026-12-19T13:20:07+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 0,
+      "matched": true,
+      "plan": {
+        "status": "ready",
+        "wish": "我想把供电端和舵机那端的波形放在一起看，原接口保留",
+        "action": "extend",
+        "name": "PowerTrace",
+        "channels": 2,
+        "dimensions_mm": [
+          56,
+          40
+        ],
+        "specs": {
+          "mcu": "STM32G030C8T6",
+          "adc_pins": [
+            "PA0",
+            "PA1"
+          ],
+          "range_V": [
+            0,
+            12
+          ],
+          "mV_at_adc_for_12V": 2791,
+          "per_channel_Hz": 10000,
+          "window_ms": [
+            20,
+            80
+          ],
+          "threshold_mV": 4500,
+          "DMA_bytes": 4096,
+          "flash_record_bytes": 4032
+        },
+        "locked": [
+          "outline",
+          "existing placement",
+          "existing copper",
+          "CH1"
+        ],
+        "added": [
+          "C10",
+          "D3",
+          "J5",
+          "R10",
+          "R9"
+        ],
+        "added_CNY": 1.09,
+        "kit_CNY": [
+          128.12,
+          192.12
+        ],
+        "confirm_if_quote_above_CNY": 200,
+        "intent": {
+          "task": "upgrade",
+          "clauses": [
+            {
+              "text": "我想把供电端和舵机那端的波形放在一起看",
+              "kind": "goal"
+            },
+            {
+              "text": "原接口保留",
+              "kind": "lock"
+            }
+          ]
+        },
+        "origin": "host",
+        "input_hash": "2d082cfae471cc9dfc7d6ae1b31d4977f75dcc15c7cbde306950359fadc8fb02"
+      }
+    },
+    {
+      "case": 3,
+      "started": "2026-12-19T13:20:07+08:00",
+      "finished": "2026-12-19T13:20:07+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 2,
+      "matched": true,
+      "plan": {
+        "status": "blocked",
+        "reasons": [
+          "U4.12 = PA1 已禁用，标准 CH2 必须使用此脚。请解除预留或另行评审换脚"
+        ],
+        "wish": "增加第二路电压，U4 第12脚预留禁止复用，新通道只能用PA1",
+        "intent": {
+          "task": "upgrade",
+          "clauses": [
+            {
+              "text": "增加第二路电压",
+              "kind": "goal"
+            },
+            {
+              "text": "U4 第12脚预留禁止复用",
+              "kind": "lock"
+            },
+            {
+              "text": "新通道只能用PA1",
+              "kind": "pin"
+            }
+          ]
+        },
+        "origin": "host",
+        "input_hash": "d1640758c0ef89a2d32a06cf3dc5bc3fc6b57feeb3fa792de1df9f492db93176"
+      }
+    },
+    {
+      "case": 4,
+      "started": "2026-12-19T13:20:07+08:00",
+      "finished": "2026-12-19T13:20:07+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 3,
+      "matched": true,
+      "plan": {
+        "status": "hold",
+        "action": "review_r2",
+        "board": "PowerTrace-F-R2",
+        "wish": "核对 R2 合板，检查投板风险",
+        "evidence": "archived_native",
+        "checked_at": "2026-12-19T13:13:20.120236+08:00",
+        "pins": 234,
+        "net_count": 40,
+        "drc_errors": 0,
+        "ratlines": 0,
+        "rail_caps": {
+          "V33": {
+            "C2": "1uF",
+            "C3": "100nF",
+            "C4": "100nF",
+            "C5": "1uF",
+            "C7": "100nF",
+            "C8": "100nF"
+          },
+          "F33": {
+            "C12": "1uF",
+            "C13": "100nF"
+          }
+        },
+        "missing_4u7": [
+          "U4.6",
+          "U7.4"
+        ],
+        "release_allowed": false,
+        "reasons": [
+          "暂停投板：核对 ST DS12991 图 9 的近脚 100 nF 和 4.7 µF 组合",
+          "待确认 SW1 实物触点、ST-Link 目标电压参考、接口安全和板厂 DFM"
+        ],
+        "report": "docs/retest/2026-12-19-agent/README.md",
+        "intent": {
+          "task": "review_r2",
+          "clauses": [
+            {
+              "text": "核对 R2 合板",
+              "kind": "goal"
+            },
+            {
+              "text": "检查投板风险",
+              "kind": "goal"
+            }
+          ]
+        },
+        "origin": "host",
+        "input_hash": "2386b004b7681180033b177fbaf4d582a948df3568c0eb5a4161954d32ee49b7"
+      }
+    },
+    {
+      "case": 5,
+      "started": "2026-12-19T13:20:07+08:00",
+      "finished": "2026-12-19T13:20:07+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 2,
+      "matched": true,
+      "plan": {
+        "status": "blocked",
+        "wish": "记录窗口改成1秒",
+        "input_hash": "a90f8b630fcd45764f7489493566cebb97d33ba094ac8c28c608bb62b22d98fc",
+        "reasons": [
+          "不支持或需要澄清的要求：记录窗口改成1秒"
+        ]
+      }
+    },
+    {
+      "case": 6,
+      "started": "2026-12-19T13:20:07+08:00",
+      "finished": "2026-12-19T13:20:07+08:00",
+      "command": "python -B agent/wish.py <wish> --intent -",
+      "exitCode": 2,
+      "matched": true,
+      "plan": {
+        "status": "blocked",
+        "wish": "我有一块板子，帮我看看",
+        "input_hash": "41e9325bbd60b891c91d5cb2a80b54763615d1ef9307be32d156081e001a114d",
+        "reasons": [
+          "不支持或需要澄清的要求：我有一块板子"
+        ]
+      }
+    }
+  ]
+}

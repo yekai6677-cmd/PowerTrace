@@ -1,0 +1,80 @@
+[
+  {
+    "task": "base",
+    "clauses": [
+      {
+        "text": "舵机起转时板子重启",
+        "kind": "goal"
+      },
+      {
+        "text": "帮我记录5V跌落",
+        "kind": "goal"
+      }
+    ]
+  },
+  {
+    "task": "upgrade",
+    "clauses": [
+      {
+        "text": "我想把供电端和舵机那端的波形放在一起看",
+        "kind": "goal"
+      },
+      {
+        "text": "原接口保留",
+        "kind": "lock"
+      }
+    ]
+  },
+  {
+    "task": "upgrade",
+    "clauses": [
+      {
+        "text": "增加第二路电压",
+        "kind": "goal"
+      },
+      {
+        "text": "U4 第12脚预留禁止复用",
+        "kind": "lock"
+      },
+      {
+        "text": "新通道只能用PA1",
+        "kind": "pin"
+      }
+    ]
+  },
+  {
+    "task": "review_r2",
+    "clauses": [
+      {
+        "text": "核对 R2 合板",
+        "kind": "goal"
+      },
+      {
+        "text": "检查投板风险",
+        "kind": "board"
+      }
+    ]
+  },
+  {
+    "task": "clarify",
+    "clauses": [
+      {
+        "text": "记录窗口改成1秒",
+        "kind": "unsupported"
+      }
+    ]
+  },
+  {
+    "task": "clarify",
+    "clauses": [
+      {
+        "text": "我有一块板子",
+        "kind": "ambiguous"
+      },
+      {
+        "text": "帮我看看",
+        "kind": "ambiguous"
+      }
+    ]
+  }
+]

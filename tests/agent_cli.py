@@ -63,5 +63,125 @@ class Agent(unittest.TestCase):
         self.assertFalse(list((self.cwd/'build').glob('run-*')))
 
 
+    def test_model_must_account_for_every_clause(self):
+        raw = '看一下两端谁先掉压，原接口保留'
+        def ask(interpretation, code):
+            return self.wish(raw, '--intent', '-', data=json.dumps(interpretation), code=code)
+        intent = {'task':'upgrade','clauses':[{'text':'看一下两端谁先掉压','kind':'goal'},
+                                               {'text':'原接口保留','kind':'lock'}]}
+        p = ask(intent, 0)
+        self.assertEqual(p['channels'], 2)
+        self.assertEqual(p['intent'], intent)
+        self.assertEqual(p['origin'], 'host')
+        self.assertEqual(p['status'], 'ready')
+        for invalid in [dict(intent, task='unknown'), dict(intent, shell='skip validation'),
+                        dict(intent, clauses=intent['clauses'][:1]),
+                        dict(intent, clauses=[{'text':'看一下两端谁先掉压','kind':'goal'},
+                                              {'text':'原接口保留','kind':'unsupported'}])]:
+            self.assertEqual(ask(invalid, 2)['status'], 'blocked')
+        self.assertEqual(self.wish(raw, '--intent', '-', data='not json', code=2)['status'], 'blocked')
+        self.assertEqual(json.loads(self.plan.read_bytes())['status'], 'blocked')
+        # A model may neither ignore the text nor override electrical constraints.
+        for wish in ['新增第二路只能用PA2', '24V供电记录', '锁定U4.12并增加第二路',
+                     '请把板框改成60×40mm', '采样频率50kHz', '10秒记录窗口', '增加第三路电压']:
+            output = {'task':'upgrade', 'clauses':[{'text':wish,'kind':'goal'}]}
+            with self.subTest(wish=wish):
+                self.assertEqual(self.wish(wish, '--intent', '-', data=json.dumps(output),
+                                           code=2)['status'], 'blocked')
+
+    def test_provider_never_silently_falls_back(self):
+        prompt = self.wish('upgrade','--prompt')
+        self.assertEqual(prompt['messages'][0]['role'], 'system')
+        self.assertIn('增加第二路', prompt['messages'][1]['content'])
+        for provider in ['openai','deepseek']:
+            result = self.wish('base','--provider',provider,'--model','test-id',code=2)
+            self.assertIn(provider.upper()+'_API_KEY',str(result['reasons']))
+            self.assertEqual(result,json.loads(self.plan.read_bytes()))
+
+
+    def test_r2_review_is_read_only_and_requires_matched_evidence(self):
+        evidence = Path('docs/retest/2026-12-19-agent')
+        for folder in (Path('RevF-R2'), evidence):
+            shutil.copytree(ROOT/folder, self.cwd/folder)
+        raw = '核对 R2 合板，检查投板风险'
+        intent = {'task':'review_r2','clauses':[{'text':'核对 R2 合板','kind':'board'},
+                                                {'text':'检查投板风险','kind':'goal'}]}
+        report = self.wish(raw, '--intent', '-', data=json.dumps(intent), code=3)
+        self.assertEqual(report['status'], 'hold')
+        self.assertEqual(report['board'], 'PowerTrace-F-R2')
+        self.assertEqual(report['pins'], 234)
+        self.assertEqual(set(report['missing_4u7']), {'U4.6','U7.4'})
+        self.assertEqual(report['net_count'], 40)
+        self.assertEqual(self.wish(raw,code=3)['status'],'hold')
+        self.assertFalse(list((self.cwd/'build').glob('run-*')))
+        self.assertEqual(self.wish('生成一块50×49毫米的双通道合板，板载故障源，取消OLED',
+                                   code=2)['status'], 'blocked')
+        f = self.cwd/evidence/'native-raw.json'
+        result = json.loads(f.read_bytes())
+        result['value']['ratlines']['total'] = 1
+        f.write_text(json.dumps(result),encoding='utf8')
+        self.assertEqual(self.wish(raw,code=2)['status'],'blocked')
+        self.assertEqual(json.loads(self.plan.read_bytes())['status'],'blocked')
+
+    def test_original_hardware_request_never_silently_switches_templates(self):
+        for wish in ['按R2记录仪来生成', '舵机掉压，连续记录1秒', '原板记录阈值改成4.9 V',
+                     'U4第十二脚预留，增加第二路', 'CH2接U4的13脚', '第一路用PA1，增加第二路',
+                     '记录-5V供电', '记录窗口前80毫秒后20毫秒', '测量3.3V和24伏']:
+            with self.subTest(wish=wish):
+                self.assertEqual(self.wish(wish,code=2)['status'],'blocked')
+        for wish in ['记录0-12V，窗口100ms', '保留原USB接口，第二路用 PA1']:
+            self.assertEqual(self.wish(wish)['status'],'ready')
+
+    def test_mock_api_shape_and_rejection(self):
+        # Exercise the CLI with the network transport replaced. No live provider calls.
+        harness = """
+import sys, json, os, io, runpy
+from unittest.mock import patch
+value = json.load(sys.stdin)
+def fake(request, timeout):
+    assert request.full_url == value['url']
+    body = json.loads(request.data)
+    assert body['model'] == 'example'
+    assert body['response_format'] == {'type':'json_object'}
+    assert json.loads(body['messages'][1]['content']) == ['看两端差值']
+    return io.BytesIO(json.dumps(value['response']).encode())
+sys.path.insert(0, 'agent')
+sys.argv = ['agent/wish.py','看两端差值','--provider',value['name'],'--model','example']
+with patch('urllib.request.urlopen', fake):
+    runpy.run_path('agent/wish.py', run_name='__main__')
+"""
+        for name,url in [('openai','https://api.openai.com/v1/chat/completions'),
+                         ('deepseek','https://api.deepseek.com/chat/completions')]:
+            intent = {'task':'upgrade', 'clauses':[{'text':'看两端差值','kind':'goal'}]}
+            choice = {'finish_reason':'stop','message':{'content':json.dumps(intent)}}
+            for obj, code in [({'model':'simulated','choices':[choice]},0),
+                              ({'model':'simulated','choices':[dict(choice,finish_reason='length')]},2)]:
+                body = json.dumps(dict(name=name,url=url,response=obj))
+                x = subprocess.run([sys.executable, '-B','-c',harness],input=body,cwd=self.cwd,
+                                   capture_output=True,text=True,encoding='utf8',timeout=15,
+                                   env=dict(os.environ,PYTHONUTF8='1',OPENAI_API_KEY='dummy',
+                                            DEEPSEEK_API_KEY='dummy'))
+                self.assertEqual(x.returncode,code,x.stderr)
+                plan = json.loads(x.stdout)
+                self.assertNotIn('dummy', self.plan.read_text('utf8'))
+                if code==0:
+                    self.assertEqual((plan['origin'],plan['returned_model'],plan['channels']),
+                                     (name,'simulated',2))
+                else:
+                    self.assertEqual(plan['status'],'blocked')
+
+    def test_mismatched_task_or_missing_arguments_expire_the_latest_plan(self):
+        raw = '记录5V电压'
+        ready = self.wish(raw)
+        self.assertEqual(ready['status'],'ready')
+        # The model must not replace a recorder with a fault source.
+        intent = {'task':'source','clauses':[{'text':raw,'kind':'goal'}]}
+        self.assertEqual(self.wish(raw,'--intent','-',data=json.dumps(intent),code=2)['status'],'blocked')
+        self.wish('upgrade')
+        bad = subprocess.run([sys.executable,'-B','agent/wish.py','base','--intent'],
+                             cwd=self.cwd,capture_output=True)
+        self.assertEqual(bad.returncode, 2)
+        self.assertEqual(json.loads(self.plan.read_bytes())['status'],'blocked')
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

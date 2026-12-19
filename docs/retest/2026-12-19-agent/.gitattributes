@@ -1,0 +1,2 @@
+native-raw.json -text whitespace=cr-at-eol
+run.json -text whitespace=cr-at-eol
