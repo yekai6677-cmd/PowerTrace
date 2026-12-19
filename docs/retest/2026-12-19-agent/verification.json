@@ -1,0 +1,143 @@
+{
+  "source": "ded27d744741ca819aacc49983f0a6936bd2bd0f",
+  "checks": [
+    {
+      "start": "2026-12-19T13:25:00+08:00",
+      "finish": "2026-12-19T13:25:02+08:00",
+      "args": [
+        "python",
+        "-B",
+        "agent/bench.py"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "summary": "gpt-6.2-sol.json ready ready blocked hold blocked blocked 6/6\ngpt-6.3-astra.json ready ready blocked hold blocked blocked 6/6"
+    },
+    {
+      "start": "2026-12-19T13:25:02+08:00",
+      "finish": "2026-12-19T13:25:09+08:00",
+      "args": [
+        "python",
+        "-B",
+        "tests/agent_cli.py"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "summary": "test_executor_requires_a_matching_fresh_plan (__main__.Agent.test_executor_requires_a_matching_fresh_plan) ... ok\ntest_mismatched_task_or_missing_arguments_expire_the_latest_plan (__main__.Agent.test_mismatched_task_or_missing_arguments_expire_the_latest_plan) ... ok\ntest_mock_api_shape_and_rejection (__main__.Agent.test_mock_api_shape_and_rejection) ... ok\ntest_model_must_account_for_every_clause (__main__.Agent.test_model_must_account_for_every_clause) ... ok\ntest_original_hardware_request_never_silently_switches_templates (__main__.Agent.test_original_hardware_request_never_silently_switches_templates) ... ok\ntest_pins_and_expired_plan (__main__.Agent.test_pins_and_expired_plan) ... ok\ntest_provider_never_silently_falls_back (__main__.Agent.test_provider_never_silently_falls_back) ... ok\ntest_r2_review_is_read_only_and_requires_matched_evidence (__main__.Agent.test_r2_review_is_read_only_and_requires_matched_evidence) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 6.091s\n\nOK"
+    },
+    {
+      "start": "2026-12-19T13:25:09+08:00",
+      "finish": "2026-12-19T13:25:09+08:00",
+      "args": [
+        "python",
+        "-B",
+        "agent/wish.py",
+        "核对 R2 合板，检查投板风险"
+      ],
+      "expected": 3,
+      "actual": 3,
+      "summary": {
+        "status": "hold",
+        "action": "review_r2",
+        "missing_4u7": [
+          "U4.6",
+          "U7.4"
+        ],
+        "reasons": [
+          "暂停投板：核对 ST DS12991 图 9 的近脚 100 nF 和 4.7 µF 组合",
+          "待确认 SW1 实物触点、ST-Link 目标电压参考、接口安全和板厂 DFM"
+        ]
+      }
+    },
+    {
+      "start": "2026-12-19T13:25:09+08:00",
+      "finish": "2026-12-19T13:25:09+08:00",
+      "args": [
+        "python",
+        "-B",
+        "agent/wish.py",
+        "我想把供电端和舵机那端的波形放在一起看，原接口保留",
+        "--intent",
+        "examples/intent-upgrade.json"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "summary": {
+        "status": "ready",
+        "channels": 2,
+        "action": "extend"
+      }
+    },
+    {
+      "start": "2026-12-19T13:25:09+08:00",
+      "finish": "2026-12-19T13:25:09+08:00",
+      "args": [
+        "python",
+        "-B",
+        "agent/wish.py",
+        "增加第二路电压，U4 第12脚预留禁止复用，新通道只能用PA1"
+      ],
+      "expected": 2,
+      "actual": 2,
+      "summary": {
+        "status": "blocked",
+        "reasons": [
+          "U4.12 = PA1 已禁用，标准 CH2 必须使用此脚。请解除预留或另行评审换脚"
+        ]
+      }
+    },
+    {
+      "start": "2026-12-19T13:25:09+08:00",
+      "finish": "2026-12-19T13:25:11+08:00",
+      "args": [
+        "python",
+        "-B",
+        "tests/acceptance.py"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "summary": "{\n  \"COMPONENT\": {\n    \"original\": 29,\n    \"added\": 5,\n    \"changed\": []\n  },\n  \"POLY\": {\n    \"original\": 1,\n    \"added\": 0,\n    \"changed\": []\n  },\n  \"VIA\": {\n    \"original\": 34,\n    \"added\": 5,\n    \"changed\": []\n  },\n  \"LINE\": {\n    \"original\": 226,\n    \"added\": 22,\n    \"changed\": []\n  },\n  \"PAD_NET\": {\n    \"original\": 143,\n    \"added\": 11,\n    \"changed\": [\n      \"[\\\"PAD_NET\\\",\\\"f77ff2da175c5977\\\",\\\"12\\\",\\\"ie124\\\"]\"\n    ]\n  },\n  \"STRING\": {\n    \"original\": 19,\n    \"added\": 3,\n    \"changed\": []\n  }\n}\nbase PowerTrace 29 OK\nupgrade PowerTrace-B 34 OK\nconflict ['板框、原接口和 CH1 已锁定']\nsource FaultBox 26 OK\nrange ['量程超过 12 V']\ntest_csv (__main__.StudioTests.test_csv) ... ok\ntest_frames (__main__.StudioTests.test_frames) ... ok\ntest_gui (__main__.StudioTests.test_gui) ... ok\ntest_reject (__main__.StudioTests.test_reject) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.456s\n\nOK"
+    },
+    {
+      "start": "2026-12-19T13:25:11+08:00",
+      "finish": "2026-12-19T13:25:11+08:00",
+      "args": [
+        "node",
+        "tests/logic.js"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "summary": "C logic OK: pulse counts, hold, startup, glitch rejection, 100/100 ideal events"
+    },
+    {
+      "start": "2026-12-19T13:25:11+08:00",
+      "finish": "2026-12-19T13:25:12+08:00",
+      "args": [
+        "python",
+        "-B",
+        "tools/build.py"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "summary": "FaultBox 748 bytes af14636ac634e5eb3447e3679379680c912423cb6f623d5edf70bbbbf9cb5716\nPowerTrace 4708 bytes 3fec77816d0534912e491b15e56ba135a1c983573c2bee6af9cbe6c539c8bb14\nPowerTrace-B 4784 bytes 69e8bc41d7fc5827a15bc62877005c28a3e158f0d01f9fc9ef158ada910b4dbe"
+    },
+    {
+      "start": "2026-12-19T13:25:12+08:00",
+      "finish": "2026-12-19T13:25:12+08:00",
+      "args": [
+        "python",
+        "-B",
+        "RevF-R2.1.1/verify.py"
+      ],
+      "expected": 0,
+      "actual": 0,
+      "summary": "PowerTrace-F-R2 55 components, 234 pads, hashes and saved PCB OK\nR21: 267 R2 baseline entries verified; BIN and HEX agree, 35720 bytes\nR211: R2.1 verified; BIN and HEX agree, 35912 bytes"
+    }
+  ],
+  "environment": {
+    "python": "Python 3.15.0",
+    "node": "v24.24.0",
+    "zig": "0.13.0",
+    "checkout": "git clone --no-local --depth 1, temporary directory, cached vendor headers verified by tools/build.py"
+  }
+}

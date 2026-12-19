@@ -10,6 +10,32 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [目标验收表](docs/competition-acceptance.md) · [R2.1.1 修正版四个案例](#rev-f-r211-复现) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
 
+## AI Agent 与投板前审查
+
+**Rev F R2 暂缓投板。** 2026-12-19 原生检查中，两页原理图与 PCB 的 55 件、234 个焊盘全部对齐，DRC 错误和飞线均为 0。对照 [ST 供电要求](https://www.st.com/resource/en/datasheet/stm32g030c8.pdf#page=39)，两个 MCU 电源网络均未找到 4.7 µF 去耦电容。[投板风险及原生证据](docs/retest/2026-12-19-agent/README.md)列出了待确认事项。未改原理图、PCB 或固件，尚无实板测量。
+
+**安装**　安装 Git、Python 3.10+ 和 Node.js 18+，确认 `python --version` 和 `node --version` 可用。以下案例只用标准库，无需 API 密钥或 EDA。
+
+```sh
+git clone https://github.com/yekai6677-cmd/PowerTrace.git
+cd PowerTrace
+python -B agent/wish.py "我想把供电端和舵机那端的波形放在一起看，原接口保留" --intent examples/intent-upgrade.json
+python -B agent/wish.py "增加第二路电压，U4 第12脚预留禁止复用，新通道只能用PA1"
+python -B agent/wish.py "核对 R2 合板，检查投板风险"
+python -B agent/bench.py
+python -B tests/agent_cli.py
+```
+
+| 案例 | 预期输出 | 退出码 |
+|---|---|---|
+| 用模型回答规划两端对照 | ready、extend、2 路，保留原接口与 CH1 | 0 |
+| 锁定 U4.12 又指定 PA1 | blocked，明确指出同一物理引脚，旧计划失效 | 2 |
+| 只读审查 R2 | hold，列出 U4.6、U7.4，release_allowed 为 false | 3 |
+| 回放两组同题提案 | 两行均为 ready ready blocked hold blocked blocked，6/6 | 0 |
+| 自动化回归 | 8 项通过，输出 OK | 0 |
+
+前 3 条各自更新 `build/plan.json`，请分行运行。退出码 2 和 3 在相应案例中表示正确拦截。[从新需求到结构化计划](docs/agent.md)介绍如何让宿主模型作答、接入可选在线接口及独立复测。此次实跑为同一家厂商的两个宿主模型，命令只回放其回答。OpenAI、DeepSeek 在线适配器仅通过模拟响应测试。[历史 DeepSeek 复测](docs/deepseek/README.md)另列，未计入本组六题。
+
 ## Rev F R2.1.1 复现
 
 **手持万用表用户请用这个修正版。** [接收 DeepSeek 报告](docs/deepseek/2026-12-18-revf-r21/README.md)后，向导新增逐路布防余量检查、串口回执处理和掉线保护。U4 对事件写入前的空槽读错最多补读一次。R2 原理图、PCB、物料与 U7 未改，R2.1 原输入和回传包保留。以下为开发侧验证，尚未烧录或完成修正版独立复测。
@@ -173,7 +199,7 @@ Studio 默认打开合成波形。切换 5 ms、20 ms 和长跌落，移动光�
 
 ## 许愿与复现
 
-在 AI 编程助手中打开本仓库，按 [AGENTS.md](AGENTS.md) 把用户的一句话拆成可确认的约束。这里给出在普通终端也能运行的受限中文解释器。它通过关键词、数值检查和器件模板实现 PowerTrace 这一产品族的生成与改版。设计阶段使用 Codex（GPT-6）和 [嘉立创 EDA CLI Skill](https://github.com/easyeda/easyeda-cli-skill)。回归运行使用本地规则、原生 EDA 和确定性脚本，不调用云模型。
+宿主模型按 [AGENTS.md](AGENTS.md) 提交结构化需求，脚本逐句核对原文并检查模板限制。下面的命令是离线规则入口，适合快速回归。设计阶段使用 Codex 和[嘉立创 EDA CLI Skill](https://github.com/easyeda/easyeda-cli-skill)。生成模板只适用于分板，R2 合板另用上面的只读审查。
 
 需要 Python 3.10+、Node.js 18+。本次环境为 Windows、Python 3.15、Node.js 24.24、嘉立创 EDA 专业版 4.1.128 半离线模式。下列命令默认只计算方案，输出包含引脚和料号的 `build/plan.json`。输入为案例名或原句。
 
