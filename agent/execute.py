@@ -70,9 +70,21 @@ return roots""",encoding='utf8')
         subprocess.run(['node','tests/locks.js',str(work/'hardware/PowerTrace-B')],check=True)
     print('Verified files',work)
 if __name__=='__main__':
-    name=sys.argv[1]
-    ch=int(sys.argv[2])
-    if (name,ch) not in [('PowerTrace',1),('PowerTrace',2),('FaultBox',1)]:raise SystemExit(2)
+    from wish import plan, input_hash
+    try:
+        spec = json.loads((root/'build/plan.json').read_text(encoding='utf8'))
+        if len(sys.argv) != 2 or spec.get('status') != 'ready':
+            raise ValueError
+        text = spec['wish']
+        if not isinstance(text, str) or input_hash(text) != sys.argv[1]:
+            raise ValueError
+        expected = plan(text)
+        expected['input_hash'] = input_hash(text)
+        if spec != expected or expected['status'] != 'ready':
+            raise ValueError
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
+        print(json.dumps({'status':'blocked','reasons':['计划过期、被拦截或内容已改变，请重新规划']},ensure_ascii=False))
+        raise SystemExit(2)
     work=root/'build'/('run-'+uuid.uuid4().hex[:8])
     work.mkdir(parents=True)
-    generate(name,ch,work)
+    generate(spec['name'],spec['channels'],work)
