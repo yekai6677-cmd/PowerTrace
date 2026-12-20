@@ -1,4 +1,4 @@
-/* Rev F R2.1.1, based on Rev F R2.1. STM32G030C8, HSI16, TIM3 -> ADC1 -> DMA1. */
+/* Rev F R3, based on Rev F R2.1.1. STM32G030C8, HSI16, TIM3 -> ADC1 -> DMA1. */
 #include "main.h"
 #include "app.h"
 #include "detector.h"
@@ -88,11 +88,75 @@ static unsigned sample(unsigned index)
     return ring[(offset * CHANNELS + index) % (FRAMES * CHANNELS)];
 }
 
+typedef struct { uint32_t edge, lag; } Link;
+static Link pending_link[CHANNELS], last_link;
+static uint32_t linked, last_event;
+
+static void emit_link(uint32_t event_id, Link link)
+{
+    if (!link.edge) return;
+    text("PAIR,"); number(event_id); put_byte(','); number(link.edge);
+    put_byte(','); number(link.lag); put_byte('\n');
+}
+
 #include "journal.h"
 
 void HAL_ADC_ErrorCallback(ADC_HandleTypeDef *adc)
 {
     if (adc == &hadc1) dma_error = 1;
+}
+
+/* PB12 is the only enabled line on EXTI4_15 in this project. The interrupt
+ * stays enabled while the timer is stopped for Flash, commands or PT1. */
+static volatile uint32_t edges, stopped_edges;
+static volatile uint8_t sampling, fresh;
+static volatile uint32_t edge_ms, edge_head;
+
+void EXTI4_15_IRQHandler(void)
+{
+    HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_12);
+}
+
+void HAL_GPIO_EXTI_Falling_Callback(uint16_t pin)
+{
+    if (pin != GPIO_PIN_12) return;
+    ++edges;
+    if (!sampling) {
+        ++stopped_edges;
+        return;
+    }
+    uint32_t left = __HAL_DMA_GET_COUNTER(hadc1.DMA_Handle);
+    edge_head = ((FRAMES * CHANNELS - left) / CHANNELS) & (FRAMES - 1u);
+    edge_ms = HAL_GetTick();
+    fresh = 1;
+}
+
+/* Associate at the first low sample, not 800 scans later. No ADC trigger
+ * comes from EXTI. The tick guard rejects aliasing after a DMA ring wrap. */
+static Link at_first_low(void)
+{
+    uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    uint32_t id = edges, stamp = edge_ms, head_at_edge = edge_head;
+    unsigned low = fresh && HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_12) == GPIO_PIN_RESET;
+    __set_PRIMASK(mask);
+    unsigned lag = (pos + FRAMES - head_at_edge) & (FRAMES - 1u);
+    if (low && id && lag < 10u && HAL_GetTick() - stamp <= 3u)
+        return (Link){id, lag};
+    return (Link){0, 0};
+}
+
+static void sync_init(void)
+{
+    GPIO_InitTypeDef pin = {0};
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    pin.Pin = GPIO_PIN_12;
+    pin.Mode = GPIO_MODE_IT_FALLING;
+    pin.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOB, &pin);
+    __HAL_GPIO_EXTI_CLEAR_FALLING_IT(GPIO_PIN_12);
+    HAL_NVIC_SetPriority(EXTI4_15_IRQn, 1, 0);
+    HAL_NVIC_EnableIRQ(EXTI4_15_IRQn);
 }
 
 static void start_capture(void)
@@ -104,10 +168,13 @@ static void start_capture(void)
     __HAL_TIM_SET_COUNTER(&htim3, 0);
     if (HAL_ADC_Start_DMA(&hadc1, (uint32_t *)(void *)ring, FRAMES * CHANNELS) != HAL_OK ||
         HAL_TIM_Base_Start(&htim3) != HAL_OK) Error_Handler();
+    sampling = 1;
 }
 
 static void stop_capture(void)
 {
+    sampling = 0;
+    fresh = 0;
     if (HAL_TIM_Base_Stop(&htim3) != HAL_OK ||
         HAL_ADC_Stop_DMA(&hadc1) != HAL_OK) Error_Handler();
 }
@@ -116,6 +183,9 @@ static void event(void)
 {
     if (++latest == 0) latest = 1;
     cursor = latest;
+    last_event = latest;
+    last_link = pending_link[trigger_ch];
+    if (last_link.edge) ++linked;
     last_erase_ms = 0;
     unsigned low = 0, minima[2] = {65535u, 65535u};
     for (unsigned i = 0; i < POINTS; ++i) {
@@ -142,11 +212,13 @@ static void event(void)
         put_byte(','); number(trigger_ch + 1u);
         /* Leave the complete SAVED line for poll_tx after TIM3 is running. */
         put_byte('\n');
+        emit_link(latest, last_link);
     }
 }
 
 void App_Init(void)
 {
+    sync_init();
     HAL_Delay(100);
     journal_open();
     if (HAL_ADCEx_Calibration_Start(&hadc1) != HAL_OK) Error_Handler();
@@ -188,6 +260,17 @@ static void field(uint32_t n)
 /* Snapshot only. Never restart the detector on an observer request. */
 static void query(uint8_t cmd)
 {
+    if (cmd == 'y') {
+        uint32_t mask = __get_PRIMASK();
+        __disable_irq();
+        unsigned high = HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_12) == GPIO_PIN_SET;
+        uint32_t seen = edges, paused = stopped_edges;
+        __set_PRIMASK(mask);
+        text("SYNC,"); number(high); field(seen); field(paused);
+        field(linked); field(last_event); field(last_link.edge); field(last_link.lag);
+        put_byte('\n');
+        return;
+    }
     if (cmd == 's') {
         text("STAT,"); put_byte((char)mode); put_byte(','); number(latest);
         put_byte(','); number(pause_ms); put_byte(','); number(max_pause_ms);
@@ -281,7 +364,7 @@ static void receive_byte(uint8_t c)
             memset(state, 0, sizeof state);
             text("SET,"); number(first); field(second); put_byte('\n');
         }
-    } else if (c == 'q' || c == 's') query(c);
+    } else if (c == 'q' || c == 's' || c == 'y') query(c);
     else if (!state[0].post && !state[1].post) command(c);
     else text("BUSY\n");
 }
@@ -306,7 +389,9 @@ void App_Run(void)
            from masking a valid event on the other. CH1 wins a scan tie. */
         for (unsigned ch = 0; ch < CHANNELS; ++ch) {
             if (!(trigger_mask & (1u << ch))) continue;
-            if (advance(&state[ch], mv(ring[pos * CHANNELS + ch]), limit_mv[ch]) != 2) continue;
+            int step = advance(&state[ch], mv(ring[pos * CHANNELS + ch]), limit_mv[ch]);
+            if (step == 1) pending_link[ch] = at_first_low();
+            if (step != 2) continue;
             trigger_ch = ch;
             offset = (pos + 1u + FRAMES - POINTS) & (FRAMES - 1u);
             /* PA8 pulse brackets event service, excluding the next pre-window. */
