@@ -10,9 +10,37 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [目标验收表](docs/competition-acceptance.md) · [R2.1.1 修正版四个案例](#rev-f-r211-复现) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
 
-## AI Agent 与投板前审查
+## Rev F R3 实用增强版
 
-**Rev F R2 暂缓投板。** 2026-12-19 原生检查中，两页原理图与 PCB 的 55 件、234 个焊盘全部对齐，DRC 错误和飞线均为 0。对照 [ST 供电要求](https://www.st.com/resource/en/datasheet/stm32g030c8.pdf#page=39)，两个 MCU 电源网络均未找到 4.7 µF 去耦电容。[投板风险及原生证据](docs/retest/2026-12-19-agent/README.md)列出了待确认事项。未改原理图、PCB 或固件，尚无实板测量。
+**最新硬件候选已完成原理图、PCB 和制造资料，尚未投板。** [R3 工程首页](RevF-R3/README.md) · [导入 EPRO](RevF-R3/hardware/PowerTrace-F-R3.epro) · [原生工程](RevF-R3/hardware/PowerTrace-F-R3/) · [P1 主机](RevF-R3/docs/P1.png) · [P2 测试源](RevF-R3/docs/P2.png) · [Gerber、BOM 和 CPL](RevF-R3/fabrication/PowerTrace-F-R3/) · [真实开发与复测记录](RevF-R3/runs/README.md)
+
+在独立副本上保留 50 × 49 mm 双层板，61 件全部顶面安装，通孔脚从背面焊。与 R2 相比，增加两颗 MCU 的 4.7 µF 去耦、两路输入静电防护、单向同步线及 F33、SYNC 测试点，更换两颗指示灯。原有器件仅移动 C5、R12，保留 364/371 段旧走线和 86/86 个旧过孔。[布局布线记录](RevF-R3/DESIGN.md)保留了同网焊盘重叠的失败样例和修正过程。[原生复测](RevF-R3/runs/run.json)两页 ERC 无诊断，246 脚一致，42 个有连接网络，DRC 错误与飞线均为 0。
+
+[元件预算](RevF-R3/COST.md)按计划备料量和公开参考价的两倍加 5 元跳帽预留，估算 108.24 元。实付上限 150 元，不含板、运费和工具。SW1 实物触点、D5/D6 丝印加工和装配空间待核对。[手持万用表步骤](RevF-R3/BENCH.md)用于断电通断与稳态电压检查。R2 工程和 R2.1.1 固件保留原样，R3 只完成同步硬件，尚无烧录、实物精度和时序数据。
+
+### R3 六个可运行案例
+
+安装 Git、Python 3.10 或以上版本，确认 `python --version` 可用。在终端获取仓库后逐条执行表中命令。六项均使用 Python 标准库，无需 EDA 或 API 密钥。退出码 2 表示成功拒绝已知反例。
+
+```sh
+git clone https://github.com/yekai6677-cmd/PowerTrace.git
+cd PowerTrace
+```
+
+| 案例 | 在仓库根目录运行 | 预期输出要点 | 退出码 |
+|---|---|---|---:|
+| 输入完整性 | `python -B RevF-R3/retest/check_inputs.py` | `SHA256 OK`，40 个文件，epro 哈希以 `4e667cf6` 开头 | 0 |
+| 工程与制造文件 | `python -B RevF-R3/tools/verify.py` | 61 components，246 pads，`hashes and saved PCB OK` | 0 |
+| 复现首次布局冲突 | `python -B RevF-R3/tools/spacing.py --first` | C16.1 到 R12.2 为 −1.55 mil，同网重叠 | 2 |
+| 验证修正版布局 | `python -B RevF-R3/tools/spacing.py` | 检查 27,563 对焊盘，最小间距 29.10 mil | 0 |
+| 首套备料 | `python -B RevF-R3/tools/cost.py` | 单板 23.42 元，含备料与跳帽估算 108.24 元 | 0 |
+| 超支拦截 | `python -B RevF-R3/tools/cost.py --factor 3` | 159.86 元，`HOLD: over budget` | 2 |
+
+[干净副本的 12 条命令与退出码](RevF-R3/runs/regression.json)包含以上六项。若已安装嘉立创 EDA 专业版且 `lceda-pro doctor` 连接正常，可按[原生复测说明](RevF-R3/README.md#用原生-eda-独立复测)运行 `python -B RevF-R3/retest/run_native.py ../PowerTrace-R3-check01`，预期新建副本检查通过、输入不变、会话已关闭。
+
+## AI Agent 与投板前审查（R2 存档）
+
+**Rev F R2 暂缓投板。** 2026-12-19 原生检查中，两页原理图与 PCB 的 55 件、234 个焊盘全部对齐，DRC 错误和飞线均为 0。对照 [ST 供电要求](https://www.st.com/resource/en/datasheet/stm32g030c8.pdf#page=39)，两个 MCU 电源网络均未找到 4.7 µF 去耦电容。[投板风险及原生证据](docs/retest/2026-12-19-agent/README.md)列出了待确认事项。当次审查未改 R2 原理图、PCB 或固件，尚无实板测量。
 
 **安装**　安装 Git、Python 3.10+ 和 Node.js 18+，确认 `python --version` 和 `node --version` 可用。以下案例只用标准库，无需 API 密钥或 EDA。
 

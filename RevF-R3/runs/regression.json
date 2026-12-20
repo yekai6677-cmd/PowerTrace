@@ -1,0 +1,107 @@
+{
+  "revision": "5c3095b0ad57c8444262859920f1b6eb18381c49",
+  "checkout": "git clone --no-local --depth 1",
+  "python": "Python 3.15.0",
+  "node": "v24.24.0",
+  "zig": "0.13.0",
+  "cached_headers": 10,
+  "results": [
+    {
+      "command": "python -B RevF-R3/retest/check_inputs.py",
+      "started": "2026-12-20T12:11:23+08:00",
+      "finished": "2026-12-20T12:11:23+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/verify.py",
+      "started": "2026-12-20T12:11:23+08:00",
+      "finished": "2026-12-20T12:11:23+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/spacing.py --first",
+      "started": "2026-12-20T12:11:23+08:00",
+      "finished": "2026-12-20T12:11:23+08:00",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/spacing.py",
+      "started": "2026-12-20T12:11:23+08:00",
+      "finished": "2026-12-20T12:11:23+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/cost.py",
+      "started": "2026-12-20T12:11:23+08:00",
+      "finished": "2026-12-20T12:11:23+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/cost.py --factor 3",
+      "started": "2026-12-20T12:11:23+08:00",
+      "finished": "2026-12-20T12:11:23+08:00",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matched": true
+    },
+    {
+      "command": "python -B tests/acceptance.py",
+      "started": "2026-12-20T12:11:23+08:00",
+      "finished": "2026-12-20T12:11:24+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "node tests/logic.js",
+      "started": "2026-12-20T12:11:24+08:00",
+      "finished": "2026-12-20T12:11:25+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B tools/build.py",
+      "started": "2026-12-20T12:11:25+08:00",
+      "finished": "2026-12-20T12:11:25+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B agent/bench.py",
+      "started": "2026-12-20T12:11:25+08:00",
+      "finished": "2026-12-20T12:11:27+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B tests/agent_cli.py",
+      "started": "2026-12-20T12:11:27+08:00",
+      "finished": "2026-12-20T12:11:32+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R2.1.1/verify.py",
+      "started": "2026-12-20T12:11:32+08:00",
+      "finished": "2026-12-20T12:11:32+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    }
+  ],
+  "trackedChangesAfter": []
+}
