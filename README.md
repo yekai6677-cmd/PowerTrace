@@ -10,11 +10,27 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [目标验收表](docs/competition-acceptance.md) · [R2.1.1 修正版四个案例](#rev-f-r211-复现) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
 
+## Rev F R3.1　投板前机械核查候选
+
+**未投板，待试装、板厂 DFM 和用户确认。** [中文工程与试装说明](RevF-R3.1/README.md) · [可编辑 EPRO](RevF-R3.1/hardware/PowerTrace-F-R3.1.epro) · [工程源码](RevF-R3.1/hardware/PowerTrace-F-R3.1/) · [A4 纸样](RevF-R3.1/fit-A4.pdf) · [离线校准页](RevF-R3.1/meter.html) · [失败与复测](RevF-R3.1/runs/README.md)
+
+板框 50 × 49.622 mm，双层，61 件顶装、通孔背焊。J1 采用推荐槽长并修正接口侧板边，SW1 加长固定槽，TP8 移到背面 J2 与 J8 之间并加大。沿用 R3 电气设计和同步固件。[备料估算](RevF-R3.1/COST.md) 108.24 元，含跳帽，不含板费和运费。单 USB-C 供电。实物导通、插拔、板上精度与动态性能尚待验证。
+
+安装 Git、Python 3.10+。首次执行 `git clone https://github.com/yekai6677-cmd/PowerTrace.git` 和 `cd PowerTrace`。在仓库根目录运行下表。前四项只需标准库，最后一项需 Node.js 18+。下载后双击 `RevF-R3.1/meter.html` 可用浏览器操作，不会写入板卡。
+
+| 案例 | 命令 | 预期结果 |
+|---|---|---|
+| 原生文件与逐脚核对 | `python -B RevF-R3.1/tools/verify.py` | 61 件、246 脚，EPRO 与制造包核验通过 |
+| 封装与探针空间 | `python -B RevF-R3.1/tools/mechanical.py` | 6 个槽，J1 定位孔距边 5.790 mm，TP8 最近开窗 1.791 mm |
+| 备料复算 | `python -B RevF-R3.1/tools/cost.py` | 单板 23.42 元，备料估算 108.24 元 |
+| 超预算拦截 | `python -B RevF-R3.1/tools/cost.py --factor 3` | 159.86 元，HOLD，预期退出码 2 |
+| 电表误差与异常输入 | `node RevF-R3.1/tools/check_meter.js` | 两条 PASS，合成数据的区间最大绝对偏差为 61.58、60.47 mV，仅作软件验证 |
+
 ## Rev F R3 双 MCU 同步固件
 
 **R3 硬件和双 MCU 同步固件已收到 DeepSeek 回传，暂缓投板。** [两份报告、原包、脱敏记录与 R3.1 建议](docs/deepseek/2026-12-20-revf-r3/README.md) · [固件复测 ZIP](docs/PowerTrace-RevF-R3-Sync-DeepSeek.zip) · [七步任务书](docs/PowerTrace-RevF-R3-Sync-DeepSeek-TASK.txt)
 
-开发侧复跑的 6 条硬件与 7 条固件命令均与回传匹配，含两条预期拒绝。DeepSeek 原生检查首次会话绑定失败，重试后 246 脚一致，DRC 错误和飞线均为 0。未做实板测量。建议 R3.1 先核对 J1 槽孔及板边，再移开 TP8。**R3 仅有一个 USB-C，勿按固件回传报告第 10 节分路供电。**
+开发侧复跑的 6 条硬件与 7 条固件命令均与回传匹配，含两条预期拒绝。DeepSeek 原生检查首次会话绑定失败，重试后 246 脚一致，DRC 错误和飞线均为 0。未做实板测量。上述 R3.1 已更新 J1 和 TP8，以下历史数据仍对应 R3。**R3 仅有一个 USB-C，勿按固件回传报告第 10 节分路供电。**
 
 从仓库根目录用 Python 3.10+ 运行以下两条命令，均只读。第一条应显示 6+7 条输出核对通过，第二条应显示 J1 槽长比推荐值短 0.200 mm、TP8 到 J2.4 铜边距 0.4996 mm。
 
@@ -46,7 +62,7 @@ cd PowerTrace
 
 ## Rev F R3 实用增强版
 
-**最新硬件候选已完成原理图、PCB 和制造资料，尚未投板。** [R3 工程首页](RevF-R3/README.md) · [导入 EPRO](RevF-R3/hardware/PowerTrace-F-R3.epro) · [原生工程](RevF-R3/hardware/PowerTrace-F-R3/) · [P1 主机](RevF-R3/docs/P1.png) · [P2 测试源](RevF-R3/docs/P2.png) · [Gerber、BOM 和 CPL](RevF-R3/fabrication/PowerTrace-F-R3/) · [真实开发与复测记录](RevF-R3/runs/README.md)
+**R3 原始送审版，尚未投板。** [R3 工程首页](RevF-R3/README.md) · [导入 EPRO](RevF-R3/hardware/PowerTrace-F-R3.epro) · [原生工程](RevF-R3/hardware/PowerTrace-F-R3/) · [P1 主机](RevF-R3/docs/P1.png) · [P2 测试源](RevF-R3/docs/P2.png) · [Gerber、BOM 和 CPL](RevF-R3/fabrication/PowerTrace-F-R3/) · [真实开发与复测记录](RevF-R3/runs/README.md)
 
 在独立副本上保留 50 × 49 mm 双层板，61 件全部顶面安装，通孔脚从背面焊。与 R2 相比，增加两颗 MCU 的 4.7 µF 去耦、两路输入静电防护、单向同步线及 F33、SYNC 测试点，更换两颗指示灯。原有器件仅移动 C5、R12，保留 364/371 段旧走线和 86/86 个旧过孔。[布局布线记录](RevF-R3/DESIGN.md)保留了同网焊盘重叠的失败样例和修正过程。[原生复测](RevF-R3/runs/run.json)两页 ERC 无诊断，246 脚一致，42 个有连接网络，DRC 错误与飞线均为 0。
 

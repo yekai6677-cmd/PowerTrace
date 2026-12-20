@@ -44,4 +44,8 @@ for(const r of Object.keys(sch))if(!pcbRefs.includes(r))diff.push([r,"missing"])
 const drc=await eda.pcb_Drc.checkDetailed({includeGroups:true})
 const ratlines=await eda.pcb_Document.getRatlines()
 if(!drc.state||typeof ratlines.total!=="number")throw Error("Missing PCB result")
-return {checks,schematicCount:Object.keys(sch).length,pcbCount:pcbRefs.length,pinMap,diff,netCount:Object.keys(counts).length,drc,ratlines}
+// This only queries local support. Do not submit a design to a fabricator.
+const dfmAvailability=typeof eda.pcb_Dfm?.getDfmAvailability==='function'
+ ? await eda.pcb_Dfm.getDfmAvailability()
+ : {available:false,reason:"API unavailable",buildType:"unknown"}
+return {dfmAvailability,checks,schematicCount:Object.keys(sch).length,pcbCount:pcbRefs.length,pinMap,diff,netCount:Object.keys(counts).length,drc,ratlines}
