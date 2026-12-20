@@ -31,6 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
             if case in (task, "all"):
                 subprocess.run([exe, task], cwd=tmp, check=True)
                 if task == "pair":
+                    subprocess.run([exe, "burst"], cwd=tmp, check=True)
                     subprocess.run([exe, "reboot"], cwd=tmp, check=True)
                     data = (Path(tmp)/"slots.bin").read_bytes()
                     for i, tag in [(1, b"CRC4"), (2, b"CRC5")]:

@@ -96,6 +96,28 @@ static void pair(void){
     assert(!strcmp(uart,"SYNC,1,5,1,2,3,0,0\n"));
     puts("PASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges");
 }
+/* Ideal lockstep except for one deliberate interval with no ADC response.
+ * No attempt to model the real relative clocks, flash time or analog path. */
+static void burst(void){
+    source_boot();
+    unsigned count=0, last=0;
+    for(unsigned i=0;i<2050000;i++){
+        unsigned pins=source_step(i>=300 && i<550 ? 16u : 0u);
+        if(pins && !last) ++count;
+        set_level(!pins);
+        unsigned value=pins && count!=43 ? LOW : HIGH;
+        feed(1,value,value);
+        last=pins;
+    }
+    idle();
+    assert(count==100);
+    assert(strstr(uart,"PAIR,42,42,0\n"));
+    assert(strstr(uart,"PAIR,43,44,0\n"));
+    assert(strstr(uart,"PAIR,99,100,0\n"));
+    command_byte('y');
+    assert(!strcmp(uart,"SYNC,1,100,0,99,99,100,0\n"));
+    puts("PASS K5 synthetic: 100 edges, ADC dip 43 deliberately absent, event 99 paired with edge 100");
+}
 static void reboot(void){
     FILE *fp=fopen("slots.bin","rb");
     assert(fp && fread(nor,4096,4,fp)==4);
@@ -149,6 +171,7 @@ int main(int argc, char **argv){
     }
     App_Init();
     if(!strcmp(argv[1],"receiver")) receiver();
+    else if(!strcmp(argv[1],"burst")) burst();
     else {
         pair();
         FILE *fp=fopen("slots.bin","wb");

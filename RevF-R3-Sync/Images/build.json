@@ -1,0 +1,46 @@
+{
+  "U4": {
+    "mcu": "STM32G030C8T6",
+    "target": "PowerTraceC",
+    "linked": "2026-12-20T14:19:40+08:00",
+    "irq": 7,
+    "symbols": {
+      "EXTI4_15_IRQHandler": {
+        "address": "0x08001e69",
+        "object": "app.o(.text.EXTI4_15_IRQHandler)"
+      },
+      "HAL_GPIO_EXTI_Falling_Callback": {
+        "address": "0x08002e6d",
+        "object": "app.o(.text.HAL_GPIO_EXTI_Falling_Callback)"
+      }
+    },
+    "bin_bytes": 40120,
+    "ram_allocated": 6560,
+    "sha256": {
+      ".bin": "89d2fc128ba7fea6d3d0c10cc03491765176b4fdaabdb506e50d352ced4296b4",
+      ".hex": "1b36e585612fa54805b9310b5222612d5d56a9fe5b9c0a37fcfac81588cfd2b4"
+    }
+  },
+  "U7": {
+    "mcu": "STM32G030F6P6",
+    "target": "FaultBoxC",
+    "linked": "2026-12-20T14:19:42+08:00",
+    "irq": 16,
+    "symbols": {
+      "TIM3_IRQHandler": {
+        "address": "0x08001309",
+        "object": "stm32g0xx_it.o(.text.TIM3_IRQHandler)"
+      },
+      "HAL_TIM_PeriodElapsedCallback": {
+        "address": "0x080011b5",
+        "object": "app.o(.text.HAL_TIM_PeriodElapsedCallback)"
+      }
+    },
+    "bin_bytes": 5312,
+    "ram_allocated": 1416,
+    "sha256": {
+      ".bin": "0512fdbc5a8a2e73f3616bbeee67f8718e9aed8414453baa227d4dd7f6488675",
+      ".hex": "5f56adbf2d9c1eb5b71449d81bbb0aa1f3471a8693a9dc0803d033ac8a747bc0"
+    }
+  }
+}
