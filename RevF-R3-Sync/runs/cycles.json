@@ -1,0 +1,250 @@
+[
+  {
+    "at": "2026-12-20T14:14:57+08:00",
+    "check": "u7-k2-red",
+    "command": "python -B RevF-R3-Sync/tests/run.py source",
+    "exit": 1,
+    "files": {
+      "tests/run.py": "2bdf1620184ab28daab541ed8a305401cc56783933f0e8d045f2bcf75532e45b",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "e0ac7b78bd840707cdbf6abbb92ea88e8a7ee030c4ebd785129eede297146c2b",
+      "U4/app.c": "ac010f934033139d86dcb1ee41a40a14862a5cf2471d38794f9cb4cefad66457",
+      "U4/journal.h": "d529d987f57b1a85808e62706541f02cbe02f056bdac1946241cdf13e5ef0956",
+      "U7/app.c": "ddaf95c1b9261ec86aa290e18f19f5a2728e1a3431db0ab4c47c0faf0f23d35b"
+    },
+    "diagnostic": "Expression: (od & GPIO_PIN_7) && (analog & GPIO_PIN_8)"
+  },
+  {
+    "at": "2026-12-20T14:15:12+08:00",
+    "check": "u7-k2-green",
+    "command": "python -B RevF-R3-Sync/tests/run.py source",
+    "exit": 0,
+    "files": {
+      "tests/run.py": "2bdf1620184ab28daab541ed8a305401cc56783933f0e8d045f2bcf75532e45b",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "e0ac7b78bd840707cdbf6abbb92ea88e8a7ee030c4ebd785129eede297146c2b",
+      "U4/app.c": "ac010f934033139d86dcb1ee41a40a14862a5cf2471d38794f9cb4cefad66457",
+      "U4/journal.h": "d529d987f57b1a85808e62706541f02cbe02f056bdac1946241cdf13e5ef0956",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "output": [
+      "PASS U7: released at boot, K2 holds SYNC low for 50 timer ticks"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:15:25+08:00",
+    "check": "u7-all",
+    "command": "python -B RevF-R3-Sync/tests/run.py source",
+    "exit": 0,
+    "files": {
+      "tests/run.py": "2bdf1620184ab28daab541ed8a305401cc56783933f0e8d045f2bcf75532e45b",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "ac010f934033139d86dcb1ee41a40a14862a5cf2471d38794f9cb4cefad66457",
+      "U4/journal.h": "d529d987f57b1a85808e62706541f02cbe02f056bdac1946241cdf13e5ef0956",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "output": [
+      "PASS U7: boot, K2/K3 50/200 ticks, HOLD, RESET, 100 matching SYNC intervals"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:16:03+08:00",
+    "check": "u4-exti-red",
+    "command": "python -B RevF-R3-Sync/tests/run.py receiver",
+    "exit": 1,
+    "files": {
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "ed7c6b63f989bff36907873dd5be618b217f9c54e086ede568eb995e25163eae",
+      "tests/run.py": "85591b418b7bb2cc8281517df7f9824cc5ba5f4de8b945b5f42c7f2875335e1e",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "ac010f934033139d86dcb1ee41a40a14862a5cf2471d38794f9cb4cefad66457",
+      "U4/journal.h": "d529d987f57b1a85808e62706541f02cbe02f056bdac1946241cdf13e5ef0956",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "diagnostic": "`EXTI4_15_IRQHandler'"
+  },
+  {
+    "at": "2026-12-20T14:16:20+08:00",
+    "check": "u4-exti-green",
+    "command": "python -B RevF-R3-Sync/tests/run.py receiver",
+    "exit": 0,
+    "files": {
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "ed7c6b63f989bff36907873dd5be618b217f9c54e086ede568eb995e25163eae",
+      "tests/run.py": "85591b418b7bb2cc8281517df7f9824cc5ba5f4de8b945b5f42c7f2875335e1e",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "e1fe6286c13eef174f34c7c5bebbb30482240ded7404dfc30930ea7d3ad1e172",
+      "U4/journal.h": "d529d987f57b1a85808e62706541f02cbe02f056bdac1946241cdf13e5ef0956",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "output": [
+      "PASS U4: y leaves ADC armed, level and stopped edge counted without a waveform"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:16:41+08:00",
+    "check": "pair-k2-red",
+    "command": "python -B RevF-R3-Sync/tests/run.py pair",
+    "exit": 1,
+    "files": {
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "97c857d38cc5b7630f1fc51d3a1716d9b44418eb79d79081f781882675ba9368",
+      "tests/run.py": "8d3ef662b3d83910bc4655c6d5bcf67e4d8e686813057b00a4ea51b78a9341df",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "e1fe6286c13eef174f34c7c5bebbb30482240ded7404dfc30930ea7d3ad1e172",
+      "U4/journal.h": "d529d987f57b1a85808e62706541f02cbe02f056bdac1946241cdf13e5ef0956",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "diagnostic": "Expression: strstr(uart,\"SAVED,1,3327,3327,5000,1\\nPAIR,1,1,1\\n\")"
+  },
+  {
+    "at": "2026-12-20T14:17:05+08:00",
+    "check": "pair-k2-green",
+    "command": "python -B RevF-R3-Sync/tests/run.py pair",
+    "exit": 0,
+    "files": {
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "97c857d38cc5b7630f1fc51d3a1716d9b44418eb79d79081f781882675ba9368",
+      "tests/run.py": "8d3ef662b3d83910bc4655c6d5bcf67e4d8e686813057b00a4ea51b78a9341df",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "bb298d2b0b17358286c58ba066c9584f0ecc1e03089c526627e42ec4faa0f362",
+      "U4/journal.h": "d529d987f57b1a85808e62706541f02cbe02f056bdac1946241cdf13e5ef0956",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "output": [
+      "PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:17:19+08:00",
+    "check": "pair-boundaries",
+    "command": "python -B RevF-R3-Sync/tests/run.py pair",
+    "exit": 0,
+    "files": {
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "aea82282fa3a57d13de12632e25a4c77372a948e4c77f47c9c4295cb93a417cf",
+      "tests/run.py": "8d3ef662b3d83910bc4655c6d5bcf67e4d8e686813057b00a4ea51b78a9341df",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "bb298d2b0b17358286c58ba066c9584f0ecc1e03089c526627e42ec4faa0f362",
+      "U4/journal.h": "d529d987f57b1a85808e62706541f02cbe02f056bdac1946241cdf13e5ef0956",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "output": [
+      "PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay",
+      "PASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:17:42+08:00",
+    "check": "history-red",
+    "command": "python -B RevF-R3-Sync/tests/run.py pair",
+    "exit": 1,
+    "files": {
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "cd5ca7b50bb695fce7b9e327ba4ad0d4bd6258d1dbf7402cb6e7ff5fd82273b4",
+      "tests/run.py": "36f729ff3c52b44676209430bd8e23d0ab35f5b7209cd85417245d8284f45011",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "bb298d2b0b17358286c58ba066c9584f0ecc1e03089c526627e42ec4faa0f362",
+      "U4/journal.h": "d529d987f57b1a85808e62706541f02cbe02f056bdac1946241cdf13e5ef0956",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "diagnostic": "Expression: strstr(uart,\"TRIG,2,2\\nPT1,\") && strstr(uart,\"END,\") && strstr(uart,\"\\nPAIR,2,2,2\\n\")"
+  },
+  {
+    "at": "2026-12-20T14:18:07+08:00",
+    "check": "history-green",
+    "command": "python -B RevF-R3-Sync/tests/run.py pair",
+    "exit": 0,
+    "files": {
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "cd5ca7b50bb695fce7b9e327ba4ad0d4bd6258d1dbf7402cb6e7ff5fd82273b4",
+      "tests/run.py": "36f729ff3c52b44676209430bd8e23d0ab35f5b7209cd85417245d8284f45011",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "bb298d2b0b17358286c58ba066c9584f0ecc1e03089c526627e42ec4faa0f362",
+      "U4/journal.h": "443816e6363a94941a8c9463ea7ed4aded9d2fcd2d703982e9a2fd2a0b43f102",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "output": [
+      "PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay",
+      "PASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges",
+      "PASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:18:45+08:00",
+    "check": "history-all",
+    "command": "python -B RevF-R3-Sync/tests/run.py",
+    "exit": 1,
+    "files": {
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "6097e94e7ae331460d04193110495a29b11d09eec8560faf3a417ddff5f08c84",
+      "tests/run.py": "8eed6d125a6c6e0f501152fd84cf3eafa726a8849a170e80f66d6f9591576059",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "bb298d2b0b17358286c58ba066c9584f0ecc1e03089c526627e42ec4faa0f362",
+      "U4/journal.h": "443816e6363a94941a8c9463ea7ed4aded9d2fcd2d703982e9a2fd2a0b43f102",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "diagnostic": "Expression: len+n<sizeof uart"
+  },
+  {
+    "at": "2026-12-20T14:18:55+08:00",
+    "check": "history-all-corrected",
+    "command": "python -B RevF-R3-Sync/tests/run.py",
+    "exit": 0,
+    "files": {
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "d6bacd5ba86d92b7fac19558d9e75c2853834fc60b3ae57ebe0ff2a2263b8e89",
+      "tests/run.py": "8eed6d125a6c6e0f501152fd84cf3eafa726a8849a170e80f66d6f9591576059",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "bb298d2b0b17358286c58ba066c9584f0ecc1e03089c526627e42ec4faa0f362",
+      "U4/journal.h": "443816e6363a94941a8c9463ea7ed4aded9d2fcd2d703982e9a2fd2a0b43f102",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "output": [
+      "PASS U7: boot, K2/K3 50/200 ticks, HOLD, RESET, 100 matching SYNC intervals",
+      "PASS U4: y leaves ADC armed, level and stopped edge counted without a waveform",
+      "PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay",
+      "PASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges",
+      "PASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart",
+      "PASS storage: damaged marker rejected, failed write sends live RAM pair",
+      "PASS compatibility: real R2.1.1 host program wrote both prior formats",
+      "PASS zlib: metadata and 4000 payload bytes covered"
+    ]
+  },
+  {
+    "at": "2026-12-20T14:20:30+08:00",
+    "check": "k5-gap",
+    "command": "python -B RevF-R3-Sync/tests/run.py pair",
+    "exit": 0,
+    "files": {
+      "prepare.py": "0ddc692ca627720ded5e614234577d0661e912bf2b5d29c206e2de816753f283",
+      "tests/receiver/main.h": "325cc6054eec9ca25540a557553978d4da67ad7aff98915cd6a7b092687bdad6",
+      "tests/receiver.c": "3271d10495c618eb84680c6e8de9c110fc3120d4c670f08d48b651fca802586e",
+      "tests/run.py": "27d2293f4a86d1ccad37709c9a6e165748af1cf5bb40cd2d7004c07ce7a93acd",
+      "tests/source/main.h": "f7cf7e132a73dcb8d2dcbda9838744126f3e528c453bde9e8cb44d0a04e3cce2",
+      "tests/source.c": "a8d5299f08a90268af4023ba332ee1466b2348561fb17c09b14499586bbc168a",
+      "U4/app.c": "bb298d2b0b17358286c58ba066c9584f0ecc1e03089c526627e42ec4faa0f362",
+      "U4/journal.h": "443816e6363a94941a8c9463ea7ed4aded9d2fcd2d703982e9a2fd2a0b43f102",
+      "U7/app.c": "59d00a4c1c34e1746321269b52e8015082cabcbd7422101d6dd0c4904d6c5996"
+    },
+    "output": [
+      "PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay",
+      "PASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges",
+      "PASS K5 synthetic: 100 edges, ADC dip 43 deliberately absent, event 99 paired with edge 100",
+      "PASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart",
+      "PASS storage: damaged marker rejected, failed write sends live RAM pair",
+      "PASS compatibility: real R2.1.1 host program wrote both prior formats",
+      "PASS zlib: metadata and 4000 payload bytes covered"
+    ]
+  }
+]

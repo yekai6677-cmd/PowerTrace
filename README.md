@@ -10,13 +10,36 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [目标验收表](docs/competition-acceptance.md) · [R2.1.1 修正版四个案例](#rev-f-r211-复现) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
 
+## Rev F R3 双 MCU 同步固件
+
+[固件源码、双 MCU 镜像和操作步骤](RevF-R3-Sync/README.md) · [串口与存储格式](RevF-R3-Sync/PROTOCOL.md) · [测试与失败记录](RevF-R3-Sync/runs/README.md)
+
+U7 在施加负载时将 SYNC 拉低，U4 独立记录下降沿。只有电压跌落满足触发条件时才产生波形。上位机可以区分“记录仪收到了同步标记”和“这次有对应波形”。未改 R2 系列原工程或 R3 原理图、PCB。两个 Keil 目标均完成离线编译，尚未烧录或实测。下方 R3 硬件目录保留送审时的说明。
+
+**安装**　使用 Git、Python 3.10+、支持 C11 的 GCC。先确认 `python --version` 和 `gcc --version` 可运行。Windows 可用 MinGW-w64 GCC。以下案例不依赖 EDA、Keil、开发板或 API 密钥。
+
+```sh
+git clone https://github.com/yekai6677-cmd/PowerTrace.git
+cd PowerTrace
+```
+
+| 案例 | 命令 | 预期结果 |
+|---|---|---|
+| U7 负载与标记 | `python -B RevF-R3-Sync/tests/run.py source` | `PASS U7`。K2、K3 分别为 50、200 个定时器节拍，长按、复位和 100 段连发均与标记一致 |
+| U4 同步状态 | `python -B RevF-R3-Sync/tests/run.py receiver` | `PASS U4`。查询保持布防，停采期注入的 1 个下降沿计入单独计数，不生成波形 |
+| 两端联动与回读 | `python -B RevF-R3-Sync/tests/run.py pair` | 100 个合成边沿中故意省略第 43 次电压跌落。事件 99 配到边沿 100。重启回读、损坏拒收、旧记录和 zlib 校验通过 |
+| 镜像检查 | `python -B RevF-R3-Sync/verify.py` | U4 40,120 B，U7 5,312 B。两组 HEX 与 BIN 一致，中断向量与链接记录一致 |
+| 独立工程 | `python -B RevF-R3-Sync/prepare.py build/R3Sync` | 在尚不存在的目录内生成 U4 和 U7 两个 `.uvprojx`，打印两条工程路径 |
+
+五条命令预期均退出 0。连发案例的 99/100 来自刻意设定的模拟输入，不能当作检出率。使用万用表可核对 K4 长按时 TP9 的稳态电平。时间关系、实际漏记和上电行为须另做实物验证。
+
 ## Rev F R3 实用增强版
 
 **最新硬件候选已完成原理图、PCB 和制造资料，尚未投板。** [R3 工程首页](RevF-R3/README.md) · [导入 EPRO](RevF-R3/hardware/PowerTrace-F-R3.epro) · [原生工程](RevF-R3/hardware/PowerTrace-F-R3/) · [P1 主机](RevF-R3/docs/P1.png) · [P2 测试源](RevF-R3/docs/P2.png) · [Gerber、BOM 和 CPL](RevF-R3/fabrication/PowerTrace-F-R3/) · [真实开发与复测记录](RevF-R3/runs/README.md)
 
 在独立副本上保留 50 × 49 mm 双层板，61 件全部顶面安装，通孔脚从背面焊。与 R2 相比，增加两颗 MCU 的 4.7 µF 去耦、两路输入静电防护、单向同步线及 F33、SYNC 测试点，更换两颗指示灯。原有器件仅移动 C5、R12，保留 364/371 段旧走线和 86/86 个旧过孔。[布局布线记录](RevF-R3/DESIGN.md)保留了同网焊盘重叠的失败样例和修正过程。[原生复测](RevF-R3/runs/run.json)两页 ERC 无诊断，246 脚一致，42 个有连接网络，DRC 错误与飞线均为 0。
 
-[元件预算](RevF-R3/COST.md)按计划备料量和公开参考价的两倍加 5 元跳帽预留，估算 108.24 元。实付上限 150 元，不含板、运费和工具。SW1 实物触点、D5/D6 丝印加工和装配空间待核对。[手持万用表步骤](RevF-R3/BENCH.md)用于断电通断与稳态电压检查。R2 工程和 R2.1.1 固件保留原样，R3 只完成同步硬件，尚无烧录、实物精度和时序数据。
+[元件预算](RevF-R3/COST.md)按计划备料量和公开参考价的两倍加 5 元跳帽预留，估算 108.24 元。实付上限 150 元，不含板、运费和工具。SW1 实物触点、D5/D6 丝印加工和装配空间待核对。[手持万用表步骤](RevF-R3/BENCH.md)用于断电通断与稳态电压检查。R2 工程和 R2.1.1 固件保留原样。硬件送审包只含同步电路，新固件独立存放在 RevF-R3-Sync，尚无实物精度和时序数据。
 
 ### R3 六个可运行案例
 

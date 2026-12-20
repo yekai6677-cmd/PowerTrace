@@ -1,0 +1,18 @@
+$ python -B RevF-R3-Sync/tests/run.py source
+PASS U7: boot, K2/K3 50/200 ticks, HOLD, RESET, 100 matching SYNC intervals
+
+$ python -B RevF-R3-Sync/tests/run.py receiver
+PASS U4: y leaves ADC armed, level and stopped edge counted without a waveform
+
+$ python -B RevF-R3-Sync/tests/run.py pair
+PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay
+PASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges
+PASS K5 synthetic: 100 edges, ADC dip 43 deliberately absent, event 99 paired with edge 100
+PASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart
+PASS storage: damaged marker rejected, failed write sends live RAM pair
+PASS compatibility: real R2.1.1 host program wrote both prior formats
+PASS zlib: metadata and 4000 payload bytes covered
+
+$ python -B RevF-R3-Sync/verify.py
+U4 STM32G030C8T6 40120 bytes, HEX/BIN and EXTI4_15_IRQHandler OK
+U7 STM32G030F6P6 5312 bytes, HEX/BIN and TIM3_IRQHandler OK

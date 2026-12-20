@@ -1,0 +1,172 @@
+{
+  "revision": "5f0e5eb398a09de587415c4fcebeed1f290bdc54",
+  "checkout": "git clone --no-local --depth 1",
+  "python": "Python 3.15.0",
+  "gcc": "8.1.0",
+  "node": "v24.24.0",
+  "zig": "0.13.0",
+  "cached_headers": 10,
+  "results": [
+    {
+      "command": "python -B RevF-R3-Sync/tests/run.py source",
+      "started": "2026-12-20T14:21:44+08:00",
+      "finished": "2026-12-20T14:21:46+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3-Sync/tests/run.py receiver",
+      "started": "2026-12-20T14:21:46+08:00",
+      "finished": "2026-12-20T14:21:47+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3-Sync/tests/run.py pair",
+      "started": "2026-12-20T14:21:47+08:00",
+      "finished": "2026-12-20T14:21:50+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3-Sync/verify.py",
+      "started": "2026-12-20T14:21:50+08:00",
+      "finished": "2026-12-20T14:21:50+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3-Sync/prepare.py build/R3Sync",
+      "started": "2026-12-20T14:21:50+08:00",
+      "finished": "2026-12-20T14:21:50+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/retest/check_inputs.py",
+      "started": "2026-12-20T14:21:50+08:00",
+      "finished": "2026-12-20T14:21:50+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/verify.py",
+      "started": "2026-12-20T14:21:50+08:00",
+      "finished": "2026-12-20T14:21:50+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/spacing.py --first",
+      "started": "2026-12-20T14:21:50+08:00",
+      "finished": "2026-12-20T14:21:50+08:00",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/spacing.py",
+      "started": "2026-12-20T14:21:50+08:00",
+      "finished": "2026-12-20T14:21:50+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/cost.py",
+      "started": "2026-12-20T14:21:50+08:00",
+      "finished": "2026-12-20T14:21:51+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R3/tools/cost.py --factor 3",
+      "started": "2026-12-20T14:21:51+08:00",
+      "finished": "2026-12-20T14:21:51+08:00",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "matched": true
+    },
+    {
+      "command": "python -B tests/acceptance.py",
+      "started": "2026-12-20T14:21:51+08:00",
+      "finished": "2026-12-20T14:21:53+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "node tests/logic.js",
+      "started": "2026-12-20T14:21:53+08:00",
+      "finished": "2026-12-20T14:21:53+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B tools/build.py",
+      "started": "2026-12-20T14:21:53+08:00",
+      "finished": "2026-12-20T14:21:54+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B agent/bench.py",
+      "started": "2026-12-20T14:21:54+08:00",
+      "finished": "2026-12-20T14:21:57+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B tests/agent_cli.py",
+      "started": "2026-12-20T14:21:57+08:00",
+      "finished": "2026-12-20T14:22:04+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R2.1.1/verify.py",
+      "started": "2026-12-20T14:22:04+08:00",
+      "finished": "2026-12-20T14:22:04+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R2.1.1/tests/run.py",
+      "started": "2026-12-20T14:22:04+08:00",
+      "finished": "2026-12-20T14:22:18+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R2.1.1/tests/meter_test.py",
+      "started": "2026-12-20T14:22:18+08:00",
+      "finished": "2026-12-20T14:22:18+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    },
+    {
+      "command": "python -B RevF-R2.1.1/tests/ui.py",
+      "started": "2026-12-20T14:22:18+08:00",
+      "finished": "2026-12-20T14:22:25+08:00",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "matched": true
+    }
+  ],
+  "trackedChangesAfter": []
+}
