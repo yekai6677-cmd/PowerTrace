@@ -1,4 +1,4 @@
-/* FaultBox Rev C. TIM3 owns both pulse edges. SysTick remains HAL's 1 ms clock. */
+/* FaultBox Rev F R3, based on Rev C. TIM3 owns both pulse edges. SysTick remains HAL's 1 ms clock. */
 #include "app.h"
 #include "main.h"
 #include "pulse.h"
@@ -10,6 +10,18 @@ static const uint16_t keys[] = {KEY1_Pin, KEY2_Pin, KEY3_Pin, KEY4_Pin, KEY5_Pin
 void App_Init(void)
 {
     HAL_GPIO_WritePin(GPIOA, LOAD_A_Pin | LOAD_B_Pin | EVENT_LED_Pin, GPIO_PIN_RESET);
+    /* TSSOP20 pin 1 joins PB8 and PB7. Never drive the V33 pull-up high. */
+    GPIO_InitTypeDef pin = {0};
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+    pin.Pin = GPIO_PIN_8;
+    pin.Mode = GPIO_MODE_ANALOG;
+    pin.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOB, &pin);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, GPIO_PIN_SET);
+    pin.Pin = GPIO_PIN_7;
+    pin.Mode = GPIO_MODE_OUTPUT_OD;
+    pin.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_Init(GPIOB, &pin);
     __HAL_TIM_CLEAR_FLAG(&htim3, TIM_FLAG_UPDATE);
     if (HAL_TIM_Base_Start_IT(&htim3) != HAL_OK) Error_Handler();
 }
@@ -27,6 +39,9 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *timer)
         /* Open the old load before enabling a different one. */
         uint16_t off = (uint16_t)(previous & ~bits);
         if (off) HAL_GPIO_WritePin(GPIOA, off, GPIO_PIN_RESET);
+        /* One low interval per continuous injection. Assert just before the load. */
+        if (!previous) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, GPIO_PIN_RESET);
+        if (!bits) HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, GPIO_PIN_SET);
         if (bits) HAL_GPIO_WritePin(GPIOA, (uint16_t)bits, GPIO_PIN_SET);
         previous = bits;
     }
