@@ -1,5 +1,11 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
+## 2026-12-20　R3 双 MCU 固件待复测
+
+[送测包](../PowerTrace-RevF-R3-Sync-DeepSeek.zip) · [任务书与散列](../PowerTrace-RevF-R3-Sync-DeepSeek-TASK.txt) · [打包与开发侧复核](../../RevF-R3-Sync/retest/README.md)
+
+送测对象为 `db6478a` 的同步固件，与 R3 硬件评审分开。当前只有开发侧复跑记录。收到脱敏回传后再核对实际模型、执行日志、建议和未测项。
+
 ## 2026-12-18　Rev F R2.1 独立复测
 
 [接收核验与勘误](2026-12-18-revf-r21/README.md) · [原报告](2026-12-18-revf-r21/REPORT.md) · [原始回传包](2026-12-18-revf-r21/return.zip) · [64 次调用](2026-12-18-revf-r21/events.json) · [离线核验](2026-12-18-revf-r21/verify.py)

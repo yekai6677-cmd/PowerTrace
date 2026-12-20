@@ -12,6 +12,10 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 ## Rev F R3 双 MCU 同步固件
 
+**DeepSeek 独立复测待回传。** [固件复测 ZIP](docs/PowerTrace-RevF-R3-Sync-DeepSeek.zip) · [完整任务书与外部校验值](docs/PowerTrace-RevF-R3-Sync-DeepSeek-TASK.txt) · [开发侧验包记录](RevF-R3-Sync/retest/README.md)
+
+复测范围固定为 `db6478a` 的 U4、U7 固件。把上述 ZIP 与任务书一起交给复测方。任务书给出七步命令、预期结果、可选 Keil 重编译、独立核对项目和回传要求。包内附送旧版依赖及 R3 网表快照，无需打开 EDA。下表中的常规复现命令仍从完整仓库根目录运行。
+
 [固件源码、双 MCU 镜像和操作步骤](RevF-R3-Sync/README.md) · [串口与存储格式](RevF-R3-Sync/PROTOCOL.md) · [测试与失败记录](RevF-R3-Sync/runs/README.md)
 
 U7 在施加负载时将 SYNC 拉低，U4 独立记录下降沿。只有电压跌落满足触发条件时才产生波形。上位机可以区分“记录仪收到了同步标记”和“这次有对应波形”。未改 R2 系列原工程或 R3 原理图、PCB。两个 Keil 目标均完成离线编译，尚未烧录或实测。下方 R3 硬件目录保留送审时的说明。

@@ -1,0 +1,120 @@
+{
+  "source": "db6478a42badf1bc13669c747f83500ec8d235ea",
+  "zip": "6484cb82d4a8dc36be1bfc6c5db8196adc26b1ed7ee6ac24c9fb36d36d45a178",
+  "digest": "c5a6af370102dc72ed797fab402185e42b9c7da6b26bd30e4a7fdf74003f468e",
+  "files": 238,
+  "python": "Python 3.15.0",
+  "gcc": "8.1.0",
+  "steps": [
+    {
+      "step": 1,
+      "cmd": "python -B check_inputs.py",
+      "start": "2026-12-20T14:34:29+08:00",
+      "finish": "2026-12-20T14:34:30+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 238 files\nSHA256SUMS c5a6af370102dc72ed797fab402185e42b9c7da6b26bd30e4a7fdf74003f468e\nRevF-R3-Sync/Images/U4-R3.bin 89d2fc128ba7fea6d3d0c10cc03491765176b4fdaabdb506e50d352ced4296b4\nRevF-R3-Sync/Images/U4-R3.hex 1b36e585612fa54805b9310b5222612d5d56a9fe5b9c0a37fcfac81588cfd2b4\nRevF-R3-Sync/Images/U7-R3.bin 0512fdbc5a8a2e73f3616bbeee67f8718e9aed8414453baa227d4dd7f6488675\nRevF-R3-Sync/Images/U7-R3.hex 5f56adbf2d9c1eb5b71449d81bbb0aa1f3471a8693a9dc0803d033ac8a747bc0",
+      "stderr": ""
+    },
+    {
+      "step": 2,
+      "cmd": "python -B RevF-R3-Sync/verify.py",
+      "start": "2026-12-20T14:34:30+08:00",
+      "finish": "2026-12-20T14:34:30+08:00",
+      "exit": 0,
+      "stdout": "U4 STM32G030C8T6 40120 bytes, HEX/BIN and EXTI4_15_IRQHandler OK\nU7 STM32G030F6P6 5312 bytes, HEX/BIN and TIM3_IRQHandler OK",
+      "stderr": ""
+    },
+    {
+      "step": 3,
+      "cmd": "python -B RevF-R3-Sync/tests/run.py source",
+      "start": "2026-12-20T14:34:30+08:00",
+      "finish": "2026-12-20T14:34:31+08:00",
+      "exit": 0,
+      "stdout": "PASS U7: boot, K2/K3 50/200 ticks, HOLD, RESET, 100 matching SYNC intervals",
+      "stderr": ""
+    },
+    {
+      "step": 4,
+      "cmd": "python -B RevF-R3-Sync/tests/run.py receiver",
+      "start": "2026-12-20T14:34:31+08:00",
+      "finish": "2026-12-20T14:34:32+08:00",
+      "exit": 0,
+      "stdout": "PASS U4: y leaves ADC armed, level and stopped edge counted without a waveform",
+      "stderr": ""
+    },
+    {
+      "step": 5,
+      "cmd": "python -B RevF-R3-Sync/tests/run.py pair",
+      "start": "2026-12-20T14:34:32+08:00",
+      "finish": "2026-12-20T14:34:35+08:00",
+      "exit": 0,
+      "stdout": "PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay\nPASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges\nPASS K5 synthetic: 100 edges, ADC dip 43 deliberately absent, event 99 paired with edge 100\nPASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart\nPASS storage: damaged marker rejected, failed write sends live RAM pair\nPASS compatibility: real R2.1.1 host program wrote both prior formats\nPASS zlib: metadata and 4000 payload bytes covered",
+      "stderr": ""
+    },
+    {
+      "step": 6,
+      "cmd": "python -B RevF-R3-Sync/prepare.py ../R3Sync-independent-01",
+      "start": "2026-12-20T14:34:35+08:00",
+      "finish": "2026-12-20T14:34:35+08:00",
+      "exit": 0,
+      "stdout": "<WORK>\\R3Sync-independent-01\\U4\\MDK-ARM\\PowerTraceC.uvprojx\n<WORK>\\R3Sync-independent-01\\U7\\MDK-ARM\\FaultBoxC.uvprojx",
+      "stderr": ""
+    },
+    {
+      "step": 7,
+      "cmd": "python -B check_inputs.py",
+      "start": "2026-12-20T14:35:06+08:00",
+      "finish": "2026-12-20T14:35:06+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 238 files\nSHA256SUMS c5a6af370102dc72ed797fab402185e42b9c7da6b26bd30e4a7fdf74003f468e\nRevF-R3-Sync/Images/U4-R3.bin 89d2fc128ba7fea6d3d0c10cc03491765176b4fdaabdb506e50d352ced4296b4\nRevF-R3-Sync/Images/U4-R3.hex 1b36e585612fa54805b9310b5222612d5d56a9fe5b9c0a37fcfac81588cfd2b4\nRevF-R3-Sync/Images/U7-R3.bin 0512fdbc5a8a2e73f3616bbeee67f8718e9aed8414453baa227d4dd7f6488675\nRevF-R3-Sync/Images/U7-R3.hex 5f56adbf2d9c1eb5b71449d81bbb0aa1f3471a8693a9dc0803d033ac8a747bc0",
+      "stderr": ""
+    }
+  ],
+  "rebuild": {
+    "U4": {
+      "linked": "2026-12-20T14:34:46+08:00",
+      "compiler": "*** Using Compiler 'V6.24'",
+      "size": "Program Size: Code=39616 RO-data=468 RW-data=28 ZI-data=6532",
+      "summary": "\"PowerTraceC\\PowerTraceC.axf\" - 0 Error(s), 0 Warning(s).",
+      "sha256": {
+        ".bin": "89d2fc128ba7fea6d3d0c10cc03491765176b4fdaabdb506e50d352ced4296b4",
+        ".hex": "1b36e585612fa54805b9310b5222612d5d56a9fe5b9c0a37fcfac81588cfd2b4"
+      },
+      "matching": true,
+      "linkedSymbols": [
+        "EXTI4_15_IRQHandler                      0x08001e69   Thumb Code    12  app.o(.text.EXTI4_15_IRQHandler)",
+        "HAL_GPIO_EXTI_Falling_Callback           0x08002e6d   Thumb Code    60  app.o(.text.HAL_GPIO_EXTI_Falling_Callback)"
+      ]
+    },
+    "U7": {
+      "linked": "2026-12-20T14:34:49+08:00",
+      "compiler": "*** Using Compiler 'V6.24'",
+      "size": "Program Size: Code=5008 RO-data=288 RW-data=16 ZI-data=1400",
+      "summary": "\"FaultBoxC\\FaultBoxC.axf\" - 0 Error(s), 0 Warning(s).",
+      "sha256": {
+        ".bin": "0512fdbc5a8a2e73f3616bbeee67f8718e9aed8414453baa227d4dd7f6488675",
+        ".hex": "5f56adbf2d9c1eb5b71449d81bbb0aa1f3471a8693a9dc0803d033ac8a747bc0"
+      },
+      "matching": true,
+      "linkedSymbols": [
+        "HAL_TIM_PeriodElapsedCallback            0x080011b5   Thumb Code   300  app.o(.text.HAL_TIM_PeriodElapsedCallback)",
+        "TIM3_IRQHandler                          0x08001309   Thumb Code    12  stm32g0xx_it.o(.text.TIM3_IRQHandler)"
+      ]
+    }
+  },
+  "firstAttempt": {
+    "zip": "55b64f979f78e9a27fc8b699687ffa5919d5477af711aab1578b16d753e02ab2",
+    "stepExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "failedAt": "2026-12-20T14:33:56+08:00",
+    "error": "FileNotFoundError: RevF-R2/App/app.c",
+    "resolution": "Include both RevF-R2/App files needed by RevF-R2/prepare.py, then run all steps in a new directory."
+  },
+  "origin": "PowerTrace development-side packet validation, not a DeepSeek result"
+}

@@ -1,0 +1,70 @@
+唯一附件 PowerTrace-RevF-R3-Sync-DeepSeek.zip，1858158 字节。
+ZIP SHA-256  6484cb82d4a8dc36be1bfc6c5db8196adc26b1ed7ee6ac24c9fb36d36d45a178
+清单含 238 个文件，另有清单自身。
+SHA256SUMS  c5a6af370102dc72ed797fab402185e42b9c7da6b26bd30e4a7fdf74003f468e
+TASK.txt  7dde0af0fc95270aba06ca7304adbd5feea8e9e56724b3ab78f063d809252b58
+check_inputs.py  5a0f302469eaafaa89393febed3b58b7d7c244866f86005d70cdd6e97fc90c57
+RevF-R3-Sync/Images/U4-R3.bin  89d2fc128ba7fea6d3d0c10cc03491765176b4fdaabdb506e50d352ced4296b4
+RevF-R3-Sync/Images/U4-R3.hex  1b36e585612fa54805b9310b5222612d5d56a9fe5b9c0a37fcfac81588cfd2b4
+RevF-R3-Sync/Images/U7-R3.bin  0512fdbc5a8a2e73f3616bbeee67f8718e9aed8414453baa227d4dd7f6488675
+RevF-R3-Sync/Images/U7-R3.hex  5f56adbf2d9c1eb5b71449d81bbb0aa1f3471a8693a9dc0803d033ac8a747bc0
+
+PowerTrace Rev F R3 双 MCU 同步固件独立复测任务
+#嘉立创EDA AI生态热身赛
+
+请实际执行复测，输出中文工程报告、可公开的脱敏回传 ZIP 和回传 ZIP 的 SHA-256。指定模型 DeepSeek-V4.1-Flash。请如实记录宿主实际显示的模型名、ID、证据来源、运行日期、起止时间和时区。无法核验的项目标为“无法核验”。本任务不要求使用 API 密钥或联网。不要把指定模型名称当作已发生调用的证明。
+
+一、范围和输入
+
+唯一被测版本为 GitHub yekai6677-cmd/PowerTrace 提交 db6478a42badf1bc13669c747f83500ec8d235ea 的 RevF-R3-Sync。只接收发送者随本任务提供的固件复测 ZIP。不要自动选取本机工程、旧的硬件复测包、Keil 成品包或 GitHub 最新分支作为替代。只做离线软件和工程审查。不要启动 EDA、改原理图或 PCB、写入原工程、连接下载器、烧录、下单、上传或发布。
+
+1. 请先对照包外任务说明开头的字节数和 ZIP SHA-256。缺包、散列缺失或不一致时，停止执行并列明所缺文件或期望值与实际值。
+2. 解压前核对成员路径。只允许普通文件，拒绝绝对路径、盘符、目录穿越、链接、重复或大小写冲突的文件名。解压到全新短路径，如独立工作目录下的 input。旁边新建 evidence 保存本次输出。不得覆盖既有目录。
+3. 先用独立工具核对 SHA256SUMS、TASK.txt、check_inputs.py 及两组 BIN、HEX 的 SHA-256，再阅读校验和执行脚本。Windows 可用 Get-FileHash -Algorithm SHA256 -LiteralPath 文件路径。以包外给出的摘要为准，保留初检记录。任何输入不符、程序意外触及包外原工程时停止，保留现状并报告。
+4. RevC/STM32 是工程模板和驱动。RevF-R2、RevF-R2.1、RevF-R2.1.1 仅为旧格式、协议或构建依赖。生成脚本会先复制 R2/App 的两个文件，再由 R3-Sync 的对应文件替换。RevF-R3 下只有只读文档和板级 JSON 对照。应用源码以 RevF-R3-Sync/U4、U7 为准。runs 和 Images 内已有的记录均属作者历史证据。包是完整仓库的子集，资料中的仓库相对链接可能指向未附文件，不要据此改用其他工程。
+
+二、固定七步
+
+建议 Windows、Python 3.10 以上、支持 C11 的 GCC（可用 MinGW-w64）。无须 Tk、串口、示波器、EDA 或开发板。先记录操作系统、python --version、gcc --version。不能以 -O 运行 Python 或禁用 C 断言。以解压根目录 input 为当前目录。所有控制台日志记录在相邻 evidence 目录。每步记录原命令、开始和结束时间、退出码、stdout、stderr。预期均退出 0。逐条执行，不要提前把预期填写为实际结果。
+
+01  python -B check_inputs.py
+    预期 SHA256 OK，文件数和清单摘要与包外说明相符。失败立即停止。
+02  python -B RevF-R3-Sync/verify.py
+    预期 U4 STM32G030C8T6 40120 字节，U7 STM32G030F6P6 5312 字节。两组 HEX 与 BIN 一致，EXTI4_15_IRQHandler 和 TIM3_IRQHandler 向量与归档对应。
+03  python -B RevF-R3-Sync/tests/run.py source
+    预期 PASS U7。核对启动释放、K2/K3 分别为 50/200 个定时器节拍、K4 长按、K1 打断、K5 连发 100 段。
+04  python -B RevF-R3-Sync/tests/run.py receiver
+    预期 PASS U4。y 状态查询保留布防。模拟停采的一次边沿计入 stopped，不单独产生波形。
+05  python -B RevF-R3-Sync/tests/run.py pair
+    预期联动、毛刺撤销、CH2 胜出、DMA 回绕、后窗新边沿、旧标记过期、重启回读、元数据损坏、RAM 回退、旧版记录及 zlib 交叉校验通过。K5 故意取消第 43 次 ADC 跌落，100 个边沿对应 99 条波形，事件 43 应配边沿 44，事件 99 应配边沿 100。检查代码中哪些结果有断言，哪些仅由日志描述。不得将 99/100 当作实板检出率。
+06  python -B RevF-R3-Sync/prepare.py ../R3Sync-independent-01
+    输出目录必须尚不存在。预期分别生成 U4/MDK-ARM/PowerTraceC.uvprojx、U7/MDK-ARM/FaultBoxC.uvprojx。核对生成目录 App 文件与送测 U4/app.c、U4/journal.h、U7/app.c 的 SHA-256。执行下文可选重建及独立审查后再执行 07。
+07  python -B check_inputs.py
+    预期文件集、内容、清单摘要与 01 完全一致。另外独立核对原 ZIP、SHA256SUMS。不要删除变动文件来获得通过。
+
+环境缺件时保留失败日志，标清受阻项目，确认输入无误后继续独立可执行项。可换用已安装的解释器或工具链重试，记录真实路径的脱敏标识、版本和重试原因。若第 06 步需重试，用新的包外目录。不要改源码、快照、断言或预期值使测试通过。
+
+三、可选 Keil 独立重建
+
+有 Keil 5、Arm Compiler 6.24、Keil.STM32G0xx_DFP 2.1.0 时，仅在第 06 步新建的工程中分别 Rebuild。先检查目标、路径及构建前后命令，确认不触发下载和外部写入。U4 目标 PowerTraceC，U7 目标 FaultBoxC。不要从 CubeMX 重新生成。分别在相应 MDK-ARM 目录运行工具链的命令。
+U4  fromelf.exe --bin --output PowerTraceC/PowerTraceC.bin PowerTraceC/PowerTraceC.axf
+U7  fromelf.exe --bin --output FaultBoxC/FaultBoxC.bin FaultBoxC/FaultBoxC.axf
+
+保存工具版本和日志。对两组新生成的 BIN、HEX 分别计算字节数和 SHA-256，对照任务开头的四项摘要。核对 map 的 RAM 分配、中断向量、强定义及 HAL 回调是否链接到预期函数。检查 U4 的 EXTI4_15 和 U7 的 TIM3。工具链版本不同或镜像不一致时分别报告差异。不能重建时明确写“未重编”，第 02 步的镜像核验和第 06 步的工程生成不能代替编译。
+
+四、独立工程审查
+
+不要仅转述 PASS 或历史记录。逐项引用相对路径、函数、行号、可核对的数字和本次日志。以 RevF-R3-Sync/PROTOCOL.md 为协议对照。区分确认缺陷、可疑风险和测试缺口。允许在独立包外目录写只读分析脚本，附上脚本与输出。不得改送测代码。
+
+A. 对照 RevF-R3/verification/PowerTrace-F-R3 内的 schematic-netlist.json 与 pcb-readback.json，独立核对 U7.1 共脚、U4.24、R19、R20 和 TP9，检查 PB8 高阻、PB7 开漏启动次序与 PB12 输入。分析上电、复位、K4 保持、连续换档和 K1 打断。核对 HAL 调用和实际生成工程，避免只看 .ioc。没有原生 EDA 检查或实测时不得声称 ERC、DRC 或电平已验证。
+B. 检查 EXTI 处理、计数快照、DMA 双通道进度和首低样点锁定。分析 lag 为 9 与 10 帧、时间差 3 与 4 ms、DMA 环绕、首低后毛刺撤销、重启、停采边界、长时间拉低和相邻下降沿的行为。指出哪些用例已覆盖，哪些只是源码推演。
+C. 查明 SYNC、PAIR、SAVED、PT1、END 与 CORRUPT 的关系。检查跨重启序号、同一次事件多边沿、外测同时按键、未布防和串口阻塞是否可能错配。解释 seen、stopped、paired 的计数边界和不能推断的指标。
+D. 独立计算扇区、末页、记录长度、CRC 覆盖范围，验证扩展字段不会跨页。区分旧记录向前读取与旧固件降级读取新记录。检查写入中断、元数据位翻转、校验失败和 RAM 回退。不要把未注入的故障写成通过。
+E. 以只有手持万用表、电脑和 ST-Link 为条件，给出未来可行的断电检查、K1/K4 稳态和串口演示。列明 TP9 相对 TP2 的理论值与假设，另列需示波器或独立参考的项目。不要建议带电切换 SW1、短接 GPIO 或用电流档跨接电源。不得虚构实物读数。
+
+五、交付与回传
+
+1. 生成 REPORT.md。先给结论和证据边界，附七步实跑表、可选编译表、核查 A–E、风险清单、建议和仍未验证项。每个风险注明优先级、位置、复现或推理过程、影响、最小修正和验收方法。没有证据时标“未验证”，无需凑缺陷数。
+2. 附环境与模型记录、首尾哈希核对、每步命令日志、失败和重试、必要的独立脚本及 Keil 脱敏日志。模型身份和调用次数只用可核实信息，注明来源层级。不要提交内部思维过程。保留原始记录在本地，公开副本只脱敏个人路径、用户名、会话和凭据，说明脱敏规则。
+3. 将公开副本打为 PowerTrace-RevF-R3-Sync-DeepSeek-return.zip。包内含 REPORT.md 和覆盖回传文件的 SHA256SUMS（清单自身除外）。不要收入原工程、完整工作目录、厂商工具、账号或密钥。对回传包再做完整性检查。
+4. 在最终回复中给出报告和回传 ZIP 的路径、ZIP 字节数与完整 SHA-256、七步通过和失败情况、是否实际重编、最重要的风险。回传包哈希另列在回复中。只交给项目作者，不自行提交 GitHub。
