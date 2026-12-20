@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerTrace R3.1 · 双通道稳态校准</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f4;color:#163447;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{max-width:990px;margin:auto;padding:32px 18px}header,section,aside{background:white;padding:20px 25px;margin-bottom:14px;border-radius:14px}
+header{background:#10384a;color:white;border-top:5px solid #27bfaa}small{color:#8fe2d5;font-weight:bold;letter-spacing:2px}h1{font-size:28px;margin:7px 0}h2{font-size:18px;margin:0 0 12px}p{margin:8px 0}section p,footer{font-size:14px;color:#456172}
+nav,.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{font-size:14px;flex:1;min-width:135px}
+.row{margin:10px 0}.serial{flex:2.3;min-width:245px}.tag{width:146px;align-self:center}input,button{padding:11px;border-radius:7px;border:1px solid #aac2c9;font:inherit;background:#f8fbfc;color:#173748}
+input{margin-top:4px;width:100%;font:16px monospace}button{cursor:pointer}button:first-child{background:#07685f;color:white}button:disabled{opacity:.45;cursor:default}
+aside{border-left:5px solid #c38222;background:#fff8eb}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.8 monospace}#state{font-weight:bold}footer{padding:4px 10px}
+@media(max-width:640px){.tag,.serial{flex:1 1 100%}header,section,aside{padding:14px}main{padding:12px}.row{border-top:1px solid #dfe8e9;padding:9px 0}.serial{min-width:0}}
+</style>
+<main>
+<header><small>POWERTRACE　 /　 R3.1　 ·　 OFFLINE</small>
+<h1>双通道稳态校准</h1>手持表测 TP1 对 TP2，电脑读取两路。只在本页计算，不连接串口，不写入板卡。</header>
+<section><h2>01　记录万用表规格</h2>
+<p>三档使用同一台表和同一固定直流电压量程。查说明书的准确度 ±（读数百分比 + 字数）。例如末位显示 0.001 V，对应 1 mV。缺少规格时请保留待测。</p>
+<div class="row">
+<label>板号 / 表型号 / 量程<input id="model" placeholder="填写实际型号与量程"></label>
+<label>读数比例 %<input id="pct" inputmode="decimal" placeholder="例如 0.5"></label>
+<label>附加字数<input id="digits" inputmode="numeric" placeholder="例如 2"></label>
+<label>末位分辨率 mV<input id="lsb" inputmode="decimal" placeholder="例如 1"></label></div></section>
+<section><h2>02　采集三档数据</h2>
+<p>断开外部输入。USB 和下载器均断开时切到已核对的自测档、接表或调整 J9。每档稳定后，在串口 115200 8N1 发送单个 v，粘贴完整 DC,100 行。遇到 DCWAIT 请稍后重读。</p>
+<div id="points"></div>
+<p>先断电短接 J9，复电测低档。再断电移除 J9，复电按 RESET 测高档。保持 J9 断开，按住 HOLD 测核验档，稳定期间读表并取回执。使用同一 VBUS 条件。核验档不参与拟合。</p>
+<label>选填　校准区间内另一次稳定读数，可直接换算两路 mV<input id="extra" placeholder="DC,100,均值1,极差1,均值2,极差2" autocomplete="off"></label><br><br>
+<nav><button id="calc">逐路计算</button><button id="save" disabled>保存 JSON 记录</button><button id="demo">载入合成示例</button><button id="reset">清空</button></nav></section>
+<aside aria-live="polite"><span id="state">等待三档数据</span><pre id="output"></pre>
+目标为 K4 校正后与表读数相差不超过 100 mV。区间还计入电表规格、回执极差和均值取整。校正只适用于两校准点之间的稳态比较。不能验证 12 V、脉宽、温漂或检出率。</aside>
+<footer>示例不能作为实测。手工数据需要保留原始表照、串口日志和测量日期。完成后用 q 确认重新布防。<br>#嘉立创EDA AI生态热身赛</footer>
+</main>
+<script id="math">
+"use strict";
+function analyze(raw) {
+  const num=(k,hi,zero=false)=>{
+    const s=String(raw[k]??"").trim(),v=Number(s);
+    if(!/^(?:\d+\.?\d*|\.\d+)$/.test(s)||!Number.isFinite(v)||v>hi||(!zero&&v<=0))
+      throw Error("请核对表规格与电压读数，所有电压均用 mV。");
+    return v;
+  };
+  const pct=num('pct',100,true),digits=num('digits',999,true),lsb=num('lsb',100);
+  if(!String(raw.model??'').trim()||!Number.isInteger(digits)||pct+digits===0)
+    throw Error("请核对设备信息、准确度和整数附加字数。");
+  function parse(name,line){
+    if(!/^DC,100(?:,\d{1,5}){4}$/.test(line))throw Error(name+" 需要 DC,100,均值1,极差1,均值2,极差2");
+    const [x,a,y,b]=line.split(',').slice(2).map(Number);
+    if(Math.max(a,b)>80||Math.min(x,y)<=0||Math.max(x,y)>12000)
+      throw Error(name+" 读数越界或极差超过 80 mV，稳定后重测。");
+    return {x:[x,y],spread:[a,b]};
+  }
+  const extra=raw.extra?parse('换算',raw.extra):null;
+  const points=['J9','K1','K4'].map((name,i)=>{
+    const meter=num('v'+i,12000);
+    return {name,meter,limit:meter*pct/100+digits*lsb,...parse(name,String(raw['d'+i]??'').trim())};
+  });
+  const [l,h,t]=points;
+  const channels=[0,1].map(ch=>{
+    for(const [a,b,c] of [[l.meter,t.meter,h.meter],[l.x[ch],t.x[ch],h.x[ch]]])
+      if(a+100>b||b+100>c)throw Error("档位顺序须为 J9 < K4 < K1，相邻至少相差 100 mV。");
+    const gain=(h.meter-l.meter)/(h.x[ch]-l.x[ch]),offset=l.meter-gain*l.x[ch];
+    if(gain<0.9||gain>1.1||h.x[ch]-l.x[ch]<500)
+      throw Error("校准跨度过小或增益超出 0.90–1.10，请检查接线和单位。");
+    const corrected=gain*t.x[ch]+offset,error=corrected-t.meter;
+    const ends=points.map(p=>[p.x[ch]-p.spread[ch]-.5,p.x[ch]+p.spread[ch]+.5]);
+    if(ends[0][1]>=ends[2][0]||ends[2][1]>=ends[1][0])throw Error("三档读数区间重叠，请重测。");
+    let bound=0;
+    for(let k=0;k<64;k++){
+      const [a,b,c]=ends.map((p,i)=>p[(k>>i)&1]);
+      const [u,v,w]=points.map((p,i)=>p.meter+(((k>>(3+i))&1)?1:-1)*p.limit);
+      bound=Math.max(bound,Math.abs(u+(v-u)*(c-a)/(b-a)-w));
+    }
+    let converted=null;
+    if(extra && bound<=100 && extra.x[ch]>=l.x[ch] && extra.x[ch]<=h.x[ch])
+      converted=gain*extra.x[ch]+offset;
+    return {gain,offset,corrected,error,bound,converted,verdict:Math.abs(error)>100?"复测偏差过大":bound>100?"证据不足":"本档区间符合目标"};
+  });
+  return {points,channels};
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+['J9　低档','K1　高档','K4　独立核验'].forEach((s,i)=>{
+  el('points').insertAdjacentHTML('beforeend','<div class="row"><b class="tag">'+s+'</b><label>表值 mV<input inputmode="decimal" id="v'+i+'"></label><label class="serial">U4 串口原文<input id="d'+i+'" autocomplete="off"></label></div>');
+});
+const sample={extra:'',model:'合成示例',pct:'0.5',digits:'2',lsb:'1',v0:'3323',d0:'DC,100,3295,6,3353,5',v1:'4977',d1:'DC,100,4934,7,5022,6',v2:'4164',d2:'DC,100,4128,8,4203,7'};
+let synthetic=false, report=null;
+function clearResult(){
+  report=null;el('save').disabled=true;el('output').textContent='';
+  el('state').textContent=synthetic?'合成示例模式，清空后才能记录实物':'等待三档数据';
+}
+document.addEventListener('input',clearResult);
+el('reset').onclick=()=>{synthetic=false;for(const k in sample)el(k).value='';clearResult()};
+el('demo').onclick=()=>{
+  if(!synthetic&&Object.keys(sample).some(k=>el(k).value.trim())){el('state').textContent='为保护当前读数，请先保存并清空。';return}
+  synthetic=true;for(const k in sample)el(k).value=sample[k];el('calc').click();
+};
+el('calc').onclick=()=>{
+  clearResult();
+  const raw=Object.fromEntries(Object.keys(sample).map(k=>[k,el(k).value.trim()]));
+  try{
+    const simulated=synthetic||['d0','d1','d2'].every(k=>raw[k]===sample[k]);
+    const result=analyze(raw);
+    report={format:'PowerTrace-R3.1-DC',savedUTC:new Date().toISOString(),source:simulated?'SYNTHETIC':'MANUAL_UNVERIFIED',units:'mV',raw,...result};
+    el('state').textContent=(simulated?'合成示例，禁止作为实测':'手工输入，来源待核对')+'　·　仅 K4 稳态';
+    el('output').textContent=result.channels.map((p,i)=>'CH'+(i+1)+'　'+p.verdict+'\n校正 mV = '+p.gain.toFixed(6)+' × 原值 '+(p.offset<0?'− ':'+ ')+Math.abs(p.offset).toFixed(2)+'\nK4 校正 '+p.corrected.toFixed(2)+' mV　偏差 '+p.error.toFixed(2)+' mV　区间最大绝对偏差 '+p.bound.toFixed(2)+' mV'+(raw.extra?(p.converted===null?'\n未换算，超出校准区间或核验不足':'\n另一次校正读数 '+p.converted.toFixed(1)+' mV'):'')).join('\n\n');
+    el('save').disabled=false;
+  }catch(e){el('state').textContent=e.message}
+};
+el('save').onclick=()=>{
+  if(!report)return;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+  a.download='PowerTrace-'+report.source+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script></html>
