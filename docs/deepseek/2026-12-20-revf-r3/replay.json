@@ -1,0 +1,155 @@
+{
+  "at": "2026-12-20T17:09:00+08:00",
+  "base": "9584eceb10278aaeb08c8bedffac5193670fe7ab",
+  "python": "Python 3.15.0",
+  "gcc": "8.1.0",
+  "generated": 197,
+  "identical": true,
+  "steps": [
+    {
+      "cmd": "python -B RevF-R3/retest/check_inputs.py",
+      "start": "2026-12-20T17:08:46+08:00",
+      "end": "2026-12-20T17:08:46+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "SHA256 OK: 40 files; epro 4e667cf6e9feea8b4e539fc0fffe1679742c62d3bf22d51e5805b8adf0e4e2d6",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3/tools/verify.py",
+      "start": "2026-12-20T17:08:46+08:00",
+      "end": "2026-12-20T17:08:47+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "PowerTrace-F-R3 61 components, 246 pads, hashes and saved PCB OK",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3/tools/spacing.py --first",
+      "start": "2026-12-20T17:08:47+08:00",
+      "end": "2026-12-20T17:08:47+08:00",
+      "expected": 2,
+      "exit": 2,
+      "stdout": "4 parts, 36 pad pairs, 0 nonstandard pads excluded\nC16.1 to R12.2: -1.55 mil, same net = True",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3/tools/spacing.py",
+      "start": "2026-12-20T17:08:47+08:00",
+      "end": "2026-12-20T17:08:47+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "61 parts, 27563 pad pairs, 4 nonstandard pads excluded\nU5.1 to R17.2: 29.10 mil, same net = False",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3/tools/cost.py",
+      "start": "2026-12-20T17:08:47+08:00",
+      "end": "2026-12-20T17:08:47+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "BOM 23.42 CNY; basket x2 + jumpers = 108.24 / 150.00 CNY\nEstimate only. Check the actual cart before buying.",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3/tools/cost.py --factor 3",
+      "start": "2026-12-20T17:08:47+08:00",
+      "end": "2026-12-20T17:08:47+08:00",
+      "expected": 2,
+      "exit": 2,
+      "stdout": "BOM 23.42 CNY; basket x3 + jumpers = 159.86 / 150.00 CNY\nEstimate only. Check the actual cart before buying.\nHOLD: over budget",
+      "matching": true
+    },
+    {
+      "cmd": "python -B check_inputs.py",
+      "start": "2026-12-20T17:08:47+08:00",
+      "end": "2026-12-20T17:08:47+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "SHA256 OK: 238 files\nSHA256SUMS c5a6af370102dc72ed797fab402185e42b9c7da6b26bd30e4a7fdf74003f468e\nRevF-R3-Sync/Images/U4-R3.bin 89d2fc128ba7fea6d3d0c10cc03491765176b4fdaabdb506e50d352ced4296b4\nRevF-R3-Sync/Images/U4-R3.hex 1b36e585612fa54805b9310b5222612d5d56a9fe5b9c0a37fcfac81588cfd2b4\nRevF-R3-Sync/Images/U7-R3.bin 0512fdbc5a8a2e73f3616bbeee67f8718e9aed8414453baa227d4dd7f6488675\nRevF-R3-Sync/Images/U7-R3.hex 5f56adbf2d9c1eb5b71449d81bbb0aa1f3471a8693a9dc0803d033ac8a747bc0",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3-Sync/verify.py",
+      "start": "2026-12-20T17:08:47+08:00",
+      "end": "2026-12-20T17:08:47+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "U4 STM32G030C8T6 40120 bytes, HEX/BIN and EXTI4_15_IRQHandler OK\nU7 STM32G030F6P6 5312 bytes, HEX/BIN and TIM3_IRQHandler OK",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3-Sync/tests/run.py source",
+      "start": "2026-12-20T17:08:47+08:00",
+      "end": "2026-12-20T17:08:48+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "PASS U7: boot, K2/K3 50/200 ticks, HOLD, RESET, 100 matching SYNC intervals",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3-Sync/tests/run.py receiver",
+      "start": "2026-12-20T17:08:48+08:00",
+      "end": "2026-12-20T17:08:49+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "PASS U4: y leaves ADC armed, level and stopped edge counted without a waveform",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3-Sync/tests/run.py pair",
+      "start": "2026-12-20T17:08:49+08:00",
+      "end": "2026-12-20T17:08:52+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay\nPASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges\nPASS K5 synthetic: 100 edges, ADC dip 43 deliberately absent, event 99 paired with edge 100\nPASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart\nPASS storage: damaged marker rejected, failed write sends live RAM pair\nPASS compatibility: real R2.1.1 host program wrote both prior formats\nPASS zlib: metadata and 4000 payload bytes covered",
+      "matching": true
+    },
+    {
+      "cmd": "python -B RevF-R3-Sync/prepare.py ../R3Sync-independent-01",
+      "start": "2026-12-20T17:08:52+08:00",
+      "end": "2026-12-20T17:08:52+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "<WORK>\\R3Sync-independent-01\\U4\\MDK-ARM\\PowerTraceC.uvprojx\n<WORK>\\R3Sync-independent-01\\U7\\MDK-ARM\\FaultBoxC.uvprojx",
+      "matching": true
+    },
+    {
+      "cmd": "python -B check_inputs.py",
+      "start": "2026-12-20T17:08:52+08:00",
+      "end": "2026-12-20T17:08:52+08:00",
+      "expected": 0,
+      "exit": 0,
+      "stdout": "SHA256 OK: 238 files\nSHA256SUMS c5a6af370102dc72ed797fab402185e42b9c7da6b26bd30e4a7fdf74003f468e\nRevF-R3-Sync/Images/U4-R3.bin 89d2fc128ba7fea6d3d0c10cc03491765176b4fdaabdb506e50d352ced4296b4\nRevF-R3-Sync/Images/U4-R3.hex 1b36e585612fa54805b9310b5222612d5d56a9fe5b9c0a37fcfac81588cfd2b4\nRevF-R3-Sync/Images/U7-R3.bin 0512fdbc5a8a2e73f3616bbeee67f8718e9aed8414453baa227d4dd7f6488675\nRevF-R3-Sync/Images/U7-R3.hex 5f56adbf2d9c1eb5b71449d81bbb0aa1f3471a8693a9dc0803d033ac8a747bc0",
+      "matching": true
+    },
+    {
+      "cmd": "python -B tests/acceptance.py",
+      "start": "2026-12-20T17:08:53+08:00",
+      "end": "2026-12-20T17:08:54+08:00",
+      "expected": 0,
+      "exit": 0
+    },
+    {
+      "cmd": "node tests/logic.js",
+      "start": "2026-12-20T17:08:54+08:00",
+      "end": "2026-12-20T17:08:54+08:00",
+      "expected": 0,
+      "exit": 0
+    },
+    {
+      "cmd": "python -B tools/build.py",
+      "start": "2026-12-20T17:08:54+08:00",
+      "end": "2026-12-20T17:08:55+08:00",
+      "expected": 0,
+      "exit": 0
+    },
+    {
+      "cmd": "python -B tests/agent_cli.py",
+      "start": "2026-12-20T17:08:55+08:00",
+      "end": "2026-12-20T17:09:00+08:00",
+      "expected": 0,
+      "exit": 0
+    }
+  ]
+}
