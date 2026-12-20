@@ -13,10 +13,10 @@ proof = Path(__file__).resolve().parents[1] / 'verification' / 'PowerTrace-F-R3'
 
 def bounds(pad):
     _, _, x, y, shape, rotation, *_ = pad
-    if shape[0] not in {'RECT', 'OVAL', 'ELLIPSE'} or rotation % 90:
+    if shape[0] not in {'RECT', 'OVAL', 'ELLIPSE'} or abs(rotation - 90 * round(rotation / 90)) > 1e-6:
         return None
     w, h = shape[1:3]
-    if rotation % 180:
+    if round(rotation) % 180:
         w, h = h, w
     return x, y, w / 2, h / 2
 

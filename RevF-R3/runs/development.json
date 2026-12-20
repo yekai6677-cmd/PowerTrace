@@ -1,0 +1,112 @@
+[
+  {
+    "finished": "2026-12-19T14:50:59+08:00",
+    "step": "init",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T14:51:06+08:00",
+    "step": "lib",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:25:55+08:00",
+    "step": "libGeom",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:27:15+08:00",
+    "step": "sch1Edit",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:27:22+08:00",
+    "step": "sch2Edit",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:27:37+08:00",
+    "step": "sch1Read",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:27:51+08:00",
+    "step": "sch2Read",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:30:18+08:00",
+    "step": "sch2Space",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:30:37+08:00",
+    "step": "sch2Read",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:30:55+08:00",
+    "step": "import",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:32:46+08:00",
+    "step": "place",
+    "process_exit": 0,
+    "state": "failed",
+    "errors": 20,
+    "open": 9,
+    "filled": 2
+  },
+  {
+    "finished": "2026-12-19T18:35:26+08:00",
+    "step": "move",
+    "process_exit": 0,
+    "state": "failed",
+    "errors": 25,
+    "open": 11,
+    "filled": 2
+  },
+  {
+    "finished": "2026-12-19T18:36:56+08:00",
+    "step": "trim",
+    "process_exit": 0,
+    "state": "failed",
+    "errors": 25,
+    "open": 11,
+    "filled": 2
+  },
+  {
+    "finished": "2026-12-19T18:37:15+08:00",
+    "step": "wire3",
+    "process_exit": 0,
+    "state": "passed",
+    "errors": 0,
+    "open": 0,
+    "filled": 2
+  },
+  {
+    "finished": "2026-12-19T18:37:23+08:00",
+    "step": "close",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:37:37+08:00",
+    "step": "open",
+    "process_exit": 0
+  },
+  {
+    "finished": "2026-12-19T18:37:49+08:00",
+    "step": "final",
+    "process_exit": 0,
+    "state": "passed",
+    "errors": 0,
+    "open": 0,
+    "filled": 2
+  },
+  {
+    "finished": "2026-12-19T18:38:43+08:00",
+    "step": "close",
+    "process_exit": 0
+  }
+]

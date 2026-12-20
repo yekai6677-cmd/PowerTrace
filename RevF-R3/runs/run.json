@@ -1,0 +1,24 @@
+{
+  "start": "2026-12-19T23:57:51.317770+08:00",
+  "manifest": "8c731a3f201545bfc83572f76abde3dbe4bf53524c9e2383f411765e2ad74bd3",
+  "passed": true,
+  "closed": true,
+  "before": {
+    "panel/Panel1.epan2": "de3c72626a493c91316412a63f0be9fc2839e3864a678764e743bdfd14ef1da2",
+    "pcb/PCB1.epcb2": "dbe8f3c672b701699bc3d4f6578a8b8ea5624ea34c47fe5b3a22a953ad09483b",
+    "PowerTrace.eprj3": "68f879b6c5725e4b0c4bf98cf8a12c9a284da9250c0f4039adb103899ddfc245",
+    "sch/Schematic1/P1.esch2": "f6fe3844275e650f544c1ae58d99eedec692bcfa17f65731fcaba1194122711b",
+    "sch/Schematic1/P2.esch2": "50ea863d883383b89f8512f560065d43e1404157801dbd49def717b83c6d1ab0",
+    "sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+  },
+  "after": {
+    "panel/Panel1.epan2": "de3c72626a493c91316412a63f0be9fc2839e3864a678764e743bdfd14ef1da2",
+    "pcb/PCB1.epcb2": "dbe8f3c672b701699bc3d4f6578a8b8ea5624ea34c47fe5b3a22a953ad09483b",
+    "PowerTrace.eprj3": "68f879b6c5725e4b0c4bf98cf8a12c9a284da9250c0f4039adb103899ddfc245",
+    "sch/Schematic1/P1.esch2": "f6fe3844275e650f544c1ae58d99eedec692bcfa17f65731fcaba1194122711b",
+    "sch/Schematic1/P2.esch2": "50ea863d883383b89f8512f560065d43e1404157801dbd49def717b83c6d1ab0",
+    "sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
+  },
+  "copyUnchanged": true,
+  "finish": "2026-12-19T23:58:09.039506+08:00"
+}
