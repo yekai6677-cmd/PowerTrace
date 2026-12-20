@@ -1,0 +1,10 @@
+Board 50 x 49.622 mm. J1 post pitch 5.800, edge 5.790
+J1.2 slot 0.600 x 1.400  nominal ring 0.260
+J1.1 slot 0.600 x 1.700  nominal ring 0.260
+J1.4 slot 0.600 x 1.700  nominal ring 0.260
+J1.3 slot 0.600 x 1.400  nominal ring 0.260
+SW1.8 slot 0.900 x 1.800  nominal ring 0.260
+SW1.7 slot 0.900 x 1.800  nominal ring 0.260
+J1.4 to bottom VBUS 0.368
+TP8 mask diameter 1.9304, nearest opening 1.791, J2.4 opening 3.260
+PASS design geometry only. Physical fit and fabricator DFM pending.

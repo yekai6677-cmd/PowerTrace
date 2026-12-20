@@ -1,0 +1,752 @@
+{
+  "state": "failed",
+  "errors": 8,
+  "open": 1,
+  "filled": 2,
+  "groups": [
+    {
+      "name": "Clearance Error",
+      "count": 3
+    },
+    {
+      "name": "Clearance Error in the same footprint",
+      "count": 0
+    },
+    {
+      "name": "Physical Error",
+      "count": 0
+    },
+    {
+      "name": "Differential Pair Error",
+      "count": 0
+    },
+    {
+      "name": "Connection Error",
+      "count": 1
+    },
+    {
+      "name": "Netlist Error",
+      "count": 0
+    },
+    {
+      "name": "Panel Interference",
+      "count": 0
+    },
+    {
+      "name": "Creepage Error",
+      "count": 0
+    }
+  ],
+  "raw": [
+    {
+      "name": "Clearance Error",
+      "list": [
+        {
+          "name": "Copper Region(Filled) to SMD Test Point",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Clearance Error",
+              "errorObjType": "Copper Region(Filled) to SMD Test Point",
+              "ruleName": "copperThickness1oz",
+              "ruleTypeName": "Safe Spacing",
+              "obj1": {
+                "typeName": "Copper Region(Filled)",
+                "suffix": "(GND): e0e0"
+              },
+              "obj2": {
+                "typeName": "SMD Test Point",
+                "suffix": "(F33): e15"
+              },
+              "layer": "Bottom Layer",
+              "explanation": {
+                "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                "param": {
+                  "minDistance": "0mil",
+                  "shouldBe": ">= 10mil",
+                  "obj1": "Object 1",
+                  "obj2": "object 2",
+                  "type": "ClearanceError"
+                },
+                "errData": {
+                  "globalIndex": "err8",
+                  "position": {
+                    "x": 37.4,
+                    "y": 109.5
+                  },
+                  "name": "copperThickness1oz",
+                  "obj1": "6eb93d85d19cb67a",
+                  "obj1Type": "Copper Region(Filled)",
+                  "obj2": "4612f1d6c74c643a",
+                  "obj2Type": "SMD Test Point",
+                  "minDistance": 0,
+                  "clearance": 1,
+                  "errorType": "Safe Spacing",
+                  "isInSameComponent": false,
+                  "layerIds": [
+                    2
+                  ],
+                  "obj1Suffix": "(GND): e0e0",
+                  "obj2Suffix": "(F33): e15"
+                }
+              },
+              "objs": [
+                "6eb93d85d19cb67a",
+                "4612f1d6c74c643a"
+              ],
+              "globalIndex": "err8",
+              "pos": {
+                "x": 37.4,
+                "y": 109.5
+              },
+              "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to SMD Test Point"
+            }
+          ],
+          "count": 1,
+          "title": [
+            "Copper Region(Filled)",
+            "to",
+            "SMD Test Point",
+            "(1)"
+          ],
+          "visible": true
+        },
+        {
+          "name": "TH Pad to Track",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Clearance Error",
+              "errorObjType": "TH Pad to Track",
+              "ruleName": "copperThickness1oz",
+              "ruleTypeName": "Safe Spacing",
+              "obj1": {
+                "typeName": "Track",
+                "suffix": "(VBUS): e2501"
+              },
+              "obj2": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): J1_4"
+              },
+              "layer": "Bottom Layer",
+              "explanation": {
+                "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                "param": {
+                  "minDistance": "3.5mil",
+                  "shouldBe": ">= 6mil",
+                  "obj1": "Object 1",
+                  "obj2": "object 2",
+                  "type": "ClearanceError"
+                },
+                "errData": {
+                  "globalIndex": "err9",
+                  "position": {
+                    "x": 14.972000000000001,
+                    "y": 17.37271
+                  },
+                  "name": "copperThickness1oz",
+                  "obj1": "c120c4f6794fad46",
+                  "obj1Type": "Track",
+                  "obj2": "151f6e14340f4601e59",
+                  "obj2Type": "TH Pad",
+                  "minDistance": 0.3454200000000014,
+                  "clearance": 0.59843,
+                  "errorType": "Safe Spacing",
+                  "isInSameComponent": false,
+                  "layerIds": [
+                    2
+                  ],
+                  "obj1Suffix": "(VBUS): e2501",
+                  "obj2Suffix": "(GND): J1_4"
+                }
+              },
+              "objs": [
+                "c120c4f6794fad46",
+                "151f6e14340f4601e59"
+              ],
+              "globalIndex": "err9",
+              "pos": {
+                "x": 14.972000000000001,
+                "y": 17.37271
+              },
+              "parentId": "DRCTab|_|Errors|_|Clearance Error|_|TH Pad to Track"
+            }
+          ],
+          "count": 1,
+          "title": [
+            "TH Pad",
+            "to",
+            "Track",
+            "(1)"
+          ],
+          "visible": true
+        },
+        {
+          "name": "Copper Region(Filled) to TH Pad",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Clearance Error",
+              "errorObjType": "Copper Region(Filled) to TH Pad",
+              "ruleName": "copperThickness1oz",
+              "ruleTypeName": "Safe Spacing",
+              "obj1": {
+                "typeName": "Copper Region(Filled)",
+                "suffix": "(GND): e0e0"
+              },
+              "obj2": {
+                "typeName": "TH Pad",
+                "suffix": ": SW1_8"
+              },
+              "layer": "Bottom Layer",
+              "explanation": {
+                "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                "param": {
+                  "minDistance": "3.8mil",
+                  "shouldBe": ">= 10mil",
+                  "obj1": "Object 1",
+                  "obj2": "object 2",
+                  "type": "ClearanceError"
+                },
+                "errData": {
+                  "globalIndex": "err10",
+                  "position": {
+                    "x": 191.54173,
+                    "y": 63.04303
+                  },
+                  "name": "copperThickness1oz",
+                  "obj1": "6eb93d85d19cb67a",
+                  "obj1Type": "Copper Region(Filled)",
+                  "obj2": "ca7f2e13a330c1e3e7",
+                  "obj2Type": "TH Pad",
+                  "minDistance": 0.3800800000000052,
+                  "clearance": 1,
+                  "errorType": "Safe Spacing",
+                  "isInSameComponent": false,
+                  "layerIds": [
+                    2
+                  ],
+                  "obj1Suffix": "(GND): e0e0",
+                  "obj2Suffix": ": SW1_8"
+                }
+              },
+              "objs": [
+                "6eb93d85d19cb67a",
+                "ca7f2e13a330c1e3e7"
+              ],
+              "globalIndex": "err10",
+              "pos": {
+                "x": 191.54173,
+                "y": 63.04303
+              },
+              "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to TH Pad"
+            },
+            {
+              "visible": true,
+              "errorType": "Clearance Error",
+              "errorObjType": "Copper Region(Filled) to TH Pad",
+              "ruleName": "copperThickness1oz",
+              "ruleTypeName": "Safe Spacing",
+              "obj1": {
+                "typeName": "Copper Region(Filled)",
+                "suffix": "(GND): e0e0"
+              },
+              "obj2": {
+                "typeName": "TH Pad",
+                "suffix": ": SW1_7"
+              },
+              "layer": "Bottom Layer",
+              "explanation": {
+                "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                "param": {
+                  "minDistance": "3.8mil",
+                  "shouldBe": ">= 10mil",
+                  "obj1": "Object 1",
+                  "obj2": "object 2",
+                  "type": "ClearanceError"
+                },
+                "errData": {
+                  "globalIndex": "err11",
+                  "position": {
+                    "x": 159.25827,
+                    "y": 63.043029999999995
+                  },
+                  "name": "copperThickness1oz",
+                  "obj1": "6eb93d85d19cb67a",
+                  "obj1Type": "Copper Region(Filled)",
+                  "obj2": "ca7f2e13a330c1e3e8",
+                  "obj2Type": "TH Pad",
+                  "minDistance": 0.3800800000000123,
+                  "clearance": 1,
+                  "errorType": "Safe Spacing",
+                  "isInSameComponent": false,
+                  "layerIds": [
+                    2
+                  ],
+                  "obj1Suffix": "(GND): e0e0",
+                  "obj2Suffix": ": SW1_7"
+                }
+              },
+              "objs": [
+                "6eb93d85d19cb67a",
+                "ca7f2e13a330c1e3e8"
+              ],
+              "globalIndex": "err11",
+              "pos": {
+                "x": 159.25827,
+                "y": 63.043029999999995
+              },
+              "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to TH Pad"
+            },
+            {
+              "visible": true,
+              "errorType": "Clearance Error",
+              "errorObjType": "Copper Region(Filled) to TH Pad",
+              "ruleName": "copperThickness1oz",
+              "ruleTypeName": "Safe Spacing",
+              "obj1": {
+                "typeName": "Copper Region(Filled)",
+                "suffix": "(GND): e1e1"
+              },
+              "obj2": {
+                "typeName": "TH Pad",
+                "suffix": ": SW1_8"
+              },
+              "layer": "Top Layer",
+              "explanation": {
+                "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                "param": {
+                  "minDistance": "3.8mil",
+                  "shouldBe": ">= 10mil",
+                  "obj1": "Object 1",
+                  "obj2": "object 2",
+                  "type": "ClearanceError"
+                },
+                "errData": {
+                  "globalIndex": "err12",
+                  "position": {
+                    "x": 191.54173,
+                    "y": 63.04303
+                  },
+                  "name": "copperThickness1oz",
+                  "obj1": "7e64630e189c3af3",
+                  "obj1Type": "Copper Region(Filled)",
+                  "obj2": "ca7f2e13a330c1e3e7",
+                  "obj2Type": "TH Pad",
+                  "minDistance": 0.3800800000000052,
+                  "clearance": 1,
+                  "errorType": "Safe Spacing",
+                  "isInSameComponent": false,
+                  "layerIds": [
+                    1
+                  ],
+                  "obj1Suffix": "(GND): e1e1",
+                  "obj2Suffix": ": SW1_8"
+                }
+              },
+              "objs": [
+                "7e64630e189c3af3",
+                "ca7f2e13a330c1e3e7"
+              ],
+              "globalIndex": "err12",
+              "pos": {
+                "x": 191.54173,
+                "y": 63.04303
+              },
+              "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to TH Pad"
+            },
+            {
+              "visible": true,
+              "errorType": "Clearance Error",
+              "errorObjType": "Copper Region(Filled) to TH Pad",
+              "ruleName": "copperThickness1oz",
+              "ruleTypeName": "Safe Spacing",
+              "obj1": {
+                "typeName": "Copper Region(Filled)",
+                "suffix": "(GND): e1e1"
+              },
+              "obj2": {
+                "typeName": "TH Pad",
+                "suffix": ": SW1_7"
+              },
+              "layer": "Top Layer",
+              "explanation": {
+                "str": "{obj1} to {obj2} distance is {minDistance}, should be {shouldBe}",
+                "param": {
+                  "minDistance": "3.8mil",
+                  "shouldBe": ">= 10mil",
+                  "obj1": "Object 1",
+                  "obj2": "object 2",
+                  "type": "ClearanceError"
+                },
+                "errData": {
+                  "globalIndex": "err13",
+                  "position": {
+                    "x": 159.25827,
+                    "y": 63.043029999999995
+                  },
+                  "name": "copperThickness1oz",
+                  "obj1": "1508829cc6971cfd",
+                  "obj1Type": "Copper Region(Filled)",
+                  "obj2": "ca7f2e13a330c1e3e8",
+                  "obj2Type": "TH Pad",
+                  "minDistance": 0.3800800000000123,
+                  "clearance": 1,
+                  "errorType": "Safe Spacing",
+                  "isInSameComponent": false,
+                  "layerIds": [
+                    1
+                  ],
+                  "obj1Suffix": "(GND): e1e1",
+                  "obj2Suffix": ": SW1_7"
+                }
+              },
+              "objs": [
+                "1508829cc6971cfd",
+                "ca7f2e13a330c1e3e8"
+              ],
+              "globalIndex": "err13",
+              "pos": {
+                "x": 159.25827,
+                "y": 63.043029999999995
+              },
+              "parentId": "DRCTab|_|Errors|_|Clearance Error|_|Copper Region(Filled) to TH Pad"
+            }
+          ],
+          "count": 4,
+          "title": [
+            "Copper Region(Filled)",
+            "to",
+            "TH Pad",
+            "(4)"
+          ],
+          "visible": true
+        }
+      ],
+      "visible": true,
+      "count": 6,
+      "title": [
+        "Clearance Error",
+        "(6)"
+      ]
+    },
+    {
+      "name": "Connection Error",
+      "list": [
+        {
+          "name": "F33",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "SMD Test Point",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "SMD Test Point",
+                "suffix": "(F33): e15"
+              },
+              "isFree": false,
+              "net": "F33",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err14",
+                  "position": {
+                    "x": 33.8,
+                    "y": 109.5
+                  },
+                  "name": "Common",
+                  "obj1": "4612f1d6c74c643a",
+                  "obj1Type": "SMD Test Point",
+                  "net": "F33",
+                  "isFree": false,
+                  "layerIds": [
+                    2
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(F33): e15"
+                }
+              },
+              "objs": [
+                "4612f1d6c74c643a"
+              ],
+              "globalIndex": "err14",
+              "pos": {
+                "x": 33.8,
+                "y": 109.5
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|F33"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "Via",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "Via",
+                "suffix": "(F33): e459"
+              },
+              "isFree": false,
+              "net": "F33",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err15",
+                  "position": {
+                    "x": 43.4,
+                    "y": 112
+                  },
+                  "name": "Common",
+                  "obj1": "11437d1c971b4334",
+                  "obj1Type": "Via",
+                  "net": "F33",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(F33): e459"
+                }
+              },
+              "objs": [
+                "11437d1c971b4334"
+              ],
+              "globalIndex": "err15",
+              "pos": {
+                "x": 43.4,
+                "y": 112
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|F33"
+            }
+          ],
+          "doNotTranslate": true,
+          "count": 2,
+          "title": "F33 (2)",
+          "visible": true
+        }
+      ],
+      "visible": true,
+      "count": 2,
+      "title": [
+        "Connection Error",
+        "(2)"
+      ]
+    }
+  ],
+  "drc": {
+    "state": "failed",
+    "totalCount": 8,
+    "failedItems": 0,
+    "violations": [
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 374,
+          "y": 1095
+        },
+        "obj1": "6eb93d85d19cb67a",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "4612f1d6c74c643a",
+        "obj2Type": "SMD Test Point",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0,
+        "clearance": 1,
+        "globalIndex": "err0"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 149.72000000000003,
+          "y": 173.7271
+        },
+        "obj1": "c120c4f6794fad46",
+        "obj1Type": "Track",
+        "obj2": "151f6e14340f4601e59",
+        "obj2Type": "TH Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.3454200000000014,
+        "clearance": 0.59843,
+        "globalIndex": "err1"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 1915.4173,
+          "y": 630.4303
+        },
+        "obj1": "6eb93d85d19cb67a",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "ca7f2e13a330c1e3e7",
+        "obj2Type": "TH Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.3800800000000052,
+        "clearance": 1,
+        "globalIndex": "err2"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 1592.5827000000002,
+          "y": 630.4303
+        },
+        "obj1": "6eb93d85d19cb67a",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "ca7f2e13a330c1e3e8",
+        "obj2Type": "TH Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.3800800000000123,
+        "clearance": 1,
+        "globalIndex": "err3"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1915.4173,
+          "y": 630.4303
+        },
+        "obj1": "7e64630e189c3af3",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "ca7f2e13a330c1e3e7",
+        "obj2Type": "TH Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.3800800000000052,
+        "clearance": 1,
+        "globalIndex": "err4"
+      },
+      {
+        "ruleName": "copperThickness1oz",
+        "errorType": "Safe Spacing",
+        "layerIds": [
+          1
+        ],
+        "position": {
+          "x": 1592.5827000000002,
+          "y": 630.4303
+        },
+        "obj1": "1508829cc6971cfd",
+        "obj1Type": "Copper Region(Filled)",
+        "obj2": "ca7f2e13a330c1e3e8",
+        "obj2Type": "TH Pad",
+        "explanation": "copperThickness1oz",
+        "minDistance": 0.3800800000000123,
+        "clearance": 1,
+        "globalIndex": "err5"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          2
+        ],
+        "position": {
+          "x": 338,
+          "y": 1095
+        },
+        "obj1": "4612f1d6c74c643a",
+        "obj1Type": "SMD Test Point",
+        "explanation": "Common",
+        "globalIndex": "err6"
+      },
+      {
+        "ruleName": "Common",
+        "errorType": "No Connection",
+        "layerIds": [
+          12
+        ],
+        "position": {
+          "x": 434,
+          "y": 1120
+        },
+        "obj1": "11437d1c971b4334",
+        "obj1Type": "Via",
+        "explanation": "Common",
+        "globalIndex": "err7"
+      }
+    ],
+    "checkedAt": 1797759371414,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 3
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 1
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "rat": {
+    "items": [
+      {
+        "primitiveId": "rat4612f1d6c74c643a11437d1c971b4334",
+        "net": "F33",
+        "startId": "4612f1d6c74c643a",
+        "endId": "11437d1c971b4334",
+        "start": {
+          "x": 338,
+          "y": 1095
+        },
+        "end": {
+          "x": 434,
+          "y": 1120
+        },
+        "length": 99.20181449953425,
+        "locked": false
+      }
+    ],
+    "hasMore": false,
+    "total": 1
+  }
+}
