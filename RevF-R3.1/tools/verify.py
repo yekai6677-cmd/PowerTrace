@@ -183,6 +183,10 @@ def check(name, count, pads):
     assert all(z==1 for n,z,*_ in copper['tracks'] if n in ('AN1','AN2'))
     with zipfile.ZipFile(epro) as z:
         usb = {r[5]:r for r in rows('FOOTPRINT/287dc8e99fc92f20.efoo') if r[0]=='PAD'}
+        contact_pads = [a for a in usb.values() if a[4] == 1]
+        assert len(contact_pads) == 12 and all(a[17] == 1 for a in contact_pads)
+        outline = [r[6] for r in rows('FOOTPRINT/6349713f7850cfe3.efoo') if r[0] == 'POLY' and r[4] == 3]
+        assert sum(126 in line or -126 in line for line in outline) == 8
         for k in ('1','2','3','4'):
             length = 1.4 if k in ('2','3') else 1.7
             hole = usb[k][9]

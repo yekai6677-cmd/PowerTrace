@@ -1,0 +1,79 @@
+{
+  "checked": "2026-12-20T22:33:03+08:00",
+  "base": "eace141f6f383b1b81bd7a7ffd98cc0acf723fec",
+  "updatedEproSHA256": "9fc218a3b1d2512a81eb5775843b21031a6fe0a90c32a68fe49cdb61bb87600a",
+  "updatedGerberSHA256": "bba9331ac5c0e62a4ff8589338c7a610a190944f3a7c3b4cdcf1846c1fbd627c",
+  "fieldsChanged": {
+    "sch/Schematic1/P1.esch2": {
+      "topSolderExpansion": 12,
+      "path": 8
+    },
+    "pcb/PCB1.epcb2": {
+      "topSolderExpansion": 12,
+      "path": 8
+    }
+  },
+  "method": "Compare Excellon without semicolon comments and Gerber G01/G02/G03/G36/G37 with active aperture definitions. Includes no fabrication tolerance or CAM assessment.",
+  "layers": {
+    "Gerber_TopLayer.GTL": {
+      "before": 7669,
+      "after": 7669,
+      "commandsMatch": true
+    },
+    "Gerber_BottomLayer.GBL": {
+      "before": 2924,
+      "after": 2924,
+      "commandsMatch": true
+    },
+    "Gerber_TopSilkscreenLayer.GTO": {
+      "before": 4300,
+      "after": 4300,
+      "commandsMatch": false
+    },
+    "Gerber_BottomSilkscreenLayer.GBO": {
+      "before": 760,
+      "after": 760,
+      "commandsMatch": true
+    },
+    "Gerber_TopSolderMaskLayer.GTS": {
+      "before": 297,
+      "after": 297,
+      "commandsMatch": false
+    },
+    "Gerber_BottomSolderMaskLayer.GBS": {
+      "before": 34,
+      "after": 34,
+      "commandsMatch": true
+    },
+    "Gerber_TopPasteMaskLayer.GTP": {
+      "before": 1392,
+      "after": 1392,
+      "commandsMatch": true
+    },
+    "Gerber_BottomPasteMaskLayer.GBP": {
+      "before": 0,
+      "after": 0,
+      "commandsMatch": true
+    },
+    "Gerber_BoardOutlineLayer.GKO": {
+      "before": 9,
+      "after": 9,
+      "commandsMatch": true
+    },
+    "Drill_PTH_Through.DRL": {
+      "before": 138,
+      "after": 138,
+      "commandsMatch": true
+    },
+    "Drill_NPTH_Through.DRL": {
+      "before": 14,
+      "after": 14,
+      "commandsMatch": true
+    },
+    "Drill_PTH_Through_Via.DRL": {
+      "before": 100,
+      "after": 100,
+      "commandsMatch": true
+    }
+  }
+}

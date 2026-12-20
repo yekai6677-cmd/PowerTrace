@@ -1,4 +1,4 @@
-"""Optional mask check specific to the R3 Gerber export, using Shapely 2.x. All output in mil."""
+"""Optional mask check specific to the R3 Gerber export, using Shapely 2.x. Distances in mil except where marked mm."""
 import zipfile
 from shapely import Point,LineString,box,STRtree,Polygon
 from math import *
@@ -51,11 +51,27 @@ for side in ('T','B'):
  def gap(g):return g.distance(silk[st.nearest(g)])
  if not silk or not mask: raise ValueError('Missing layer')
  print(side,len(silk),len(mask),'intersections',sum(gap(g)<=0 for g in mask))
+ # Read the Gerber shapes, without assuming that the library expansion was exported.
+ pairs=[g.distance(other) for i,g in enumerate(mask) for other in mask[i+1:]]
+ print('minimum opening gap mm',side,round(min(pairs)*.0254,5))
+ if min(pairs)*.0254 < .10 or any(gap(g)<=0 for g in mask):
+  raise ValueError('Check mask gaps and silkscreen overlaps')
+ if side=='T':
+  pins=sorted((pad for pad in board['J1']['pads'] if pad[6]==1),key=lambda a:a[2])
+  windows=[mask[mt.nearest(Point(p[2],p[3]))] for p in pins]
+  if len(windows)!=12:raise ValueError('J1 contact count')
+  bridges=[a.distance(b)*.0254 for a,b in zip(windows,windows[1:])]
+  print('J1 opening gaps mm from left', [round(x,5) for x in bridges])
+  print('J1 minimum opening gap mm',round(min(bridges),5))
+  if min(bridges)<.14:raise ValueError('J1 mask margin regression')
  print('via to silk nearest center',sorted((round(gap(Point(x,y)),2),x,y) for _,x,y,*_ in vias)[:10])
  print('smallest pad-silk',sorted((round(gap(g),2),round(g.centroid.x),round(g.centroid.y)) for g in mask)[:12])
  checks=[(a,k[0],k[2],k[3]) for a in ['J1','SW1','C15','C16','D1','D4','D5','D6','R12','R19','R20','U4'] for k in board[a]['pads'] if a!='U4' or k[0] in ['47','48','1']] if side=='T' else [(name,'',x,y) for name,net,x,y,*rest in json.loads(P('verification/PowerTrace-F-R3.1/free.json').read_text('utf8')) if name in ('TP8','TP9')]
  for a,i,x,y in checks:
-  m=mask[mt.nearest(Point(x,y))];assert m.covers(Point(x,y)), (a,i);print(a,i,round(gap(m),3),[round(z,2) for z in m.bounds])
+  m=mask[mt.nearest(Point(x,y))]
+  if not m.covers(Point(x,y)):raise ValueError(('Unmatched mask',a,i))
+  if a=='U4' and i in ('1','48') and gap(m)<6:raise ValueError('U4 silkscreen margin regression')
+  print(a,i,round(gap(m),3),[round(z,2) for z in m.bounds])
 
  print('via edge to mask windows',side,sorted((round(Point(x,y).distance(mask[mt.nearest(Point(x,y))])-13,2),x,y) for _,x,y,*_ in vias)[:4])
  print('via rings intersecting mask',sum(1 for n,x,y,*_ in vias if Point(x,y).distance(mask[mt.nearest(Point(x,y))])<=13))

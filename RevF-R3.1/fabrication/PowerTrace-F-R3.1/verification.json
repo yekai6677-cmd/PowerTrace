@@ -1,10 +1,10 @@
 {
   "epro": {
     "file": "RevF-R3.1/hardware/PowerTrace-F-R3.1.epro",
-    "bytes": 167624,
+    "bytes": 167610,
     "entries": 65,
     "crc": "OK",
-    "sha256": "6e74e90034b79822c47404de7ddcf2a58c5d5020ac7cf1fa76fd1efdeb7b334e"
+    "sha256": "9fc218a3b1d2512a81eb5775843b21031a6fe0a90c32a68fe49cdb61bb87600a"
   },
   "filled": 2,
   "mismatches": 0,
@@ -22,7 +22,7 @@
     "totalCount": 0,
     "failedItems": 0,
     "violations": [],
-    "checkedAt": 1797759899710,
+    "checkedAt": 1797777056332,
     "groups": [
       {
         "name": "Clearance Error",
@@ -109,6 +109,6 @@
   "sha256": {
     "BOM.csv": "99f17234b1cba17483a922c60a79ca853d1e20c8befa26da7d81842970352354",
     "CPL.csv": "4670f7650f49674c790d1b5933260f4b20243a0525b117a796d0216739d37ecb",
-    "Gerber.zip": "94d67b82a09e101a6eff492db04c8f7a4a9d67d9f32d44d54d3b3a4bddcd0c1c"
+    "Gerber.zip": "bba9331ac5c0e62a4ff8589338c7a610a190944f3a7c3b4cdcf1846c1fbd627c"
   }
 }

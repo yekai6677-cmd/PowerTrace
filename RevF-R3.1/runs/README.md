@@ -16,3 +16,12 @@
 [16 条干净副本验证命令](pre-mask/regression.json)在 `b082963` 运行，15 条返回 0，超预算案例按预期返回 2。测试使用本机缓存的 CMSIS 头文件与 Zig 0.13.0。旧版构建命令仅构建仓库基础版固件。双 MCU 同步固件在这里验证主机逻辑和归档镜像，未重编。
 
 [额外原生复查](pre-mask/availability-run.json)通过，调用 [getDfmAvailability](pre-mask/availability-native-raw.json) 返回 `available=false`、`NOT_PRIVATE`。该安装不能执行内置 DFM。原生电气检查与板厂 DFM 分开记录。
+
+## 手焊优化后的 R3.1 候选
+
+当前 EPRO 的 SHA-256 为 `9fc218a3b1d2512a81eb5775843b21031a6fe0a90c32a68fe49cdb61bb87600a`。Gerber.zip 的 SHA-256 为 `bba9331ac5c0e62a4ff8589338c7a610a190944f3a7c3b4cdcf1846c1fbd627c`。以 [33 项清单](../SHA256SUMS)配套使用。
+
+1. [补查旧版](pre-mask/mask-gap.txt)发现 J1 最窄阻焊桥为 0.09781 mm。[设计依据](../DESIGN.md)列明绿色阻焊、1 oz 的参考条件。在 P1 及 PCB 的内嵌封装中，将 J1 的 12 个贴片触点单侧阻焊扩展设为 1 mil，缩短 U4 四角 8 条轮廓线，保留 1 脚标记。
+2. [重导后的开窗和丝印](mask.txt)显示 J1 的 11 处间距最小 0.14882 mm，全板顶面最小 0.11827 mm。U4 第 1、48 脚开窗距丝印从约 0.997 增至 7.000 mil，正反两面丝印与开窗相交数均为零。独立只读复审检查了当前 EPRO 与制造文件，原 U4 风险项关闭。本次变更范围内 P0、P1 均为零，仍需板厂预览和实物试装。
+3. [相对 eace141 的加工指令对比](mask-delta.json)按实际选用的光圈比较 Gerber 图形，钻孔排除注释。仅顶层阻焊与顶层丝印有变化。铜层、钢网、板框、底层阻焊与丝印、三份钻孔的加工指令一致。
+4. [独立副本复跑](run.json)通过，六文件未变，临时会话关闭。[原生返回](native-raw.json)中两页 61 件、246 脚和 42 网一致，ERC 诊断、DRC 错误与飞线均为零。内置 DFM 返回 `NOT_PRIVATE`，未执行板厂 DFM，也没有样板数据。

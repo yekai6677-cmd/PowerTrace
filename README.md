@@ -14,7 +14,7 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 **未投板，待试装、板厂 DFM 和用户确认。** [中文工程与试装说明](RevF-R3.1/README.md) · [可编辑 EPRO](RevF-R3.1/hardware/PowerTrace-F-R3.1.epro) · [工程源码](RevF-R3.1/hardware/PowerTrace-F-R3.1/) · [A4 纸样](RevF-R3.1/fit-A4.pdf) · [离线校准页](RevF-R3.1/meter.html) · [失败与复测](RevF-R3.1/runs/README.md)
 
-板框 50 × 49.622 mm，双层，61 件顶装、通孔背焊。J1 采用推荐槽长并修正接口侧板边，SW1 加长固定槽，TP8 移到背面 J2 与 J8 之间并加大。沿用 R3 电气设计和同步固件。[备料估算](RevF-R3.1/COST.md) 108.24 元，含跳帽，不含板费和运费。单 USB-C 供电。实物导通、插拔、板上精度与动态性能尚待验证。
+板框 50 × 49.622 mm，双层，61 件顶装、通孔背焊。J1 采用推荐槽长并修正接口侧板边，SW1 加长固定槽，TP8 移到背面 J2 与 J8 之间并加大。[制造文件复算](RevF-R3.1/runs/mask.txt)显示 J1 最窄阻焊桥 0.14882 mm，U4 第 1、48 脚开窗离丝印 7 mil。沿用 R3 电气设计和同步固件。[备料估算](RevF-R3.1/COST.md) 108.24 元，含跳帽，不含板费和运费。单 USB-C 供电。实物导通、插拔、板上精度与动态性能尚待验证。
 
 安装 Git、Python 3.10+。首次执行 `git clone https://github.com/yekai6677-cmd/PowerTrace.git` 和 `cd PowerTrace`。在仓库根目录运行下表。前四项只需标准库，最后一项需 Node.js 18+。下载后双击 `RevF-R3.1/meter.html` 可用浏览器操作，不会写入板卡。
 

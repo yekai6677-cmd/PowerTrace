@@ -1,24 +1,24 @@
 {
-  "start": "2026-12-20T17:46:06.383826+08:00",
-  "manifest": "e1983f24596dc308ec5d035638f043e544aa37dd23d94b6e8c10a5dc778d9bb5",
+  "start": "2026-12-20T22:32:01.309848+08:00",
+  "manifest": "deea43929675f92d5961ed640accdcbcbb669177f1a6c1e0590a524e7f79a616",
   "passed": true,
   "closed": true,
   "before": {
     "panel/Panel1.epan2": "de3c72626a493c91316412a63f0be9fc2839e3864a678764e743bdfd14ef1da2",
-    "pcb/PCB1.epcb2": "6bb435b3a6f69fcc2e8a093b9220cbc1ceb17a5533acc1a735f5ead12e09b51d",
+    "pcb/PCB1.epcb2": "49dc9b2a66864cf1591d969d9be63969e1b9c93af9bb469595934d8f903769db",
     "PowerTrace.eprj3": "75801fb0ce5006120e17b17650123489e9170391a870bcada3c125e94158c3be",
-    "sch/Schematic1/P1.esch2": "36930e1038a890ff1390cc1b2f1b8b2044afcbe4b787bada2fcf7dfc9cb8a1e2",
+    "sch/Schematic1/P1.esch2": "c341eb74f94934f0f71158b7ec0268301a1c458b39365718322ec081ad4c3783",
     "sch/Schematic1/P2.esch2": "92ac204a8a1393b384307c36f836f236297c2f76b65b857e05223048cf3129c1",
     "sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
   },
   "after": {
     "panel/Panel1.epan2": "de3c72626a493c91316412a63f0be9fc2839e3864a678764e743bdfd14ef1da2",
-    "pcb/PCB1.epcb2": "6bb435b3a6f69fcc2e8a093b9220cbc1ceb17a5533acc1a735f5ead12e09b51d",
+    "pcb/PCB1.epcb2": "49dc9b2a66864cf1591d969d9be63969e1b9c93af9bb469595934d8f903769db",
     "PowerTrace.eprj3": "75801fb0ce5006120e17b17650123489e9170391a870bcada3c125e94158c3be",
-    "sch/Schematic1/P1.esch2": "36930e1038a890ff1390cc1b2f1b8b2044afcbe4b787bada2fcf7dfc9cb8a1e2",
+    "sch/Schematic1/P1.esch2": "c341eb74f94934f0f71158b7ec0268301a1c458b39365718322ec081ad4c3783",
     "sch/Schematic1/P2.esch2": "92ac204a8a1393b384307c36f836f236297c2f76b65b857e05223048cf3129c1",
     "sch/Schematic1/Schematic1.ecfg": "12144e72ac46c9686bb968cecc48c40a35aaea06cb06f5217ba7cdcb9e149726"
   },
   "copyUnchanged": true,
-  "finish": "2026-12-20T17:46:32.350815+08:00"
+  "finish": "2026-12-20T22:32:26.091647+08:00"
 }
