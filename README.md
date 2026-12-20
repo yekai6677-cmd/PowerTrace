@@ -12,9 +12,16 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 ## Rev F R3 双 MCU 同步固件
 
-**DeepSeek 独立复测待回传。** [固件复测 ZIP](docs/PowerTrace-RevF-R3-Sync-DeepSeek.zip) · [完整任务书与外部校验值](docs/PowerTrace-RevF-R3-Sync-DeepSeek-TASK.txt) · [开发侧验包记录](RevF-R3-Sync/retest/README.md)
+**R3 硬件和双 MCU 同步固件已收到 DeepSeek 回传，暂缓投板。** [两份报告、原包、脱敏记录与 R3.1 建议](docs/deepseek/2026-12-20-revf-r3/README.md) · [固件复测 ZIP](docs/PowerTrace-RevF-R3-Sync-DeepSeek.zip) · [七步任务书](docs/PowerTrace-RevF-R3-Sync-DeepSeek-TASK.txt)
 
-复测范围固定为 `db6478a` 的 U4、U7 固件。把上述 ZIP 与任务书一起交给复测方。任务书给出七步命令、预期结果、可选 Keil 重编译、独立核对项目和回传要求。包内附送旧版依赖及 R3 网表快照，无需打开 EDA。下表中的常规复现命令仍从完整仓库根目录运行。
+开发侧复跑的 6 条硬件与 7 条固件命令均与回传匹配，含两条预期拒绝。DeepSeek 原生检查首次会话绑定失败，重试后 246 脚一致，DRC 错误和飞线均为 0。未做实板测量。建议 R3.1 先核对 J1 槽孔及板边，再移开 TP8。**R3 仅有一个 USB-C，勿按固件回传报告第 10 节分路供电。**
+
+从仓库根目录用 Python 3.10+ 运行以下两条命令，均只读。第一条应显示 6+7 条输出核对通过，第二条应显示 J1 槽长比推荐值短 0.200 mm、TP8 到 J2.4 铜边距 0.4996 mm。
+
+```sh
+python -B docs/deepseek/2026-12-20-revf-r3/verify.py
+python -B docs/deepseek/2026-12-20-revf-r3/geometry.py
+```
 
 [固件源码、双 MCU 镜像和操作步骤](RevF-R3-Sync/README.md) · [串口与存储格式](RevF-R3-Sync/PROTOCOL.md) · [测试与失败记录](RevF-R3-Sync/runs/README.md)
 

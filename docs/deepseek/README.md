@@ -1,10 +1,10 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
-## 2026-12-20　R3 双 MCU 固件待复测
+## 2026-12-20　R3 硬件与双 MCU 同步固件独立复测
 
-[送测包](../PowerTrace-RevF-R3-Sync-DeepSeek.zip) · [任务书与散列](../PowerTrace-RevF-R3-Sync-DeepSeek-TASK.txt) · [打包与开发侧复核](../../RevF-R3-Sync/retest/README.md)
+[核验、勘误与 R3.1 建议](2026-12-20-revf-r3/README.md) · [硬件回传](2026-12-20-revf-r3/hardware/return.zip) · [固件回传](2026-12-20-revf-r3/firmware/return.zip) · [开发侧复跑](2026-12-20-revf-r3/replay.json)
 
-送测对象为 `db6478a` 的同步固件，与 R3 硬件评审分开。当前只有开发侧复跑记录。收到脱敏回传后再核对实际模型、执行日志、建议和未测项。
+两轮各自留存输入、原报告和脱敏宿主记录。6+7 条命令的退出码和归一化输出匹配，硬件原生检查保留首次失败与重试。模型标识来自 WorkBuddy。没有实板测量，未计入第二厂商六道 Agent 同题。R3 只有一个 USB-C，请勿按固件报告第 10 节分路供电。
 
 ## 2026-12-18　Rev F R2.1 独立复测
 
