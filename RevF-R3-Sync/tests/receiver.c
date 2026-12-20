@@ -96,10 +96,63 @@ static void pair(void){
     assert(!strcmp(uart,"SYNC,1,5,1,2,3,0,0\n"));
     puts("PASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges");
 }
+static void reboot(void){
+    FILE *fp=fopen("slots.bin","rb");
+    assert(fp && fread(nor,4096,4,fp)==4);
+    fclose(fp);
+    App_Init();
+    command_byte('r');
+    assert(strstr(uart,"TRIG,3,1\nPT1,") && strstr(uart,"END,") && !strstr(uart,"PAIR,"));
+    command_byte('<');
+    assert(strstr(uart,"TRIG,2,2\nPT1,") && strstr(uart,"END,") && strstr(uart,"\nPAIR,2,2,2\n"));
+    command_byte('<');
+    assert(strstr(uart,"TRIG,1,1\nPT1,") && strstr(uart,"END,") && strstr(uart,"\nPAIR,1,1,1\n"));
+    command_byte('y');
+    assert(!strcmp(uart,"SYNC,1,0,0,0,0,0,0\n"));
+    puts("PASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart");
+    /* Fake a bit flip in the emulated NOR; edge 2 becomes plausible edge 3. */
+    nor[8192+4032]^=1;
+    command_byte('r');
+    command_byte('<');
+    assert(strstr(uart,"CORRUPT,") && !strstr(uart,"PAIR,") && !strstr(uart,"END,"));
+    clear_uart();
+    feed(200,HIGH,HIGH);
+    fail=1;
+    set_level(0);
+    feed(50,LOW,HIGH);
+    set_level(1);
+    feed(750,HIGH,HIGH);
+    assert(strstr(uart,"PT RAM ONLY\n") && strstr(uart,"END,") && strstr(uart,"PAIR,4,1,0\n"));
+    puts("PASS storage: damaged marker rejected, failed write sends live RAM pair");
+}
+static void old_records(void){
+    FILE *fp=fopen("nor.bin","rb");
+    assert(fp && fread(nor,1,sizeof nor,fp)==sizeof nor);
+    fclose(fp);
+    App_Init();
+    command_byte('r');
+    assert(strstr(uart,"TRIG,2,1\nPT1,") && strstr(uart,"END,") && !strstr(uart,"PAIR,"));
+    command_byte('<');
+    assert(strstr(uart,"TRIG,1,2\nPT1,") && strstr(uart,"END,") && !strstr(uart,"PAIR,"));
+    puts("PASS compatibility: real R2.1.1 host program wrote both prior formats");
+}
 int main(int argc, char **argv){
     memset(nor,255,sizeof nor);
-    App_Init();
     assert(argc==2);
+    if(!strcmp(argv[1],"old")){
+        old_records();
+        return 0;
+    }
+    if(!strcmp(argv[1],"reboot")){
+        reboot();
+        return 0;
+    }
+    App_Init();
     if(!strcmp(argv[1],"receiver")) receiver();
-    else pair();
+    else {
+        pair();
+        FILE *fp=fopen("slots.bin","wb");
+        assert(fp && fwrite(nor,4096,4,fp)==4);
+        fclose(fp);
+    }
 }

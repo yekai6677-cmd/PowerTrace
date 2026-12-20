@@ -146,6 +146,12 @@ static int prepare_slot(uint32_t base)
  * the stored payload. Preserve the PT1 header and legacy sum. */
 #define CRC_TAG 0x32435243u       /* Rev F R1, CH1 */
 #define CRC_TAG_CH2 0x33435243u   /* CH2 includes the tag itself in the CRC */
+/* R3 paired records extend the last payload page. CRC covers header bytes
+ * 0..23, all 4000 waveform bytes, then edge and lag as little-endian u32. */
+#define PAIR_CH1 0x34435243u
+#define PAIR_CH2 0x35435243u
+_Static_assert(sizeof(Link) == 8 && DATA_END % PAGE + sizeof(Link) <= PAGE &&
+               DATA_END + sizeof(Link) <= SECTOR_BYTES, "R3 metadata must fit");
 static uint32_t crc_update(uint32_t crc, const uint8_t *data, unsigned n)
 {
     static const uint32_t lut[16] = {
@@ -175,13 +181,19 @@ static int journal_write(uint32_t limit)
             page_buf[j + 1] = (uint8_t)(x >> 8);
             sum += x;
         }
-        if (!flash_io(2, base + off, page_buf, (uint16_t)count)) return 0;
+        unsigned bytes = count;
+        if (last_link.edge && off + count == DATA_END) {
+            memcpy(page_buf + count, &last_link, sizeof last_link);
+            bytes += sizeof last_link;
+        }
+        if (!flash_io(2, base + off, page_buf, (uint16_t)bytes)) return 0;
         off += count;
     }
     /* Read back before committing. A failed write leaves no valid new header. */
     uint32_t f[8] = {MAGIC, latest, ~latest, limit, sum, CRC_TAG, 0, 0}, back[8];
     if (trigger_ch == 1) f[5] = CRC_TAG_CH2;
-    uint32_t crc = crc_update(~0u, (const uint8_t *)f, trigger_ch ? 24 : 20);
+    if (last_link.edge) f[5] = trigger_ch ? PAIR_CH2 : PAIR_CH1;
+    uint32_t crc = crc_update(~0u, (const uint8_t *)f, f[5] == CRC_TAG ? 20 : 24);
     for (unsigned off = DATA_START; off < DATA_END; off += PAGE) {
         unsigned count = DATA_END - off;
         if (count > PAGE) count = PAGE;
@@ -191,6 +203,11 @@ static int journal_write(uint32_t limit)
             if (got != sample((off + j - DATA_START) / 2u)) return 0;
         }
         crc = crc_update(crc, page_buf, count);
+    }
+    if (last_link.edge) {
+        if (!flash_io(3, base + DATA_END, page_buf, sizeof last_link) ||
+            memcmp(page_buf, &last_link, sizeof last_link)) return 0;
+        crc = crc_update(crc, page_buf, sizeof last_link);
     }
     f[6] = ~crc;
     f[7] = crc;
@@ -209,6 +226,8 @@ static void transmit(int history, uint32_t limit)
     uint32_t f[8] = {0}, sum = 0, id = history ? cursor : latest;
     uint32_t crc = ~0u;
     int legacy = 0;
+    Link link = {0, 0};
+    if (!history) link = last_link;
     unsigned channel = trigger_ch + 1u;
     if (history) {
         if (!storage || !id || !read_header(id, f) || !valid_header(id, f) || id != f[1]) {
@@ -216,12 +235,18 @@ static void transmit(int history, uint32_t limit)
             return;
         }
         legacy = f[5] == ~0u && f[6] == ~0u && f[7] == ~0u;
-        channel = f[5] == CRC_TAG_CH2 ? 2u : 1u;
-        if (!legacy && ((f[5] != CRC_TAG && f[5] != CRC_TAG_CH2) || f[6] != ~f[7])) {
+        int paired = f[5] == PAIR_CH1 || f[5] == PAIR_CH2;
+        channel = (f[5] == CRC_TAG_CH2 || f[5] == PAIR_CH2) ? 2u : 1u;
+        if (!legacy && ((!paired && f[5] != CRC_TAG && f[5] != CRC_TAG_CH2) || f[6] != ~f[7])) {
             text("CORRUPT,0\n");
             return;
         }
-        crc = crc_update(crc, (const uint8_t *)f, channel == 2 ? 24 : 20);
+        if (paired && (!flash_io(3, sector(id) + DATA_END, (uint8_t *)&link, sizeof link) ||
+                       !link.edge || link.lag >= 10u)) {
+            text("CORRUPT,0\n");
+            return;
+        }
+        crc = crc_update(crc, (const uint8_t *)f, f[5] == CRC_TAG ? 20 : 24);
         limit = f[3];
     }
     text("TRIG,"); number(id); put_byte(','); number(channel); put_byte('\n');
@@ -247,6 +272,10 @@ static void transmit(int history, uint32_t limit)
         number(x);
         put_byte((i & 1u) ? '\n' : ',');
     }
-    text(history && (sum != f[4] || (!legacy && ~crc != f[6])) ? "CORRUPT," : "END,");
-    number(sum); put_byte('\n'); flush();
+    if (history && link.edge) crc = crc_update(crc, (const uint8_t *)&link, sizeof link);
+    int bad = history && (sum != f[4] || (!legacy && ~crc != f[6]));
+    text(bad ? "CORRUPT," : "END,");
+    number(sum); put_byte('\n');
+    if (!bad) emit_link(id, link);
+    flush();
 }

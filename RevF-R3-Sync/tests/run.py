@@ -2,7 +2,12 @@
 from pathlib import Path
 import subprocess
 import sys
+import struct
+import zlib
 import tempfile
+
+if not __debug__:
+    raise SystemExit("Run without -O")
 
 here = Path(__file__).resolve().parent
 root = here.parents[1]
@@ -25,3 +30,19 @@ with tempfile.TemporaryDirectory() as tmp:
         for task in ("receiver", "pair"):
             if case in (task, "all"):
                 subprocess.run([exe, task], cwd=tmp, check=True)
+                if task == "pair":
+                    subprocess.run([exe, "reboot"], cwd=tmp, check=True)
+                    data = (Path(tmp)/"slots.bin").read_bytes()
+                    for i, tag in [(1, b"CRC4"), (2, b"CRC5")]:
+                        slot = data[i*4096:(i+1)*4096]
+                        assert slot[20:24] == tag
+                        assert struct.unpack_from("<II", slot, 4032) == (i, i)
+                        crc = zlib.crc32(slot[:24]+slot[32:4040])
+                        assert struct.unpack_from("<II", slot, 24) == (crc, crc ^ 0xffffffff)
+                    print("PASS zlib: metadata and 4000 payload bytes covered")
+                    old = root/"RevF-R2.1.1/tests"
+                    writer = Path(tmp)/"old.exe"
+                    subprocess.run([*flags, "-I", old, "-I", base/"PowerTraceC/App",
+                                    old/"test.c", "-o", writer], check=True)
+                    subprocess.run([writer], cwd=tmp, check=True, stdout=subprocess.DEVNULL)
+                    subprocess.run([exe, "old"], cwd=tmp, check=True)
