@@ -26,6 +26,8 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 | 超预算拦截 | `python -B RevF-R3.1/tools/cost.py --factor 3` | 159.86 元，HOLD，预期退出码 2 |
 | 电表误差与异常输入 | `node RevF-R3.1/tools/check_meter.js` | 两条 PASS，合成数据的区间最大绝对偏差为 61.58、60.47 mV，仅作软件验证 |
 
+[R3.1 干净副本的 16 条复现记录](RevF-R3.1/runs/regression.json)包含以上五项、双 MCU 主机仿真与制造文件检查。[原生 EDA 复查](RevF-R3.1/runs/run.json)另行执行。板厂 DFM 和实板数据待补。
+
 ## Rev F R3 双 MCU 同步固件
 
 **R3 硬件和双 MCU 同步固件已收到 DeepSeek 回传，暂缓投板。** [两份报告、原包、脱敏记录与 R3.1 建议](docs/deepseek/2026-12-20-revf-r3/README.md) · [固件复测 ZIP](docs/PowerTrace-RevF-R3-Sync-DeepSeek.zip) · [七步任务书](docs/PowerTrace-RevF-R3-Sync-DeepSeek-TASK.txt)
