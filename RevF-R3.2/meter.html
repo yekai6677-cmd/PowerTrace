@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PowerTrace R3.1 · 双通道稳态校准</title>
+<title>PowerTrace R3.2 · 双通道稳态校准</title>
 <style>
 *{box-sizing:border-box}body{background:#f0f4f4;color:#163447;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;margin:0}
 main{max-width:990px;margin:auto;padding:32px 18px}header,section,aside{background:white;padding:20px 25px;margin-bottom:14px;border-radius:14px}
@@ -12,7 +12,7 @@ aside{border-left:5px solid #c38222;background:#fff8eb}pre{white-space:pre-wrap;
 @media(max-width:640px){.tag,.serial{flex:1 1 100%}header,section,aside{padding:14px}main{padding:12px}.row{border-top:1px solid #dfe8e9;padding:9px 0}.serial{min-width:0}}
 </style>
 <main>
-<header><small>POWERTRACE　 /　 R3.1　 ·　 OFFLINE</small>
+<header><small>POWERTRACE　 /　 R3.2　 ·　 OFFLINE</small>
 <h1>双通道稳态校准</h1>手持表测 TP1 对 TP2，电脑读取两路。只在本页计算，不连接串口，不写入板卡。</header>
 <section><h2>01　记录万用表规格</h2>
 <p>三档使用同一台表和同一固定直流电压量程。查说明书的准确度 ±（读数百分比 + 字数）。例如末位显示 0.001 V，对应 1 mV。缺少规格时请保留待测。</p>
@@ -102,7 +102,7 @@ el('calc').onclick=()=>{
   try{
     const simulated=synthetic||['d0','d1','d2'].every(k=>raw[k]===sample[k]);
     const result=analyze(raw);
-    report={format:'PowerTrace-R3.1-DC',savedUTC:new Date().toISOString(),source:simulated?'SYNTHETIC':'MANUAL_UNVERIFIED',units:'mV',raw,...result};
+    report={format:'PowerTrace-R3.2-DC',savedUTC:new Date().toISOString(),source:simulated?'SYNTHETIC':'MANUAL_UNVERIFIED',units:'mV',raw,...result};
     el('state').textContent=(simulated?'合成示例，禁止作为实测':'手工输入，来源待核对')+'　·　仅 K4 稳态';
     el('output').textContent=result.channels.map((p,i)=>'CH'+(i+1)+'　'+p.verdict+'\n校正 mV = '+p.gain.toFixed(6)+' × 原值 '+(p.offset<0?'− ':'+ ')+Math.abs(p.offset).toFixed(2)+'\nK4 校正 '+p.corrected.toFixed(2)+' mV　偏差 '+p.error.toFixed(2)+' mV　区间最大绝对偏差 '+p.bound.toFixed(2)+' mV'+(raw.extra?(p.converted===null?'\n未换算，超出校准区间或核验不足':'\n另一次校正读数 '+p.converted.toFixed(1)+' mV'):'')).join('\n\n');
     el('save').disabled=false;

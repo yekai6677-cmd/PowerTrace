@@ -1,0 +1,31 @@
+{
+  "gerber_sha256": "fd8cadad4328279e19cb1bf4fefad8b25c54dfdb5b09d01791873f6711cf1fe1",
+  "j1_post_pitch": 5.79984,
+  "j1_post_to_edge": 5.79001,
+  "j1_centered_post_radial_clearance_nominal": 0.04008000000000028,
+  "j1_inner_lands_low_high": [
+    0.5000000000000003,
+    1.6400000000000001
+  ],
+  "j1_overlap_with_recommended_land": 1.1399999999999997,
+  "sw1_slots": [
+    [
+      40.4516,
+      17.272,
+      1.0,
+      2.0
+    ],
+    [
+      48.6516,
+      17.272,
+      1.0,
+      2.0
+    ]
+  ],
+  "sw1_max_tab_to_nominal_slot_centered": 0.1394448724536011,
+  "sw1_max_lead_diagonal": 0.8602325267042626,
+  "sw1_body_to_right_edge_nominal": 1.1483999999999996,
+  "tp8_copper_diameter": 1.8288,
+  "tp8_mask_diameter": 1.9304,
+  "tp8_max_center_offset_for_1mm_flat_contact": 0.4144
+}

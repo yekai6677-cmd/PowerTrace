@@ -1,0 +1,7 @@
+Top PTH-SMD (all) J1.1 to J1.B1A12 = 0.22496 mm
+Top PTH-SMD (including test points) J2.4 to R3.2 = 1.09484 mm
+Top PTH-SMD (between parts) J2.4 to R3.2 = 1.09484 mm
+.GTL min pin ring 0.2600 mm / via ring 0.1778 mm
+.GBL min pin ring 0.2600 mm / via ring 0.1778 mm
+U4.24 SYNC mask to same-net horizontal trace 0.23624 mm
+120 plated (92 vias, 28 other), 4 NPTH. DFM findings remain open.

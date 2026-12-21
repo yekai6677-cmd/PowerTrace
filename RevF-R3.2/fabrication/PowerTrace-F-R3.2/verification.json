@@ -1,0 +1,114 @@
+{
+  "epro": {
+    "file": "RevF-R3.2/hardware/PowerTrace-F-R3.2.epro",
+    "bytes": 164475,
+    "entries": 65,
+    "crc": "OK",
+    "sha256": "60c13255acef88b92d427aa173e3ad6d23a361093821421ae5e2923dd8a200ca"
+  },
+  "filled": 2,
+  "mismatches": 0,
+  "board": "PowerTrace-F-R3.2",
+  "size_mm": [
+    50,
+    49.622
+  ],
+  "components": 61,
+  "pads": 246,
+  "schematic": [],
+  "overlaps": [],
+  "drc": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "violations": [],
+    "checkedAt": 1797827874532,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ]
+  },
+  "ratlines": 0,
+  "format": {
+    "P1.esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "P2.esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "PCB1.epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    "Panel1.epan2": {
+      "error": 0,
+      "warning": 0,
+      "info": 0,
+      "byCode": {}
+    }
+  },
+  "gerber_layers": [
+    "DRL",
+    "GBL",
+    "GBO",
+    "GBP",
+    "GBS",
+    "GDD",
+    "GDL",
+    "GKO",
+    "GTL",
+    "GTO",
+    "GTP",
+    "GTS",
+    "json"
+  ],
+  "sha256": {
+    "BOM.csv": "99f17234b1cba17483a922c60a79ca853d1e20c8befa26da7d81842970352354",
+    "CPL.csv": "89de6b356758c2a2134b321254edbbe4267be866caba6c17667780c282a0f489",
+    "Gerber.zip": "fd8cadad4328279e19cb1bf4fefad8b25c54dfdb5b09d01791873f6711cf1fe1"
+  }
+}
