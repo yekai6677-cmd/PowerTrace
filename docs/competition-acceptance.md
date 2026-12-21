@@ -2,6 +2,10 @@
 
 | 目标 | 验收条件与证据 | 状态 |
 |---|---|---|
+| R3.2 原生一致性 | [两页核对](../RevF-R3.2/runs/native-raw.json)，61 件、246 脚，42 网 | ERC、DRC、飞线、引脚网络差异为 0，[副本未变](../RevF-R3.2/runs/run.json) |
+| R3.2 工艺及试装 | [官方报告与处置](../RevF-R3.2/preflight/README.md)，[试装表](../RevF-R3.2/preflight/fit.md) | 露线和两类丝印危险项归零，孔环与插件间距仍待核，未批准投板 |
+| R3.2 成本和测量 | 含跳帽不超过 150 元，稳态误差目标 ≤0.10 V | [快照复算](../RevF-R3.2/preflight/purchase.md) 97.81 元，未实购。仅验证向导算法，未测精度 |
+| R3.2 复现 | [干净副本 19 项](../RevF-R3.2/runs/clean.json)，[完整任务书](PowerTrace-RevF-R3.2-DeepSeek-TASK.txt) | 18 项退出 0，超预算按预期退出 2。DeepSeek 回传待核 |
 | R3.1 可复现性 | 按[根目录说明](../README.md)复现初版五个示例和新增三项复算，[完整日志](../RevF-R3.1/runs/regression.json)含同步仿真及几何复算。 | [补查后 20 条命令](../RevF-R3.1/preflight/regression.json)符合预期，含一条超预算拒绝，版本控制下的文件未变 |
 | R3.1 工程一致性 | [独立复查](../RevF-R3.1/runs/README.md)核对两页 61 件、246 脚、42 网和两层地铜。 | 首次工程未就绪，复跑通过。6 文件不变，ERC 诊断、DRC 错误、飞线均为 0 |
 | R3.1 插接与表笔 | [试装纸样](../RevF-R3.1/fit-A4.pdf)及[尺寸复算](../RevF-R3.1/runs/mechanical.txt)，核对两类插接件和 TP8 周边。 | [细触点偏移、开关和表笔模型](../RevF-R3.1/preflight/fit.md)已复算，实物未取样，暂缓下单 |

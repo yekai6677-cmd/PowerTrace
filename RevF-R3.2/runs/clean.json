@@ -1,0 +1,123 @@
+{
+ "base": "cec6d70d333b05159796f8d5c15ce33201e4b91e",
+ "python": "Python 3.15.0",
+ "start": "2026-12-21T17:20:23.224856+08:00",
+ "commands": [
+  {
+   "cmd": "python -B RevF-R3.2/retest/check_inputs.py",
+   "exit": 0,
+   "ok": true,
+   "result": "SHA256 OK: 33 files; epro 60c13255acef88b92d427aa173e3ad6d23a361093821421ae5e2923dd8a200ca\n"
+  },
+  {
+   "cmd": "python -B RevF-R3.2/tools/verify.py",
+   "exit": 0,
+   "ok": true,
+   "result": "SYNC R3.1 removed: [(1, 680, 843, 704, 867, 8), (1, 704, 867, 792, 867, 8), (1, 792, 827, 792, 867, 8), (1, 792, 867, 805, 880, 8)]\nSYNC R3.2 added: [(1, 680, 843, 711, 874, 8), (1, 711, 874, 792, 874, 8), (1, 792, 827, 792, 874, 8), (1, 792, 874, 798, 880, 8), (1, 798, 880, 805, 880, 8)]\nBoard 50 x 49.622 mm. J1 post pitch 5.800, edge 5.790\nJ1 copper and paste verified: 8 x 0.30, 4 x 0.60, length 1.14, Y from posts 0.50..1.64\nJ1.2 slot 0.600 x 1.400  nominal ring 0.260\nJ1.1 slot 0.600 x 1.700  nominal ring 0.260\nJ1.4 slot 0.600 x 1.700  nominal ring 0.260\nJ1.3 slot 0.600 x 1.400  nominal ring 0.260\nSW1.8 slot 1.000 x 2.000  nominal ring 0.280\nSW1.7 slot 1.000 x 2.000  nominal ring 0.280\nJ1.4 to bottom VBUS 0.368\nTP8 mask diameter 1.9304, nearest opening 1.791, J2.4 opening 3.260\nPASS design geometry only. Check fabricator DFM and physical fit separately.\nPowerTrace-F-R3.2 61 components, 246 pads, hashes and saved PCB OK\n"
+  },
+  {
+   "cmd": "python -B RevF-R3.2/tools/mechanical.py",
+   "exit": 0,
+   "ok": true,
+   "result": "Board 50 x 49.622 mm. J1 post pitch 5.800, edge 5.790\nJ1 copper and paste verified: 8 x 0.30, 4 x 0.60, length 1.14, Y from posts 0.50..1.64\nJ1.2 slot 0.600 x 1.400  nominal ring 0.260\nJ1.1 slot 0.600 x 1.700  nominal ring 0.260\nJ1.4 slot 0.600 x 1.700  nominal ring 0.260\nJ1.3 slot 0.600 x 1.400  nominal ring 0.260\nSW1.8 slot 1.000 x 2.000  nominal ring 0.280\nSW1.7 slot 1.000 x 2.000  nominal ring 0.280\nJ1.4 to bottom VBUS 0.368\nTP8 mask diameter 1.9304, nearest opening 1.791, J2.4 opening 3.260\nPASS design geometry only. Check fabricator DFM and physical fit separately.\n"
+  },
+  {
+   "cmd": "python -B RevF-R3.2/tools/cost.py",
+   "exit": 0,
+   "ok": true,
+   "result": "BOM 23.42 CNY; basket x2 + jumpers = 108.24 / 150.00 CNY\nEstimate only. Check the actual cart before buying.\n"
+  },
+  {
+   "cmd": "python -B RevF-R3.2/tools/cost.py --factor 3",
+   "exit": 2,
+   "ok": true,
+   "result": "BOM 23.42 CNY; basket x3 + jumpers = 159.86 / 150.00 CNY\nEstimate only. Check the actual cart before buying.\nHOLD: over budget\n"
+  },
+  {
+   "cmd": "node RevF-R3.2/tools/check_meter.js",
+   "exit": 0,
+   "ok": true,
+   "result": "PASS synthetic calibration [ '61.58', '60.47' ]\nPASS uncertainty, high residual, invalid inputs and clearing stale results\n"
+  },
+  {
+   "cmd": "python -B RevF-R3-Sync/tests/run.py source",
+   "exit": 0,
+   "ok": true,
+   "result": "PASS U7: boot, K2/K3 50/200 ticks, HOLD, RESET, 100 matching SYNC intervals\n"
+  },
+  {
+   "cmd": "python -B RevF-R3-Sync/tests/run.py receiver",
+   "exit": 0,
+   "ok": true,
+   "result": "PASS U4: y leaves ADC armed, level and stopped edge counted without a waveform\n"
+  },
+  {
+   "cmd": "python -B RevF-R3-Sync/tests/run.py pair",
+   "exit": 0,
+   "ok": true,
+   "result": "PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay\nPASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges\nPASS K5 synthetic: 100 edges, ADC dip 43 deliberately absent, event 99 paired with edge 100\nPASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart\nPASS storage: damaged marker rejected, failed write sends live RAM pair\nPASS compatibility: real R2.1.1 host program wrote both prior formats\nPASS zlib: metadata and 4000 payload bytes covered\n"
+  },
+  {
+   "cmd": "python -B RevF-R3-Sync/verify.py",
+   "exit": 0,
+   "ok": true,
+   "result": "U4 STM32G030C8T6 40120 bytes, HEX/BIN and EXTI4_15_IRQHandler OK\nU7 STM32G030F6P6 5312 bytes, HEX/BIN and TIM3_IRQHandler OK\n"
+  },
+  {
+   "cmd": "python -B tests/acceptance.py",
+   "exit": 0,
+   "ok": true,
+   "result": "{\n  \"COMPONENT\": {\n    \"original\": 29,\n    \"added\": 5,\n    \"changed\": []\n  },\n  \"POLY\": {\n    \"original\": 1,\n    \"added\": 0,\n    \"changed\": []\n  },\n  \"VIA\": {\n    \"original\": 34,\n    \"added\": 5,\n    \"changed\": []\n  },\n  \"LINE\": {\n    \"original\": 226,\n    \"added\": 22,\n    \"changed\": []\n  },\n  \"PAD_NET\": {\n    \"original\": 143,\n    \"added\": 11,\n    \"changed\": [\n      \"[\\\"PAD_NET\\\",\\\"f77ff2da175c5977\\\",\\\"12\\\",\\\"ie124\\\"]\"\n    ]\n  },\n  \"STRING\": {\n    \"original\": 19,\n    \"added\": 3,\n    \"changed\": []\n  }\n}\nbase PowerTrace 29 OK\nupgrade PowerTrace-B 34 OK\nconflict ['板框、原接口和 CH1 已锁定']\nsource FaultBox 26 OK\nrange ['量程超过 12 V']\ntest_csv (__main__.StudioTests.test_csv) ... ok\ntest_frames (__main__.StudioTests.test_frames) ... ok\ntest_gui (__main__.StudioTests.test_gui) ... ok\ntest_reject (__main__.StudioTests.test_reject) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.433s\n\nOK\n"
+  },
+  {
+   "cmd": "node tests/logic.js",
+   "exit": 0,
+   "ok": true,
+   "result": "C logic OK: pulse counts, hold, startup, glitch rejection, 100/100 ideal events\n"
+  },
+  {
+   "cmd": "python -B tools/build.py",
+   "exit": 0,
+   "ok": true,
+   "result": "FaultBox 748 bytes af14636ac634e5eb3447e3679379680c912423cb6f623d5edf70bbbbf9cb5716\nPowerTrace 4708 bytes 3fec77816d0534912e491b15e56ba135a1c983573c2bee6af9cbe6c539c8bb14\nPowerTrace-B 4784 bytes 69e8bc41d7fc5827a15bc62877005c28a3e158f0d01f9fc9ef158ada910b4dbe\n"
+  },
+  {
+   "cmd": "python -B tests/agent_cli.py",
+   "exit": 0,
+   "ok": true,
+   "result": "test_executor_requires_a_matching_fresh_plan (__main__.Agent.test_executor_requires_a_matching_fresh_plan) ... ok\ntest_mismatched_task_or_missing_arguments_expire_the_latest_plan (__main__.Agent.test_mismatched_task_or_missing_arguments_expire_the_latest_plan) ... ok\ntest_mock_api_shape_and_rejection (__main__.Agent.test_mock_api_shape_and_rejection) ... ok\ntest_model_must_account_for_every_clause (__main__.Agent.test_model_must_account_for_every_clause) ... ok\ntest_original_hardware_request_never_silently_switches_templates (__main__.Agent.test_original_hardware_request_never_silently_switches_templates) ... ok\ntest_pins_and_expired_plan (__main__.Agent.test_pins_and_expired_plan) ... ok\ntest_provider_never_silently_falls_back (__main__.Agent.test_provider_never_silently_falls_back) ... ok\ntest_r2_review_is_read_only_and_requires_matched_evidence (__main__.Agent.test_r2_review_is_read_only_and_requires_matched_evidence) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 5.617s\n\nOK\n"
+  },
+  {
+   "cmd": "python -B RevF-R3.2/runs/geometry_audit.py",
+   "exit": 0,
+   "ok": true,
+   "result": "['L V33 1062.0,616.0', 'L V33 1164.0,1175.0', 'L VBUS 160.0,1415.0', 'L F33 86.0,1505.0']\nP\n407\n92\n7.799999999999955\n6.146982310026958\n{\n  \"board\": \"P\",\n  \"source\": \"epcb2\",\n  \"segments\": 407,\n  \"vias\": 92,\n  \"viaDimensionsMil\": [\n    12,\n    26\n  ],\n  \"ringMil\": 7,\n  \"nearestRingToPad\": 7.8,\n  \"nearestForeignCopper\": 6.147,\n  \"npth\": 16.871,\n  \"rightAngles\": {\n    \"T VBUS 350.0,168.0\": 2,\n    \"T AN1 1270.0,580.0\": 2,\n    \"T AN2 1270.0,925.0\": 2,\n    \"L V33 1062.0,616.0\": 1,\n    \"T V33 1150.0,453.0\": 2,\n    \"T V33 1468.0,1032.0\": 1,\n    \"T V33 953.0,1077.0\": 1,\n    \"T V33 1028.0,958.0\": 2,\n    \"L V33 1164.0,1175.0\": 1,\n    \"T V33 445.0,750.0\": 2,\n    \"T VBUS 25.0,1360.0\": 2,\n    \"L VBUS 160.0,1415.0\": 1,\n    \"L F33 86.0,1505.0\": 1,\n    \"T F33 677.0,1095.0\": 1,\n    \"T FRST 752.0,1180.0\": 2,\n    \"T DB 1323.0,1340.0\": 2,\n    \"T V33 1468.0,572.0\": 2,\n    \"T V33 618.0,400.0\": 2,\n    \"T SYNC 792.0,874.0\": 1\n  },\n  \"widths\": {\n    \"ACT\": [\n      8\n    ],\n    \"AN1\": [\n      8\n    ],\n    \"AN2\": [\n      8\n    ],\n    \"CC1\": [\n      8\n    ],\n    \"CC2\": [\n      8\n    ],\n    \"CLK\": [\n      8\n    ],\n    \"CS\": [\n      8\n    ],\n    \"DA\": [\n      14\n    ],\n    \"DB\": [\n      12,\n      14\n    ],\n    \"DIO\": [\n      8\n    ],\n    \"DN\": [\n      8\n    ],\n    \"DP\": [\n      8\n    ],\n    \"EXT1\": [\n      10,\n      14\n    ],\n    \"EXT2\": [\n      10,\n      14\n    ],\n    \"F33\": [\n      10,\n      12,\n      14\n    ],\n    \"FACT\": [\n      8\n    ],\n    \"FCLK\": [\n      8\n    ],\n    \"FDIO\": [\n      8\n    ],\n    \"FLED\": [\n      8\n    ],\n    \"FRST\": [\n      8\n    ],\n    \"GA\": [\n      8\n    ],\n    \"GB\": [\n      8\n    ],\n    \"GND\": [\n      10,\n      12,\n      14\n    ],\n    \"IN1\": [\n      10\n    ],\n    \"IN2\": [\n      10\n    ],\n    \"K1\": [\n      8\n    ],\n    \"K2\": [\n      8\n    ],\n    \"K3\": [\n      8\n    ],\n    \"K4\": [\n      8\n    ],\n    \"K5\": [\n      8\n    ],\n    \"LED\": [\n      8\n    ],\n    \"MISO\": [\n      8\n    ],\n    \"MOSI\": [\n      8\n    ],\n    \"NRST\": [\n      8\n    ],\n    \"OUT\": [\n      12,\n      14\n    ],\n    \"RX\": [\n      8\n    ],\n    \"SCK\": [\n      8\n    ],\n    \"SYNC\": [\n      8\n    ],\n    \"SYNC_TX\": [\n      8\n    ],\n    \"TX\": [\n      8\n    ],\n    \"V33\": [\n      10,\n      12,\n      14\n    ],\n    \"VBUS\": [\n      8,\n      10,\n      12,\n      14,\n      16\n    ]\n  },\n  \"errors\": []\n}\n"
+  },
+  {
+   "cmd": "python -B RevF-R3.2/runs/mask_audit.py",
+   "exit": 0,
+   "ok": true,
+   "result": "T 3150 253 intersections 0\nminimum opening gap mm T 0.11827\nJ1 opening gaps mm from left [0.14904, 0.14919, 0.14933, 0.14907, 0.14932, 0.14908, 0.14932, 0.14882, 0.14958, 0.14944, 0.14905]\nJ1 minimum opening gap mm 0.14882\nvia to silk nearest center [(12.62, 961, 1384), (13.05, 881, 1434), (13.28, 1231, 453), (13.74, 768, 1428), (15.36, 597, 1184), (15.74, 820, 1430), (16.0, 655, 219), (16.89, 395, 675), (18.11, 849, 1180), (18.59, 1242, 1303)]\nsmallest pad-silk [(6.81, 171, 544), (6.81, 488, 1426), (7.0, 738, 557), (7.0, 738, 576), (7.0, 738, 596), (7.0, 738, 616), (7.0, 738, 635), (7.0, 738, 655), (7.0, 738, 675), (7.0, 738, 695), (7.0, 738, 714), (7.0, 738, 734)]\nJ1 B8 101.461 [244.19, 222.15, 258.01, 269.03]\nJ1 A5 106.93 [263.88, 222.15, 277.7, 269.03]\nJ1 B7 111.034 [283.56, 222.15, 297.38, 269.03]\nJ1 A6 118.007 [303.25, 222.15, 317.07, 269.03]\nJ1 A7 127.413 [322.93, 222.15, 336.75, 269.03]\nJ1 B6 134.076 [342.62, 222.15, 356.44, 269.03]\nJ1 A8 118.895 [362.29, 222.15, 376.11, 269.03]\nJ1 B5 101.461 [381.99, 222.15, 395.81, 269.03]\nJ1 A1B12 56.013 [181.21, 222.15, 206.83, 269.03]\nJ1 B1A12 56.008 [433.18, 222.15, 458.8, 269.03]\nJ1 B4A9 75.802 [401.69, 222.15, 427.31, 269.03]\nJ1 A4B9 75.81 [212.7, 222.15, 238.32, 269.03]\nJ1 2 9.032 [464.66, 18.8, 515.9, 98.39]\nJ1 1 8.878 [464.66, 177.45, 515.9, 268.86]\nJ1 4 8.867 [124.1, 177.45, 175.34, 268.86]\nJ1 3 9.02 [124.1, 18.8, 175.34, 98.39]\nSW1 8 12.351 [1882.71, 627.61, 1948.13, 732.39]\nSW1 7 12.351 [1559.87, 627.61, 1625.29, 732.39]\nSW1 6 47.297 [1799.25, 695.71, 1866.24, 762.7]\nSW1 5 47.297 [1720.51, 695.71, 1787.5, 762.7]\nSW1 4 47.297 [1641.77, 695.71, 1708.76, 762.7]\nSW1 3 47.291 [1799.25, 597.29, 1866.24, 664.28]\nSW1 2 47.291 [1720.51, 597.29, 1787.5, 664.28]\nSW1 1 47.291 [1641.77, 597.29, 1708.76, 664.28]\nC15 2 8.636 [1151.43, 366.87, 1208.57, 426.39]\nC15 1 8.636 [1151.43, 445.61, 1208.57, 505.13]\nC16 2 8.636 [550.87, 1101.42, 610.39, 1158.58]\nC16 1 8.636 [629.61, 1101.42, 689.13, 1158.58]\nD1 1 7.791 [63.01, 517.39, 106.38, 570.61]\nD1 2 6.812 [149.62, 517.39, 192.99, 570.61]\nD4 1 7.791 [380.01, 1399.39, 423.38, 1452.61]\nD4 2 6.812 [466.62, 1399.39, 509.99, 1452.61]\nD5 1 7.354 [1848.35, 201.61, 1871.65, 244.39]\nD5 2 7.354 [1848.35, 289.61, 1871.65, 332.39]\nD6 1 7.354 [1848.35, 924.61, 1871.65, 967.39]\nD6 2 7.354 [1848.35, 1012.61, 1871.65, 1055.39]\nR12 2 9.787 [718.46, 1075.99, 754.22, 1114.01]\nR12 1 9.787 [777.78, 1075.99, 813.54, 1114.01]\nR19 2 9.787 [951.78, 1323.99, 987.54, 1362.01]\nR19 1 9.787 [892.46, 1323.99, 928.22, 1362.01]\nR20 2 9.787 [661.78, 817.99, 697.54, 856.01]\nR20 1 9.787 [602.46, 817.99, 638.22, 856.01]\nU4 1 7.0 [1027.92, 549.22, 1095.7, 564.24]\nU4 47 7.0 [981.07, 469.3, 996.09, 537.08]\nU4 48 7.0 [1000.76, 469.3, 1015.78, 537.08]\nvia edge to mask windows T [(5.8, 123, 1371), (5.87, 1180, 348), (6.32, 805, 880), (7.15, 291, 202)]\nvia rings intersecting mask 0\ndrill edge to silk minimum 6.621679165448171\nB 620 34 intersections 0\nminimum opening gap mm B 0.29839\nvia to silk nearest center [(31.38, 839, 1077), (32.03, 1376, 500), (38.37, 1231, 453), (40.12, 1430, 415), (41.36, 1230, 245), (44.62, 1180, 348), (53.15, 1065, 348), (64.0, 980, 337), (68.04, 356, 714), (77.8, 704, 1734)]\nsmallest pad-silk [(34.08, 465, 714), (38.13, 890, 1110), (41.43, 1110, 270), (51.49, 338, 1095), (87.54, 188, 1230), (89.74, 188, 960), (94.37, 288, 1230), (98.2, 288, 960), (134.16, 488, 960), (134.21, 388, 960), (135.03, 1380, 141), (151.42, 388, 1230)]\nTP8  51.491 [300.0, 1057.0, 376.0, 1133.0]\nTP9  38.131 [865.0, 1085.0, 915.0, 1135.0]\nvia edge to mask windows B [(22.75, 839, 1077), (38.46, 1613, 787), (41.35, 1610, 572), (42.98, 1640, 1590)]\nvia rings intersecting mask 0\ndrill edge to silk minimum 25.382144932801435\nbottom paste ['%MOMM*%', '%ADD10C,0.254*%', '%ADD11C,0.2789*%', 'G75*', '', 'G54D10*', '', 'M02*', '']\nfabrication/PowerTrace-F-R3.2/Gerber.zip U4.48 closest silk 6.999606299212587 nearest adjacent opening 4.666535433070862\n"
+  },
+  {
+   "cmd": "python -B RevF-R3.2/preflight/basket.py",
+   "exit": 0,
+   "ok": true,
+   "result": "61 placements, 28 parts + J9 shunt, 29 lines at published minimum quantities\nBoard usage excluding shunt 39.8480 CNY. Basket regular 97.8095, displayed discounts 96.909640\nHeadroom 52.1905 CNY. One extra U3/U4/U5/U7 each: 128.2195 CNY at same unit rates\n"
+  },
+  {
+   "cmd": "python -B RevF-R3.2/preflight/check_fit.py RevF-R3.2",
+   "exit": 0,
+   "ok": true,
+   "result": "{\n  \"gerber_sha256\": \"fd8cadad4328279e19cb1bf4fefad8b25c54dfdb5b09d01791873f6711cf1fe1\",\n  \"j1_post_pitch\": 5.79984,\n  \"j1_post_to_edge\": 5.79001,\n  \"j1_centered_post_radial_clearance_nominal\": 0.04008000000000028,\n  \"j1_inner_lands_low_high\": [\n    0.5000000000000003,\n    1.6400000000000001\n  ],\n  \"j1_overlap_with_recommended_land\": 1.1399999999999997,\n  \"sw1_slots\": [\n    [\n      40.4516,\n      17.272,\n      1.0,\n      2.0\n    ],\n    [\n      48.6516,\n      17.272,\n      1.0,\n      2.0\n    ]\n  ],\n  \"sw1_max_tab_to_nominal_slot_centered\": 0.1394448724536011,\n  \"sw1_max_lead_diagonal\": 0.8602325267042626,\n  \"sw1_body_to_right_edge_nominal\": 1.1483999999999996,\n  \"tp8_copper_diameter\": 1.8288,\n  \"tp8_mask_diameter\": 1.9304,\n  \"tp8_max_center_offset_for_1mm_flat_contact\": 0.4144\n}\n"
+  },
+  {
+   "cmd": "python -B RevF-R3.2/preflight/rings.py",
+   "exit": 0,
+   "ok": true,
+   "result": "Top PTH-SMD (all) J1.1 to J1.B1A12 = 0.22496 mm\nTop PTH-SMD (including test points) J2.4 to R3.2 = 1.09484 mm\nTop PTH-SMD (between parts) J2.4 to R3.2 = 1.09484 mm\n.GTL min pin ring 0.2600 mm / via ring 0.1778 mm\n.GBL min pin ring 0.2600 mm / via ring 0.1778 mm\nU4.24 SYNC mask to same-net horizontal trace 0.23624 mm\n120 plated (92 vias, 28 other), 4 NPTH. DFM findings remain open.\n"
+  }
+ ],
+ "finish": "2026-12-21T17:20:47.559563+08:00",
+ "diff": ""
+}

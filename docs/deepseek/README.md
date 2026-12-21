@@ -1,5 +1,11 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
+## 2026-12-21　R3.2 独立复测准备
+
+[任务书](../PowerTrace-RevF-R3.2-DeepSeek-TASK.txt) · [工程及同步测试包](../PowerTrace-RevF-R3.2-DeepSeek.zip) · [生成器和本地验包说明](r32/) · [开发侧离线验包](r32/developer-smoke.json)
+
+本轮尚未收到 DeepSeek 报告，未计入模型实测。后续按包外摘要核对回传，分别保存输出、失败与重试及实际模型信息。
+
 ## 2026-12-20　R3 硬件与双 MCU 同步固件独立复测
 
 [核验、勘误与 R3.1 建议](2026-12-20-revf-r3/README.md) · [硬件回传](2026-12-20-revf-r3/hardware/return.zip) · [固件回传](2026-12-20-revf-r3/firmware/return.zip) · [开发侧复跑](2026-12-20-revf-r3/replay.json)

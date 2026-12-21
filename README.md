@@ -10,6 +10,28 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [目标验收表](docs/competition-acceptance.md) · [R2.1.1 修正版四个案例](#rev-f-r211-复现) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
 
+## Rev F R3.2　USB-C、SYNC、SW1 与丝印优化
+
+**暂缓投板，等待板厂工艺与样件确认。** [中文说明](RevF-R3.2/README.md) · [原生工程](RevF-R3.2/hardware/PowerTrace-F-R3.2/) · [原理图 P1](RevF-R3.2/docs/P1.png) · [P2](RevF-R3.2/docs/P2.png) · [PCB 顶面](RevF-R3.2/docs/PowerTrace-F-R3.2-top-silk.png) · [验收表](RevF-R3.2/CHECKLIST.md) · [失败记录与复查](RevF-R3.2/runs/README.md)
+
+保留 R3.1 原工程和双 MCU 同步固件。50 × 49.622 mm 双层板，61 件顶装，通孔背焊。对齐 J1 的十二个焊盘和钢网开口，移动 DN 过孔与两条引线，重画 U4.24 的 SYNC 分支，SW1 固定槽加宽至 1.00 × 2.00 mm。两页 246 脚、42 个有连接网络，原生 ERC 诊断、DRC 错误、飞线均为 0。
+
+[官方 PCB DFM](RevF-R3.2/preflight/DFM.pdf)中开窗露线、丝印距焊盘和距孔的危险项归零。孔环仍有 100 项危险，插件与贴片间距仍有 23 项危险。[逐项处置与复算](RevF-R3.2/preflight/README.md) · [A4 试装纸样](RevF-R3.2/fit-A4.pdf) · [万用表向导](RevF-R3.2/meter.html)。[12 月 20 日配单](RevF-R3.2/preflight/purchase.md)按起订量含跳帽 97.81 元，未实购。校准精度、动态检出和实物适配待测。
+
+### R3.2 从干净目录复现
+
+安装 Git、Python 3.10+，将命令加入 PATH。第五例另装 Node.js 18+。在新目录运行 `git clone https://github.com/yekai6677-cmd/PowerTrace.git` 后执行 `cd PowerTrace`。前四例仅用 Python 标准库，无需硬件或 EDA。保持 Python 断言开启。
+
+| 案例 | 仓库根目录命令 | 预期结果 |
+|---|---|---|
+| 工程及封装一致性 | `python -B RevF-R3.2/tools/verify.py` | 61 件、246 脚，J1 铜盘和钢网 8 窄 4 宽，校验通过 |
+| 改线与孔环 | `python -B RevF-R3.2/preflight/rings.py` | SYNC 分支间隔 0.23624 mm，插件环宽最小 0.2600 mm |
+| 装配公差 | `python -B RevF-R3.2/preflight/check_fit.py RevF-R3.2` | J1 接触区间 0.50～1.64 mm，SW1 居中模型余量约 0.139 mm |
+| 备料预算 | `python -B RevF-R3.2/preflight/basket.py` | 29 项，97.8095 元，低于 150 元 |
+| 校准向导 | `node RevF-R3.2/tools/check_meter.js` | 合成标定、误差区间与不合格输入拒绝 PASS |
+
+[19 条干净副本记录](RevF-R3.2/runs/clean.json)包含主机仿真和超预算拒绝。实际运行 ERC、DRC 请按[原生复测步骤](RevF-R3.2/README.md)操作。DeepSeek 本轮为待复测状态，交付[完整任务书](docs/PowerTrace-RevF-R3.2-DeepSeek-TASK.txt)和[唯一 ZIP](docs/PowerTrace-RevF-R3.2-DeepSeek.zip)，[复测包生成器](docs/deepseek/r32/)可独立重建。
+
 ## Rev F R3.1　投板前机械核查候选
 
 **暂缓投板。嘉立创 PCB DFM 已执行，仍有风险待处理。** [两份官方报告及孔数对照](RevF-R3.1/preflight/README.md) · [适配偏差和试装表](RevF-R3.1/preflight/fit.md) · [商城配单](RevF-R3.1/preflight/order.csv)
