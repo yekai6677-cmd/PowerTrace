@@ -2,7 +2,7 @@
 
 #嘉立创EDA AI生态热身赛
 
-**暂缓投板。** 原生检查通过，样件、实际价格、板厂 DFM 和实物测量尚未确认。下单前须单独获得用户确认。
+**暂缓投板。** 原生电气检查通过。[嘉立创 DFM](preflight/README.md)仍有开窗、孔环和丝印提示。[装配复核](preflight/fit.md)发现 J1 细触点与推荐图有偏差，等待试装及 CAM 确认。[散买核算](preflight/purchase.md)含跳帽按原价 97.81 元。下单前须单独获得用户确认。
 
 [可编辑 EPRO](hardware/PowerTrace-F-R3.1.epro) · [原生工程](hardware/PowerTrace-F-R3.1/) · [制造文件](fabrication/PowerTrace-F-R3.1/) · [A4 试装纸样](fit-A4.pdf) · [原理图 P1](docs/P1.png) · [P2](docs/P2.png) · [设计依据](DESIGN.md) · [预算](COST.md) · [验收表](CHECKLIST.md) · [失败、修正和复测](runs/README.md)
 

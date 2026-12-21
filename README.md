@@ -12,21 +12,26 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 ## Rev F R3.1　投板前机械核查候选
 
-**未投板，待试装、板厂 DFM 和用户确认。** [中文工程与试装说明](RevF-R3.1/README.md) · [可编辑 EPRO](RevF-R3.1/hardware/PowerTrace-F-R3.1.epro) · [工程源码](RevF-R3.1/hardware/PowerTrace-F-R3.1/) · [A4 纸样](RevF-R3.1/fit-A4.pdf) · [离线校准页](RevF-R3.1/meter.html) · [失败与复测](RevF-R3.1/runs/README.md)
+**暂缓投板。嘉立创 PCB DFM 已执行，仍有风险待处理。** [两份官方报告及孔数对照](RevF-R3.1/preflight/README.md) · [适配偏差和试装表](RevF-R3.1/preflight/fit.md) · [商城配单](RevF-R3.1/preflight/order.csv)
 
-板框 50 × 49.622 mm，双层，61 件顶装、通孔背焊。J1 采用推荐槽长并修正接口侧板边，SW1 加长固定槽，TP8 移到背面 J2 与 J8 之间并加大。[制造文件复算](RevF-R3.1/runs/mask.txt)显示 J1 最窄阻焊桥 0.14882 mm，U4 第 1、48 脚开窗离丝印 7 mil。沿用 R3 电气设计和同步固件。[备料估算](RevF-R3.1/COST.md) 108.24 元，含跳帽，不含板费和运费。单 USB-C 供电。实物导通、插拔、板上精度与动态性能尚待验证。
+[中文工程与试装说明](RevF-R3.1/README.md) · [可编辑 EPRO](RevF-R3.1/hardware/PowerTrace-F-R3.1.epro) · [工程源码](RevF-R3.1/hardware/PowerTrace-F-R3.1/) · [A4 纸样](RevF-R3.1/fit-A4.pdf) · [离线校准页](RevF-R3.1/meter.html) · [失败与复测](RevF-R3.1/runs/README.md)
 
-安装 Git、Python 3.10+。首次执行 `git clone https://github.com/yekai6677-cmd/PowerTrace.git` 和 `cd PowerTrace`。在仓库根目录运行下表。前四项只需标准库，最后一项需 Node.js 18+。下载后双击 `RevF-R3.1/meter.html` 可用浏览器操作，不会写入板卡。
+板框 50 × 49.622 mm，双层，61 件顶装、通孔背焊。J1 采用推荐槽长并修正接口侧板边，SW1 加长固定槽，TP8 移到背面 J2 与 J8 之间并加大。[制造文件复算](RevF-R3.1/runs/mask.txt)显示 J1 最窄阻焊桥 0.14882 mm，U4 第 1、48 脚开窗离丝印 7 mil。沿用 R3 电气设计和同步固件。[12 月 20 日商城散买价](RevF-R3.1/preflight/purchase.md)按起订量含跳帽为 97.81 元，不含板费和运费。单 USB-C 供电。实物导通、插拔、板上精度与动态性能尚待验证。
+
+安装 Git、Python 3.10+。首次执行 `git clone https://github.com/yekai6677-cmd/PowerTrace.git` 和 `cd PowerTrace`。在仓库根目录运行下表。Python 案例只需标准库，最后一项需 Node.js 18+。下载后双击 `RevF-R3.1/meter.html` 可用浏览器操作，不会写入板卡。
 
 | 案例 | 命令 | 预期结果 |
 |---|---|---|
 | 原生文件与逐脚核对 | `python -B RevF-R3.1/tools/verify.py` | 61 件、246 脚，EPRO 与制造包核验通过 |
 | 封装与探针空间 | `python -B RevF-R3.1/tools/mechanical.py` | 6 个槽，J1 定位孔距边 5.790 mm，TP8 最近开窗 1.791 mm |
-| 备料复算 | `python -B RevF-R3.1/tools/cost.py` | 单板 23.42 元，备料估算 108.24 元 |
+| 现货报价复算 | `python -B RevF-R3.1/preflight/basket.py` | 29 项，原价 97.8095 元，折扣情景 96.909640 元 |
+| 孔环与开窗 | `python -B RevF-R3.1/preflight/rings.py` | 两层插件焊环最小 0.2600 mm，SYNC 开窗间隔 0.05844 mm，仍待处理 |
+| 装配复算 | `python -B RevF-R3.1/preflight/check_fit.py RevF-R3.1` | J1 细触点区间约 0.61848～1.91848 mm，SW1 居中模型余量约 0.059 mm |
+| 历史预算模型 | `python -B RevF-R3.1/tools/cost.py` | 单板 23.42 元，备料估算 108.24 元 |
 | 超预算拦截 | `python -B RevF-R3.1/tools/cost.py --factor 3` | 159.86 元，HOLD，预期退出码 2 |
 | 电表误差与异常输入 | `node RevF-R3.1/tools/check_meter.js` | 两条 PASS，合成数据的区间最大绝对偏差为 61.58、60.47 mV，仅作软件验证 |
 
-[R3.1 干净副本的 16 条复现记录](RevF-R3.1/runs/regression.json)包含以上五项、双 MCU 主机仿真与制造文件检查。[原生 EDA 复查](RevF-R3.1/runs/run.json)另行执行。板厂 DFM 和实板数据待补。
+[R3.1 干净副本的 16 条复现记录](RevF-R3.1/runs/regression.json)涵盖初版五项、双 MCU 主机仿真与制造文件检查。[原生 EDA 复查](RevF-R3.1/runs/run.json)另行执行。本次新增三项复算见[投板核查](RevF-R3.1/preflight/README.md)。板厂 CAM 确认和实板数据待补。
 
 ## Rev F R3 双 MCU 同步固件
 
