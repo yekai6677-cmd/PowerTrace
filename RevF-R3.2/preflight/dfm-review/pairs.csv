@@ -1,0 +1,24 @@
+side,possible_rows,A,net_A,B,net_B,edge_mm,category
+T,1/2/3/4,SW1.6,OUT,SW1.8,,0.64975,switch
+T,1/2/3/4,SW1.3,OUT,SW1.8,,0.64980,switch
+T,1/2/3/4,SW1.4,EXT2,SW1.7,,0.64999,switch
+T,1/2/3/4,SW1.1,EXT1,SW1.7,,0.65004,switch
+T,5,J2.4,GND,R3.2,V33,1.09484,different parts
+T,7/9,J4.1,EXT1,D5.1,EXT1,1.52201,different parts
+T,7/9,J5.1,EXT2,D6.1,EXT2,1.52201,different parts
+T,6/8,J4.2,GND,D5.2,GND,1.52201,different parts
+T,6/8,J5.2,GND,D6.2,GND,1.52201,different parts
+T,10,J8.4,GND,C13.2,GND,1.52978,different parts
+T,11,J8.4,GND,C16.2,GND,1.63866,different parts
+T,12/13,J5.1,EXT2,D6.2,GND,1.81844,different parts
+T,12/13,J4.1,EXT1,D5.2,GND,1.81844,different parts
+T,14/15,J2.2,CLK,U3.8,V33,1.86483,different parts
+T,14/15,J2.3,NRST,U3.6,RX,1.86483,different parts
+B,1/2/3/4,SW1.6,OUT,SW1.8,,0.64975,switch
+B,1/2/3/4,SW1.3,OUT,SW1.8,,0.64980,switch
+B,1/2/3/4,SW1.4,EXT2,SW1.7,,0.64999,switch
+B,1/2/3/4,SW1.1,EXT1,SW1.7,,0.65004,switch
+B,5/6/7/8,J2.3,NRST,TP8,F33,1.89223,probe
+B,5/6/7/8,J2.2,CLK,TP8,F33,1.89223,probe
+B,5/6/7/8,J8.3,FRST,TP8,F33,1.89223,probe
+B,5/6/7/8,J8.2,FCLK,TP8,F33,1.89223,probe
