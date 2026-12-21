@@ -18,9 +18,13 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [官方 PCB DFM](RevF-R3.2/preflight/DFM.pdf)中开窗露线、丝印距焊盘和距孔的危险项归零。孔环仍有 100 项危险，插件与贴片间距仍有 23 项危险。[逐项处置与复算](RevF-R3.2/preflight/README.md) · [A4 试装纸样](RevF-R3.2/fit-A4.pdf) · [万用表向导](RevF-R3.2/meter.html)。[12 月 20 日配单](RevF-R3.2/preflight/purchase.md)按起订量含跳帽 97.81 元，未实购。校准精度、动态检出和实物适配待测。
 
+**12 月 21 日复核后，暂不启动 R3.3。** [官方 DFM 复跑、三个对照与逐对间距表](RevF-R3.2/preflight/dfm-review/)显示，PDF 孔环计数受过孔钻带影响，客户端 4 条零环明细与 H1、H2 双面吻合。23 条间距危险匹配到 19 对位置。待板厂确认钻带选择及非金属化安装孔处理，再结合 J1、SW1、TP8 适配决定。未投板。
+
+[DeepSeek 独立复测与采纳记录](docs/deepseek/2026-12-21-revf-r32/)已核对。原生副本检查和主机仿真通过。自测档两路并联，按 5 V 输入计算，K1、K4、J9 分别约 4.977、4.164、3.323 V，校准请使用表测值。原输入快照中的待复测说明仅代表打包时状态。
+
 ### R3.2 从干净目录复现
 
-安装 Git、Python 3.10+，将命令加入 PATH。第五例另装 Node.js 18+。在新目录运行 `git clone https://github.com/yekai6677-cmd/PowerTrace.git` 后执行 `cd PowerTrace`。前四例仅用 Python 标准库，无需硬件或 EDA。保持 Python 断言开启。
+安装 Git、Python 3.10+，将命令加入 PATH。第五例另装 Node.js 18+。在新目录运行 `git clone https://github.com/yekai6677-cmd/PowerTrace.git` 后执行 `cd PowerTrace`。除第五例外仅用 Python 标准库，无需硬件或 EDA。保持 Python 断言开启。
 
 | 案例 | 仓库根目录命令 | 预期结果 |
 |---|---|---|
@@ -29,8 +33,10 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 | 装配公差 | `python -B RevF-R3.2/preflight/check_fit.py RevF-R3.2` | J1 接触区间 0.50～1.64 mm，SW1 居中模型余量约 0.139 mm |
 | 备料预算 | `python -B RevF-R3.2/preflight/basket.py` | 29 项，97.8095 元，低于 150 元 |
 | 校准向导 | `node RevF-R3.2/tools/check_meter.js` | 合成标定、误差区间与不合格输入拒绝 PASS |
+| DFM 余项复核 | `python -B RevF-R3.2/preflight/dfm-review/review.py` | 124 个孔位，顶层 15/24、底层 8/6（危险/警告），23 条配对一致 |
+| 核验回传 | `python -B docs/deepseek/2026-12-21-revf-r32/verify.py` | 159 项输入、64 项证据、19 组命令，61 件、246 脚、42 网 |
 
-[19 条干净副本记录](RevF-R3.2/runs/clean.json)包含主机仿真和超预算拒绝。实际运行 ERC、DRC 请按[原生复测步骤](RevF-R3.2/README.md)操作。DeepSeek 本轮为待复测状态，交付[完整任务书](docs/PowerTrace-RevF-R3.2-DeepSeek-TASK.txt)和[唯一 ZIP](docs/PowerTrace-RevF-R3.2-DeepSeek.zip)，[复测包生成器](docs/deepseek/r32/)可独立重建。
+[19 条干净副本记录](RevF-R3.2/runs/clean.json)包含主机仿真和超预算拒绝。实际运行 ERC、DRC 请按[原生复测步骤](RevF-R3.2/README.md)操作。本轮使用[完整任务书](docs/PowerTrace-RevF-R3.2-DeepSeek-TASK.txt)和[唯一 ZIP](docs/PowerTrace-RevF-R3.2-DeepSeek.zip)，[复测包生成器](docs/deepseek/r32/)可独立重建。
 
 ## Rev F R3.1　投板前机械核查候选
 
