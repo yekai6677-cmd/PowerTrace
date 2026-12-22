@@ -1,5 +1,11 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
+## 2026-12-22　R3.3 机械版待独立复测
+
+[任务书](../PowerTrace-RevF-R3.3-DeepSeek-TASK.txt) · [独立复测 ZIP](../PowerTrace-RevF-R3.3-DeepSeek.zip) · [生成器和开发侧验包记录](r33/)
+
+根据 R3.2 复测和工艺核查，局部修改机械孔和定位孔。工程提交 ca429a7。开发侧解压副本完成 11 步检查，含原生副本及主机测试。尚无本版 DeepSeek 运行记录或实物测量，不计入新增厂商实测成绩。
+
 ## 2026-12-21　R3.2 独立复测与改版评估
 
 [任务书](../PowerTrace-RevF-R3.2-DeepSeek-TASK.txt) · [工程及同步测试包](../PowerTrace-RevF-R3.2-DeepSeek.zip) · [生成器和本地验包说明](r32/) · [开发侧离线验包](r32/developer-smoke.json)

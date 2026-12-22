@@ -1,0 +1,94 @@
+{
+  "zip": "e58c4eaa3d353ba65051f6b85d02e273c54793c745c7fae8e073bebc50d2b215",
+  "type": "development smoke test, no physical board, not DeepSeek",
+  "runs": [
+    {
+      "command": "python -B check_inputs.py",
+      "start": "2026-12-22T11:35:52.581464+08:00",
+      "finish": "2026-12-22T11:35:52.704950+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 122 files. Manifest SHA256: 6746db1f128070c2c7c546336a7d19b2a7a8d74b3b4df3648a1ea30b652fa1d5",
+      "stderr": ""
+    },
+    {
+      "command": "python -B RevF-R3.2/retest/check_inputs.py",
+      "start": "2026-12-22T11:35:52.705424+08:00",
+      "finish": "2026-12-22T11:35:52.773235+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 33 files; epro 60c13255acef88b92d427aa173e3ad6d23a361093821421ae5e2923dd8a200ca",
+      "stderr": ""
+    },
+    {
+      "command": "python -B RevF-R3.3/retest/check_inputs.py",
+      "start": "2026-12-22T11:35:52.773721+08:00",
+      "finish": "2026-12-22T11:35:52.841504+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 20 files; epro eaa4695271466cfda7ef164e96e29bac296233dc1af1aedb89cf10f71f4e3b28",
+      "stderr": ""
+    },
+    {
+      "command": "python -B RevF-R3.3/tools/verify.py",
+      "start": "2026-12-22T11:35:52.842079+08:00",
+      "finish": "2026-12-22T11:35:53.041876+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 20 files; epro eaa4695271466cfda7ef164e96e29bac296233dc1af1aedb89cf10f71f4e3b28\r\nR3.2 comparison: same schematic, locked objects and PTH. Only H1/H2 flashes removed.\r\nBoard 50 x 49.622 mm. J1 post pitch 5.780, edge 5.790\r\nJ1 copper and paste verified: 8 x 0.30, 4 x 0.60, length 1.14, Y from posts 0.50..1.64\r\nJ1.2 slot 0.600 x 1.400  nominal ring 0.260\r\nJ1.1 slot 0.600 x 1.700  nominal ring 0.260\r\nJ1.4 slot 0.600 x 1.700  nominal ring 0.260\r\nJ1.3 slot 0.600 x 1.400  nominal ring 0.260\r\nSW1.8 slot 1.000 x 2.000  nominal ring 0.280\r\nSW1.7 slot 1.000 x 2.000  nominal ring 0.280\r\nJ1.4 to bottom VBUS 0.368\r\nTP8 mask diameter 1.9304, nearest opening 1.791, J2.4 opening 3.260\r\nPASS design geometry only. Check fabricator DFM and physical fit separately.\r\n.GTL X35.052 NPTH to pour polygon >= 0.49940 mm\r\n.GTL X46.482 NPTH to pour polygon >= 0.49940 mm\r\nTop PTH-SMD (all) J1.1 to J1.B1A12 = 0.22496 mm\r\nTop PTH-SMD (including test points) J2.4 to R3.2 = 1.09484 mm\r\nTop PTH-SMD (between parts) J2.4 to R3.2 = 1.09484 mm\r\n.GTL min pin ring 0.2600 mm / via ring 0.1778 mm\r\n.GBL X35.052 NPTH to pour polygon >= 0.49940 mm\r\n.GBL X46.482 NPTH to pour polygon >= 0.49940 mm\r\n.GBL min pin ring 0.2600 mm / via ring 0.1778 mm\r\nU4.24 SYNC mask to same-net horizontal trace 0.23624 mm\r\n120 plated (92 vias, 28 other), 4 NPTH. DFM findings remain open.\r\nPASS 61 components, 246 pins, 407 tracks, 92 vias. Geometry only.",
+      "stderr": ""
+    },
+    {
+      "command": "python -B RevF-R3.3/preflight/rings.py",
+      "start": "2026-12-22T11:35:53.042433+08:00",
+      "finish": "2026-12-22T11:35:53.143229+08:00",
+      "exit": 0,
+      "stdout": ".GTL X35.052 NPTH to pour polygon >= 0.49940 mm\r\n.GTL X46.482 NPTH to pour polygon >= 0.49940 mm\r\nTop PTH-SMD (all) J1.1 to J1.B1A12 = 0.22496 mm\r\nTop PTH-SMD (including test points) J2.4 to R3.2 = 1.09484 mm\r\nTop PTH-SMD (between parts) J2.4 to R3.2 = 1.09484 mm\r\n.GTL min pin ring 0.2600 mm / via ring 0.1778 mm\r\n.GBL X35.052 NPTH to pour polygon >= 0.49940 mm\r\n.GBL X46.482 NPTH to pour polygon >= 0.49940 mm\r\n.GBL min pin ring 0.2600 mm / via ring 0.1778 mm\r\nU4.24 SYNC mask to same-net horizontal trace 0.23624 mm\r\n120 plated (92 vias, 28 other), 4 NPTH. DFM findings remain open.",
+      "stderr": ""
+    },
+    {
+      "command": "python -B RevF-R3.3/preflight/check_fit.py RevF-R3.3",
+      "start": "2026-12-22T11:35:53.143778+08:00",
+      "finish": "2026-12-22T11:35:53.216822+08:00",
+      "exit": 0,
+      "stdout": "{\r\n  \"gerber_sha256\": \"922f6c8b84a42607023832638c4ea219843bb4504c22068d048bfe659066340b\",\r\n  \"j1_post_pitch\": 5.78,\r\n  \"j1_post_to_edge\": 5.79001,\r\n  \"j1_centered_post_radial_clearance_nominal\": 0.04999999999999999,\r\n  \"j1_inner_lands_low_high\": [\r\n    0.5000000000000003,\r\n    1.6400000000000001\r\n  ],\r\n  \"j1_overlap_with_recommended_land\": 1.1399999999999997,\r\n  \"sw1_slots\": [\r\n    [\r\n      40.4516,\r\n      17.272,\r\n      1.0,\r\n      2.0\r\n    ],\r\n    [\r\n      48.6516,\r\n      17.272,\r\n      1.0,\r\n      2.0\r\n    ]\r\n  ],\r\n  \"sw1_max_tab_to_nominal_slot_centered\": 0.1394448724536011,\r\n  \"sw1_max_lead_diagonal\": 0.8602325267042626,\r\n  \"sw1_body_to_right_edge_nominal\": 1.1483999999999996,\r\n  \"tp8_copper_diameter\": 1.8288,\r\n  \"tp8_mask_diameter\": 1.9304,\r\n  \"tp8_max_center_offset_for_1mm_flat_contact\": 0.4144\r\n}",
+      "stderr": ""
+    },
+    {
+      "command": "python -B RevF-R3.3/retest/run_native.py ../evidence/native-01",
+      "start": "2026-12-22T11:35:53.217332+08:00",
+      "finish": "2026-12-22T11:36:17.136906+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 20 files; epro eaa4695271466cfda7ef164e96e29bac296233dc1af1aedb89cf10f71f4e3b28\r\nR3.2 comparison: same schematic, locked objects and PTH. Only H1/H2 flashes removed.\r\nBoard 50 x 49.622 mm. J1 post pitch 5.780, edge 5.790\r\nJ1 copper and paste verified: 8 x 0.30, 4 x 0.60, length 1.14, Y from posts 0.50..1.64\r\nJ1.2 slot 0.600 x 1.400  nominal ring 0.260\r\nJ1.1 slot 0.600 x 1.700  nominal ring 0.260\r\nJ1.4 slot 0.600 x 1.700  nominal ring 0.260\r\nJ1.3 slot 0.600 x 1.400  nominal ring 0.260\r\nSW1.8 slot 1.000 x 2.000  nominal ring 0.280\r\nSW1.7 slot 1.000 x 2.000  nominal ring 0.280\r\nJ1.4 to bottom VBUS 0.368\r\nTP8 mask diameter 1.9304, nearest opening 1.791, J2.4 opening 3.260\r\nPASS design geometry only. Check fabricator DFM and physical fit separately.\r\n.GTL X35.052 NPTH to pour polygon >= 0.49940 mm\r\n.GTL X46.482 NPTH to pour polygon >= 0.49940 mm\r\nTop PTH-SMD (all) J1.1 to J1.B1A12 = 0.22496 mm\r\nTop PTH-SMD (including test points) J2.4 to R3.2 = 1.09484 mm\r\nTop PTH-SMD (between parts) J2.4 to R3.2 = 1.09484 mm\r\n.GTL min pin ring 0.2600 mm / via ring 0.1778 mm\r\n.GBL X35.052 NPTH to pour polygon >= 0.49940 mm\r\n.GBL X46.482 NPTH to pour polygon >= 0.49940 mm\r\n.GBL min pin ring 0.2600 mm / via ring 0.1778 mm\r\nU4.24 SYNC mask to same-net horizontal trace 0.23624 mm\r\n120 plated (92 vias, 28 other), 4 NPTH. DFM findings remain open.\r\nPASS 61 components, 246 pins, 407 tracks, 92 vias. Geometry only.\r\nSHA256 OK: 20 files; epro eaa4695271466cfda7ef164e96e29bac296233dc1af1aedb89cf10f71f4e3b28\r\nSHA256 OK: 20 files; epro eaa4695271466cfda7ef164e96e29bac296233dc1af1aedb89cf10f71f4e3b28\r\nPASS: native check, independent copy unchanged, session closed",
+      "stderr": ""
+    },
+    {
+      "command": "python -B RevF-R3-Sync/tests/run.py source",
+      "start": "2026-12-22T11:36:17.137795+08:00",
+      "finish": "2026-12-22T11:36:28.029008+08:00",
+      "exit": 0,
+      "stdout": "PASS U7: boot, K2/K3 50/200 ticks, HOLD, RESET, 100 matching SYNC intervals",
+      "stderr": ""
+    },
+    {
+      "command": "python -B RevF-R3-Sync/tests/run.py receiver",
+      "start": "2026-12-22T11:36:28.029845+08:00",
+      "finish": "2026-12-22T11:36:29.116125+08:00",
+      "exit": 0,
+      "stdout": "PASS U4: y leaves ADC armed, level and stopped edge counted without a waveform",
+      "stderr": ""
+    },
+    {
+      "command": "python -B RevF-R3-Sync/tests/run.py pair",
+      "start": "2026-12-22T11:36:29.117050+08:00",
+      "finish": "2026-12-22T11:36:33.169115+08:00",
+      "exit": 0,
+      "stdout": "PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay\r\nPASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges\r\nPASS K5 synthetic: 100 edges, ADC dip 43 deliberately absent, event 99 paired with edge 100\r\nPASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart\r\nPASS storage: damaged marker rejected, failed write sends live RAM pair\r\nPASS compatibility: real R2.1.1 host program wrote both prior formats\r\nPASS zlib: metadata and 4000 payload bytes covered",
+      "stderr": ""
+    },
+    {
+      "command": "python -B check_inputs.py",
+      "start": "2026-12-22T11:36:33.170012+08:00",
+      "finish": "2026-12-22T11:36:33.297371+08:00",
+      "exit": 0,
+      "stdout": "SHA256 OK: 122 files. Manifest SHA256: 6746db1f128070c2c7c546336a7d19b2a7a8d74b3b4df3648a1ea30b652fa1d5",
+      "stderr": ""
+    }
+  ]
+}

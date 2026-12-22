@@ -1,0 +1,42 @@
+唯一附件 PowerTrace-RevF-R3.3-DeepSeek.zip，11733693 字节。
+ZIP SHA-256  e58c4eaa3d353ba65051f6b85d02e273c54793c745c7fae8e073bebc50d2b215
+清单含 122 个文件，另有清单自身。以下均为 SHA-256。
+SHA256SUMS  6746db1f128070c2c7c546336a7d19b2a7a8d74b3b4df3648a1ea30b652fa1d5
+TASK.txt  d6b9c2db9c71d62695d2f3276fb972108f260c5fd6f0be0cebef867c30fe8a61
+check_inputs.py  7b3f1b265b8ac1ab3301ad3496c842a69e74c2b9856a0505e00a32699ae81e93
+RevF-R3.3/SHA256SUMS  d82b733d51be3b61e3abc1069ccbbf6260cc3b7c2fd734199d40c24424d41989
+RevF-R3.3/hardware/PowerTrace-F-R3.3.epro  eaa4695271466cfda7ef164e96e29bac296233dc1af1aedb89cf10f71f4e3b28
+RevF-R3.3/hardware/PowerTrace-F-R3.3/pcb/PCB1.epcb2  1cc86e5857bfa222df8f69852b0e916935be175f13145148d36a80b53ebbf813
+RevF-R3.3/fabrication/PowerTrace-F-R3.3/Gerber.zip  922f6c8b84a42607023832638c4ea219843bb4504c22068d048bfe659066340b
+RevF-R3.3/preflight/DFM.pdf  e843dbf3ace5a6ea202344e550046ee69f94bf386bfc168f39b424b236e34ae6
+
+PowerTrace Rev F R3.3 独立复测任务
+#嘉立创EDA AI生态热身赛
+
+请以独立评审身份，只使用本次附件。R3.3 是待测机械版，R3.2 仅供基线比对，R3 同步固件沿用。只读，不搜索其他工程，不打开或关闭我的 EDA 会话，不写回原件，不生成生产订单，不联系板厂，不上传外部服务。所有新文件和临时目录放在 D:\codex 下独立新目录。需要新授权或依赖则记录阻塞，不安装、不更换工程。不要运行会改板的 tools/patch.py 和 tools/export.js。
+
+一、先在解压前核对外部任务书顶部的 ZIP 字节数和 SHA-256。检查无绝对路径、父目录、符号链接和同名覆盖，解压至全新 input 子目录，输出放在同级 evidence。核对顶层 SHA256SUMS 和 epro 独立摘要，再运行第 1 步。缺包、摘要不符、工程混淆立即停止并说明，禁止使用历史报告替代。报告模型 ID、版本、宿主、时间与时区、Python、GCC、EDA 和 DFM 版本。无法核验则写未知，不公开账号、会话号和私有路径。
+
+二、在 input 根目录逐条执行，留存开始/结束时间、退出码、标准输出和错误。使用 Python 3.10+、GCC 和 PATH 中的 lceda-pro。禁止 -O。若依赖缺失只跳过相关步骤，继续独立项。失败和重试均保留。第 7 步仅在能隔离运行时执行，输出目录必须尚不存在。
+
+1. python -B check_inputs.py
+2. python -B RevF-R3.2/retest/check_inputs.py
+3. python -B RevF-R3.3/retest/check_inputs.py
+4. python -B RevF-R3.3/tools/verify.py
+5. python -B RevF-R3.3/preflight/rings.py
+6. python -B RevF-R3.3/preflight/check_fit.py RevF-R3.3
+7. python -B RevF-R3.3/retest/run_native.py ../evidence/native-01
+8. python -B RevF-R3-Sync/tests/run.py source
+9. python -B RevF-R3-Sync/tests/run.py receiver
+10. python -B RevF-R3-Sync/tests/run.py pair
+11. 完成下面独立检查后再运行 python -B check_inputs.py
+
+三、不要只看 PASS。请从原生文件、Gerber 和本轮输出独立计算，列出与声明不符的项目。
+1. 比较两版两页原理图、PCB、封装、版次文字、板框、物料、走线、过孔、焊盘网络、规则和覆铜变化，区分重铺结果和线路改动。R3.3 电气图签沿用 R3.2。核对 61 件、246 脚、42 网，ERC、DRC、飞线、未检件、重叠和逐脚差异。查原生副本运行前后摘要及本次会话是否已关闭。
+2. 解析三份钻带，逐项对照镀孔总表与 Via 子集，单列 PTH/NPTH、槽孔、唯一孔数、最小环宽及孔边距。检查 H1/H2 两面铜盘是否真的移除，避铜边界到孔边的最小距离，留意焊盘闪光以外的走线与覆铜。
+3. J1 C165948 核两柱 5.78 mm、Ø0.60、板边、壳脚、细脚及钢网。按 NPTH ±0.10 mm 及标称 Ø0.50 柱做最坏情形分析，区分未知柱径与孔偏，不把居中余量当保证。核 SW1 C609822 六脚和双槽、端子间距、TP8 F33 背面开窗、无锡膏、表笔和邻脚净空。指出必须实物核对的项目。
+4. 核对 preflight/DFM.pdf 时间、危险与警告，比较客户端孔环读数及历史诊断，解释证据限制。若已有可用嘉立创 DFM 客户端且能在授权环境中本地执行，请另开完整 R3.3 Gerber.zip 跑 PCB 检查，保持默认阈值，导出结果到 evidence，记录明细和 PDF 两套数字。禁止删钻带或改规则换取通过。若只读存档须明说。评估 23 项插件间距对手焊的实际影响，按位号给处置。
+5. 核查双通道分压与参考、SYNC 线和校准流程是否退化，按手持万用表给稳态验收与误差界。分别说明软件仿真、仪器实测及不能证明的事项，不虚构精度、停采、实物导通或板厂签核。
+6. 最后回答是否建议冻结并提交少量手焊试制确认。仅在有可定位的加工、装配或电气阻断证据时提出最小改动，说明对成本、精度的影响。物料限 150 元，不含板费。无需为单一计数改板。
+
+四、交付中文 REPORT.md、逐条日志、复算脚本和结果、此次 run.json 与 native-raw.json、如实际重跑则附新 PDF。每项注明证据路径、通过/失败/未测、风险及建议。剔除个人路径、令牌、账号、会话标识和私人截图，说明脱敏方式，保留失败证据。仅将可公开成果和清单打成回传 ZIP，报告其 SHA-256。不要重复打包输入，不自行推送 GitHub。

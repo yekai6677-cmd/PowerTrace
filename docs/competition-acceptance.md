@@ -2,6 +2,9 @@
 
 | 目标 | 验收条件与证据 | 状态 |
 |---|---|---|
+| R3.3 原生及改版 | [目标表](../RevF-R3.3/CHECKLIST.md)，原理图和电气对象保留 | [ERC、DRC、飞线、网络差异均为 0](../RevF-R3.3/runs/native-raw.json)，H1/H2 双面避铜，J1 孔距 5.78 mm |
+| R3.3 制造与试装 | 120 镀孔、4 NPTH，SW1 和 TP8 可操作 | [官方 DFM 已跑](../RevF-R3.3/preflight/)，PDF 孔环 100、间距 23 条危险，未获 CAM 签核。试装和 ≤0.10 V 稳态精度待测 |
+| R3.3 复现 | [任务书](PowerTrace-RevF-R3.3-DeepSeek-TASK.txt)与[开发侧验包](deepseek/r33/) | 11 步退出 0，含原生副本和三组主机仿真。待独立回传 |
 | R3.2 原生一致性 | [两页核对](../RevF-R3.2/runs/native-raw.json)，61 件、246 脚，42 网 | ERC、DRC、飞线、引脚网络差异为 0，[副本未变](../RevF-R3.2/runs/run.json) |
 | R3.2 工艺及试装 | [官方报告与处置](../RevF-R3.2/preflight/README.md)，[试装表](../RevF-R3.2/preflight/fit.md) | 露线和两类丝印危险项归零，[孔环 100、间距 23 复核](../RevF-R3.2/preflight/dfm-review/)已完成，[CAM 三项咨询](../RevF-R3.2/preflight/CAM.md)专员回复不代查资料，建议 R3.3 局部机械改版，工艺和实物仍待核验，未批准投板 |
 | R3.2 成本和测量 | 含跳帽不超过 150 元，稳态误差目标 ≤0.10 V | [快照复算](../RevF-R3.2/preflight/purchase.md) 97.81 元，未实购。仅验证向导算法，未测精度 |
