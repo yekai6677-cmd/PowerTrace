@@ -1,0 +1,25 @@
+SHA256 OK: 20 files; epro eaa4695271466cfda7ef164e96e29bac296233dc1af1aedb89cf10f71f4e3b28
+R3.2 comparison: same schematic, locked objects and PTH. Only H1/H2 flashes removed.
+Board 50 x 49.622 mm. J1 post pitch 5.780, edge 5.790
+J1 copper and paste verified: 8 x 0.30, 4 x 0.60, length 1.14, Y from posts 0.50..1.64
+J1.2 slot 0.600 x 1.400  nominal ring 0.260
+J1.1 slot 0.600 x 1.700  nominal ring 0.260
+J1.4 slot 0.600 x 1.700  nominal ring 0.260
+J1.3 slot 0.600 x 1.400  nominal ring 0.260
+SW1.8 slot 1.000 x 2.000  nominal ring 0.280
+SW1.7 slot 1.000 x 2.000  nominal ring 0.280
+J1.4 to bottom VBUS 0.368
+TP8 mask diameter 1.9304, nearest opening 1.791, J2.4 opening 3.260
+PASS design geometry only. Check fabricator DFM and physical fit separately.
+.GTL X35.052 NPTH to pour polygon >= 0.49940 mm
+.GTL X46.482 NPTH to pour polygon >= 0.49940 mm
+Top PTH-SMD (all) J1.1 to J1.B1A12 = 0.22496 mm
+Top PTH-SMD (including test points) J2.4 to R3.2 = 1.09484 mm
+Top PTH-SMD (between parts) J2.4 to R3.2 = 1.09484 mm
+.GTL min pin ring 0.2600 mm / via ring 0.1778 mm
+.GBL X35.052 NPTH to pour polygon >= 0.49940 mm
+.GBL X46.482 NPTH to pour polygon >= 0.49940 mm
+.GBL min pin ring 0.2600 mm / via ring 0.1778 mm
+U4.24 SYNC mask to same-net horizontal trace 0.23624 mm
+120 plated (92 vias, 28 other), 4 NPTH. DFM findings remain open.
+PASS 61 components, 246 pins, 407 tracks, 92 vias. Geometry only.
