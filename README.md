@@ -14,7 +14,7 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 **当前试制候选，未下单。** [中文设计说明](RevF-R3.3/) · [原生工程](RevF-R3.3/hardware/PowerTrace-F-R3.3/) · [导入包](RevF-R3.3/hardware/PowerTrace-F-R3.3.epro) · [顶面](RevF-R3.3/docs/PowerTrace-F-R3.3-top-silk.png) · [底面](RevF-R3.3/docs/PowerTrace-F-R3.3-bottom-silk.png) · [目标验收表](RevF-R3.3/CHECKLIST.md) · [开发记录](RevF-R3.3/runs/)
 
-R3.2 原工程保留。R3.3 把 H1/H2 改成纯机械孔，两面孔边到覆铜约 0.499 mm。USB-C 定位孔距改为 5.78 mm。沿用 R3.2 两页原理图及图签、61 件顶装物料、407 段走线和 92 个过孔。两路测量前端和 [R3 同步固件](RevF-R3-Sync/)保持不变。元件按原配单约 97.81 元，板费、运费另计。手持万用表可核对稳态，≤0.10 V 目标待实测。
+R3.2 原工程保留。R3.3 把 H1/H2 改成纯机械孔，计入圆弧描边后两面孔边到铜约 0.40 mm。USB-C 定位孔距改为 5.78 mm。沿用 R3.2 两页原理图及图签、61 件顶装物料、407 段走线和 92 个过孔。两路测量前端和 [R3 同步固件](RevF-R3-Sync/)保持不变。元件按原配单约 97.81 元，板费、运费另计。手持万用表可核对稳态，≤0.10 V 目标待实测。
 
 [原生检查](RevF-R3.3/runs/native-raw.json)的 ERC、DRC、飞线及引脚差异均为 0。[官方 DFM 报告](RevF-R3.3/preflight/DFM.pdf)仍列 100 条孔环和 23 条插件间距危险，孔环客户端明细为 0 危险、176 警告。[钻带、孔环与手焊风险](RevF-R3.3/preflight/)和[试装表](RevF-R3.3/preflight/fit.md)列出待核对项。未获 CAM 签核。
 
@@ -38,7 +38,7 @@ python -B RevF-R3.3/retest/run_native.py build/r33-native-01
 | 3 插座、开关及表笔 | JSON 输出 J1 孔距 5.78、SW1 两槽 1 × 2、TP8 铜径 1.8288 mm |
 | 4 原生副本验证 | native check 通过，copyUnchanged 和 closed 均为 true |
 
-[DeepSeek 独立复测包](docs/PowerTrace-RevF-R3.3-DeepSeek.zip) · [完整任务书](docs/PowerTrace-RevF-R3.3-DeepSeek-TASK.txt) · [开发侧 11 步验包](docs/deepseek/r33/developer-smoke.json)。本版待 DeepSeek 回传。
+[DeepSeek 独立复测包](docs/PowerTrace-RevF-R3.3-DeepSeek.zip) · [完整任务书](docs/PowerTrace-RevF-R3.3-DeepSeek-TASK.txt) · [开发侧 11 步验包](docs/deepseek/r33/developer-smoke.json)。[独立复测报告与首板判断](docs/deepseek/2026-12-22-revf-r33/)已核对。建议冻结 R3.3，待确认少量手焊试制。
 
 ## Rev F R3.2　USB-C、SYNC、SW1 与丝印优化
 
