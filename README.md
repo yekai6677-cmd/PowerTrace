@@ -12,7 +12,7 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 ## Rev F R3.3　安装孔与 USB-C 定位孔
 
-**当前试制候选，未下单。** [中文设计说明](RevF-R3.3/) · [原生工程](RevF-R3.3/hardware/PowerTrace-F-R3.3/) · [导入包](RevF-R3.3/hardware/PowerTrace-F-R3.3.epro) · [顶面](RevF-R3.3/docs/PowerTrace-F-R3.3-top-silk.png) · [底面](RevF-R3.3/docs/PowerTrace-F-R3.3-bottom-silk.png) · [目标验收表](RevF-R3.3/CHECKLIST.md) · [开发记录](RevF-R3.3/runs/)
+**首板已焊接。** [USB-C 连锡排查与返修实测](docs/r33-first-board.md)记录了故障和复测。返修后操作者反馈异常发热消失，双 MCU 烧录、精度和事件验收仍待完成。 [中文设计说明](RevF-R3.3/) · [原生工程](RevF-R3.3/hardware/PowerTrace-F-R3.3/) · [导入包](RevF-R3.3/hardware/PowerTrace-F-R3.3.epro) · [顶面](RevF-R3.3/docs/PowerTrace-F-R3.3-top-silk.png) · [底面](RevF-R3.3/docs/PowerTrace-F-R3.3-bottom-silk.png) · [目标验收表](RevF-R3.3/CHECKLIST.md) · [开发记录](RevF-R3.3/runs/)
 
 R3.2 原工程保留。R3.3 把 H1/H2 改成纯机械孔，计入圆弧描边后两面孔边到铜约 0.40 mm。USB-C 定位孔距改为 5.78 mm。沿用 R3.2 两页原理图及图签、61 件顶装物料、407 段走线和 92 个过孔。两路测量前端和 [R3 同步固件](RevF-R3-Sync/)保持不变。元件按原配单约 97.81 元，板费、运费另计。手持万用表可核对稳态，≤0.10 V 目标待实测。
 
@@ -311,7 +311,7 @@ python -m pip install -r studio/requirements.txt
 
 **双通道 Rev C**　[打开主机和 FaultBox 新工程](RevC/README.md) · [主机布线](RevC/docs/PowerTrace-C-top-copper.png) · [测试源布线](RevC/docs/FaultBox-C-top-copper.png)。本次在 B 版与测试源副本上重新布局、手工布线并引入双通道离线校准。下方原始版本和复现用例仍可独立使用。
 
-**当前进度**　原生可编辑工程、制造包、可编译固件、上位机和五个用例均已提交。嘉立创 EDA 专业版已完成三次生成复跑。尚未打样、烧录或做电气实测。软件回放中的合成数据带有明确标志。
+**早期分板版进度（历史记录）**　原生可编辑工程、制造包、可编译固件、上位机和五个用例均已提交。嘉立创 EDA 专业版已完成三次生成复跑。尚未打样、烧录或做电气实测。软件回放中的合成数据带有明确标志。
 
 [42 秒演示视频](docs/walkthrough.mp4) · [万用表现场演示与接线](docs/bench.md) · [复现记录](docs/replay.json) · [工程原理与边界](docs/design.md)
 
