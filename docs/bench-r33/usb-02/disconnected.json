@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-27T23:01:49.6675623+08:00",
+  "ports": [
+    "COM4",
+    "COM3"
+  ],
+  "devices": [
+    {
+      "Status": "OK",
+      "FriendlyName": "蓝牙链接上的标准串行 (COM4)",
+      "Problem": 0
+    },
+    {
+      "Status": "OK",
+      "FriendlyName": "蓝牙链接上的标准串行 (COM3)",
+      "Problem": 0
+    }
+  ]
+}

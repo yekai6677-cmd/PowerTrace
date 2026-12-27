@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-27T23:04:35.1795264+08:00",
+  "ports": [
+    "COM4",
+    "COM3"
+  ],
+  "devices": [
+    {
+      "Status": "OK",
+      "FriendlyName": "蓝牙链接上的标准串行 (COM4)",
+      "Problem": 0
+    },
+    {
+      "Status": "Error",
+      "FriendlyName": "未知 USB 设备(设备描述符请求失败)",
+      "Problem": 43
+    },
+    {
+      "Status": "OK",
+      "FriendlyName": "蓝牙链接上的标准串行 (COM3)",
+      "Problem": 0
+    }
+  ]
+}
