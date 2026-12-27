@@ -1,0 +1,18 @@
+2026-12-27T22:56:15.9507927+08:00
+STM32_Programmer_CLI -l st-link
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.16.0
+      -------------------------------------------------------------------
+
+===== STLink Interface =====
+
+-------- Connected ST-LINK Probes List --------
+
+ST-Link Probe 0 :
+   ST-LINK SN  : [redacted]
+   ST-LINK FW  : V2J46S7
+   Access Port Number  : 0
+   Board Name  :
+-----------------------------------------------
+
+exit 0

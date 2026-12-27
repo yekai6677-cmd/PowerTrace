@@ -1,0 +1,24 @@
+2026-12-27T22:58:48.8079959+08:00
+STM32_Programmer_CLI -c port=SWD freq=400 mode=HOTPLUG -r32 0x08000000 40120
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.16.0
+      -------------------------------------------------------------------
+
+ST-LINK SN  : [redacted]
+ST-LINK FW  : V2J46S7
+Board       : --
+Voltage     : 3.48V
+SWD freq    : 240 KHz
+Connect mode: Hot Plug
+Reset mode  : Software reset
+Device ID   : 0x466
+Revision ID : Rev 1.1
+Device name : STM32G03x/STM32G04x
+Flash size  : 64 KBytes
+Start Address : 8000000
+Device type : MCU
+Device CPU  : Cortex-M0+
+BL Version  : 0x53
+
+Error: Read 32-bit max size allowed is 32Kbytes.
+exit 1

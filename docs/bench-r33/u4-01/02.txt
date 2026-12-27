@@ -1,0 +1,12 @@
+2026-12-27T22:56:21.6956684+08:00
+STM32_Programmer_CLI -c port=SWD freq=400 mode=HOTPLUG -r32 0x08000000 16
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.16.0
+      -------------------------------------------------------------------
+
+ST-LINK SN  : [redacted]
+ST-LINK FW  : V2J46S7
+Board       : --
+Voltage     : 3.48V
+Error: No STM32 target found! If your product embeds Debug Authentication, please perform a discovery using Debug Authentication
+exit 1

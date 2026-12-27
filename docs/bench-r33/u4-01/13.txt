@@ -1,0 +1,30 @@
+2026-12-27T22:58:11.1321930+08:00
+STM32_Programmer_CLI -c port=SWD freq=400 mode=HOTPLUG -u 0x08004000 0x2000 lo3.bin -u 0x08006000 0x2000 lo4.bin
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.16.0
+      -------------------------------------------------------------------
+
+ST-LINK SN  : [redacted]
+ST-LINK FW  : V2J46S7
+Board       : --
+Voltage     : 3.47V
+SWD freq    : 240 KHz
+Connect mode: Hot Plug
+Reset mode  : Software reset
+Device ID   : 0x466
+Revision ID : Rev 1.1
+Device name : STM32G03x/STM32G04x
+Flash size  : 64 KBytes
+Start Address : 8000000
+Device type : MCU
+Device CPU  : Cortex-M0+
+BL Version  : 0x53
+
+
+UPLOADING ...
+  File          : lo3.bin
+  Size          : 8192 Bytes
+  Address:      : 0x8004000
+Read progress:
+Error: Upload size is bigger than flash memory size.
+exit 1

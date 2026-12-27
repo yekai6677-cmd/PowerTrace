@@ -1,0 +1,49 @@
+2026-12-27T22:58:33.3430055+08:00
+STM32_Programmer_CLI -c port=SWD freq=400 mode=NORMAL reset=SWrst -d U4-R3.hex -v
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.16.0
+      -------------------------------------------------------------------
+
+ST-LINK SN  : [redacted]
+ST-LINK FW  : V2J46S7
+Board       : --
+Voltage     : 3.48V
+SWD freq    : 240 KHz
+Connect mode: Normal
+Reset mode  : Software reset
+Device ID   : 0x466
+Revision ID : Rev 1.1
+Device name : STM32G03x/STM32G04x
+Flash size  : 64 KBytes
+Start Address : 8000000
+Device type : MCU
+Device CPU  : Cortex-M0+
+BL Version  : 0x53
+
+
+
+Memory Programming ...
+Opening and parsing file: U4-R3.hex
+  File          : U4-R3.hex
+  Size          : 39.18 KB
+  Address       : 0x08000000
+
+
+Erasing memory corresponding to segment 0:
+Erasing internal memory sectors [0 19]
+Download in Progress:
+
+File download complete
+Time elapsed during download operation: 00:00:03.461
+
+
+
+Verifying ...
+
+
+Read progress:
+
+Download verified successfully
+
+
+exit 0

@@ -12,7 +12,7 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 ## Rev F R3.3　安装孔与 USB-C 定位孔
 
-**首板已焊接。** [USB-C 连锡排查与返修实测](docs/r33-first-board.md)记录了故障和复测。返修后操作者反馈异常发热消失，VBUS、V33、F33 实测分别为 5.04、3.31、3.30 V。双 MCU 烧录、精度和事件验收仍待完成。 [中文设计说明](RevF-R3.3/) · [原生工程](RevF-R3.3/hardware/PowerTrace-F-R3.3/) · [导入包](RevF-R3.3/hardware/PowerTrace-F-R3.3.epro) · [顶面](RevF-R3.3/docs/PowerTrace-F-R3.3-top-silk.png) · [底面](RevF-R3.3/docs/PowerTrace-F-R3.3-bottom-silk.png) · [目标验收表](RevF-R3.3/CHECKLIST.md) · [开发记录](RevF-R3.3/runs/)
+**首板已焊接。** [USB-C 连锡排查与返修实测](docs/r33-first-board.md)记录了故障和复测。返修后操作者反馈异常发热消失，VBUS、V33、F33 实测分别为 5.04、3.31、3.30 V。[U4 实板烧录和回读](docs/bench-r33/u4-01/)通过，40,120 字节一致。USB 串口重新枚举异常待排查，U7 烧录、精度和事件验收仍待完成。 [中文设计说明](RevF-R3.3/) · [原生工程](RevF-R3.3/hardware/PowerTrace-F-R3.3/) · [导入包](RevF-R3.3/hardware/PowerTrace-F-R3.3.epro) · [顶面](RevF-R3.3/docs/PowerTrace-F-R3.3-top-silk.png) · [底面](RevF-R3.3/docs/PowerTrace-F-R3.3-bottom-silk.png) · [目标验收表](RevF-R3.3/CHECKLIST.md) · [开发记录](RevF-R3.3/runs/)
 
 R3.2 原工程保留。R3.3 把 H1/H2 改成纯机械孔，计入圆弧描边后两面孔边到铜约 0.40 mm。USB-C 定位孔距改为 5.78 mm。沿用 R3.2 两页原理图及图签、61 件顶装物料、407 段走线和 92 个过孔。两路测量前端和 [R3 同步固件](RevF-R3-Sync/)保持不变。元件按原配单约 97.81 元，板费、运费另计。手持万用表可核对稳态，≤0.10 V 目标待实测。
 
