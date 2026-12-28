@@ -1,0 +1,41 @@
+2026-12-28T21:11:37.8881771+08:00
+STM32_Programmer_CLI -c port=SWD freq=400 mode=HOTPLUG -r32 0x40013000 12 -r32 0x50000000 40
+      -------------------------------------------------------------------
+                       STM32CubeProgrammer v2.16.0
+      -------------------------------------------------------------------
+
+ST-LINK SN  : [redacted]
+ST-LINK FW  : V2J46S7
+Board       : --
+Voltage     : 3.47V
+SWD freq    : 240 KHz
+Connect mode: Hot Plug
+Reset mode  : Software reset
+Device ID   : 0x466
+Revision ID : Rev 1.1
+Device name : STM32G03x/STM32G04x
+Flash size  : 64 KBytes
+Start Address : 8000000
+Device type : MCU
+Device CPU  : Cortex-M0+
+BL Version  : 0x53
+
+
+Reading 32-bit memory content
+  Size          : 12 Bytes
+  Address:      : 0x40013000
+
+0x40013000 : 0000034C 00001700 00000002
+
+
+
+Reading 32-bit memory content
+  Size          : 40 Bytes
+  Address:      : 0x50000000
+
+0x50000000 : EBE9A9FF 00000000 0C000000 24000000
+0x50000010 : 00004690 00000010 00000000 00000000
+0x50000020 : 00000000 00000110
+
+
+exit 0
