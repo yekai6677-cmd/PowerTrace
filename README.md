@@ -12,7 +12,7 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 ## Rev F R3.3　安装孔与 USB-C 定位孔
 
-**[U4 Flash 专项测试](RevF-R3-Sync/U5-RW/)** 已完成离线构建，未刷板。安装 GCC 后在仓库根目录执行下列 PowerShell 命令。预期依次输出 PASS guard（拒绝误写）、PASS write（100 次模拟写入和 CRC）、PASS restart（模拟重启、损坏与缺块）。
+**[U4 Flash 专项测试](RevF-R3-Sync/U5-RW/)** [首板验收记录](docs/bench-r33/u5-03/)显示 100 组写入回读通过，断电后两次复核 CRC-32 均为 E4E64859，U4 已恢复并核对全部 64 KiB。安装 GCC 后在仓库根目录执行下列 PowerShell 命令。预期依次输出 PASS guard（拒绝误写）、PASS write（100 次模拟写入和 CRC）、PASS restart（模拟重启、损坏与缺块）。
 
 ```powershell
 $d = 'RevF-R3-Sync/U5-RW'
@@ -21,7 +21,7 @@ gcc -std=c11 -Wall -Wextra -Werror -I "$d/tests" "$d/app.c" "$d/tests/test.c" -o
 if ($LASTEXITCODE -eq 0) { ./build/u5rw.exe }
 ```
 
-**首板已焊接。** [USB-C 连锡排查与返修实测](docs/r33-first-board.md)记录了故障和复测。返修后操作者反馈异常发热消失，VBUS、V33、F33 实测分别为 5.04、3.31、3.30 V。[U4 实板烧录和回读](docs/bench-r33/u4-01/)通过，40,120 字节一致。[COM7 串口收发](docs/bench-r33/usb-02/)连续 18/18 条通过，[U7 烧录与回读](docs/bench-r33/u7-01/)通过，5,312 字节一致。USB 枚举仍有间歇异常。[返修后复测](docs/bench-r33/u5-01/repair-status.txt)连续 6 条回复均为 storage=1，[串口查询 100/100 与重启前后 4 KiB 预读](docs/bench-r33/u5-02/)通过，重接时曾出现设备描述符错误，事件写入及断电回读待测。[U4 专项诊断版与三个模拟案例](RevF-R3-Sync/U5-Diag/)已离线验证。[U5 实板诊断](docs/bench-r33/u5-01/)在读取 ID 时超时，U4 已恢复并完成 64 KiB 校验。[首次双机联调](docs/bench-r33/sync-01/)收到两个同步边沿，未生成电压事件。精度和事件验收待完成。 [中文设计说明](RevF-R3.3/) · [原生工程](RevF-R3.3/hardware/PowerTrace-F-R3.3/) · [导入包](RevF-R3.3/hardware/PowerTrace-F-R3.3.epro) · [顶面](RevF-R3.3/docs/PowerTrace-F-R3.3-top-silk.png) · [底面](RevF-R3.3/docs/PowerTrace-F-R3.3-bottom-silk.png) · [目标验收表](RevF-R3.3/CHECKLIST.md) · [开发记录](RevF-R3.3/runs/)
+**首板已焊接。** [USB-C 连锡排查与返修实测](docs/r33-first-board.md)记录了故障和复测。返修后操作者反馈异常发热消失，VBUS、V33、F33 实测分别为 5.04、3.31、3.30 V。[U4 实板烧录和回读](docs/bench-r33/u4-01/)通过，40,120 字节一致。[COM7 串口收发](docs/bench-r33/usb-02/)连续 18/18 条通过，[U7 烧录与回读](docs/bench-r33/u7-01/)通过，5,312 字节一致。USB 枚举仍有间歇异常。[返修后复测](docs/bench-r33/u5-01/repair-status.txt)连续 6 条回复均为 storage=1，[串口查询 100/100 与重启前后 4 KiB 预读](docs/bench-r33/u5-02/)通过，重接时曾出现设备描述符错误。正常记录仪的真实电压事件写入及断电回读待测。[U4 专项诊断版与三个模拟案例](RevF-R3-Sync/U5-Diag/)已离线验证。[U5 实板诊断](docs/bench-r33/u5-01/)在读取 ID 时超时，U4 已恢复并完成 64 KiB 校验。[首次双机联调](docs/bench-r33/sync-01/)收到两个同步边沿，未生成电压事件。精度和事件验收待完成。 [中文设计说明](RevF-R3.3/) · [原生工程](RevF-R3.3/hardware/PowerTrace-F-R3.3/) · [导入包](RevF-R3.3/hardware/PowerTrace-F-R3.3.epro) · [顶面](RevF-R3.3/docs/PowerTrace-F-R3.3-top-silk.png) · [底面](RevF-R3.3/docs/PowerTrace-F-R3.3-bottom-silk.png) · [目标验收表](RevF-R3.3/CHECKLIST.md) · [开发记录](RevF-R3.3/runs/)
 
 R3.2 原工程保留。R3.3 把 H1/H2 改成纯机械孔，计入圆弧描边后两面孔边到铜约 0.40 mm。USB-C 定位孔距改为 5.78 mm。沿用 R3.2 两页原理图及图签、61 件顶装物料、407 段走线和 92 个过孔。两路测量前端和 [R3 同步固件](RevF-R3-Sync/)保持不变。元件按原配单约 97.81 元，板费、运费另计。手持万用表可核对稳态，≤0.10 V 目标待实测。
 
