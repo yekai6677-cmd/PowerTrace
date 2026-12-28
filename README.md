@@ -10,6 +10,26 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [目标验收表](docs/competition-acceptance.md) · [R2.1.1 修正版四个案例](#rev-f-r211-复现) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
 
+## R3.3 上位机 · 波形、历史与导出
+
+[操作说明与界面预览](studio/R3.md) · [Windows 双击入口](studio/PowerTrace.cmd) · [测试源码](studio/test_r3.py)
+
+下载完整仓库，安装 Python 3.10+（含 Tk）。在仓库根目录运行下列命令。第一条只供串口通信，离线不需要 pyserial。第二条打开界面，关闭后再运行第三条。完整测试还需 GCC 支持 C11 并加入 PATH。
+
+```sh
+python -m pip install -r studio/requirements.txt
+python -B studio/r3.py
+python -B studio/test_r3.py -v
+```
+
+| 可复现案例 | 操作 | 预期 |
+|---|---|---|
+| 波形 | 选择 20 ms 合成示例，点击 2×，用鼠标查看 0 ms | CH1 最低 3.324 V，连续跌落 20.0 ms，触发位置不变 |
+| 历史 | 分别把 5 ms、20 ms 示例存入历史，重启后选择两条同编号记录 | 两个本地文件独立，分别显示 5.0 ms 和 20.0 ms |
+| 导出 | 导出当前 CSV 再打开，选中两条本地历史导出 ZIP | CSV 含 1000 行采样，ZIP 保留两个原文件。同名输出拒绝覆盖 |
+
+8 项离线测试通过。合成波形、固件主机模拟和既有实板状态日志回放分开记录。新版界面与实板直接联调仍待完成。
+
 ## Rev F R3.3　安装孔与 USB-C 定位孔
 
 **[U4 Flash 专项测试](RevF-R3-Sync/U5-RW/)** [首板验收记录](docs/bench-r33/u5-03/)显示 100 组写入回读通过，断电后两次复核 CRC-32 均为 E4E64859，U4 已恢复并核对全部 64 KiB。安装 GCC 后在仓库根目录执行下列 PowerShell 命令。预期依次输出 PASS guard（拒绝误写）、PASS write（100 次模拟写入和 CRC）、PASS restart（模拟重启、损坏与缺块）。
