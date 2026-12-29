@@ -97,6 +97,21 @@ class Agent(unittest.TestCase):
                 self.assertEqual(row['exitCode'], 2)
                 self.assertTrue(row['answerError'])
 
+    def test_same_status_does_not_hide_a_wrong_task(self):
+        answers = ROOT/'docs/deepseek/2026-12-29-agent/answers.json'
+        report = self.cwd/'replay.json'
+        proc = subprocess.run([sys.executable, '-B', ROOT/'agent/bench.py', '--answers', answers,
+                               '--save', report], cwd=self.cwd, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 1, proc.stdout)
+        rows = json.loads(report.read_bytes())[answers.name]
+        self.assertEqual([r['case'] for r in rows if not r['matched']], [5])
+        self.assertEqual([r['stateMatched'] for r in rows], [True] * 6)
+        self.assertEqual(rows[4]['proposedTask'], 'upgrade')
+        self.assertIn('clarify', rows[4]['answerError'])
+        self.assertIn(b'5/6', proc.stdout)
+        self.assertIn(b'6/6', proc.stdout)
+        self.assertIn(b'05', proc.stdout)
+
     def test_pins_and_expired_plan(self):
         self.assertEqual(self.wish('upgrade')['action'], 'extend')
         old = json.loads(self.plan.read_bytes())

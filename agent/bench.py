@@ -57,7 +57,8 @@ def compare(folder, path):
         if run(folder, text, '--prompt') != (0, saved):
             raise ValueError('Prompt drift: ' + text)
         rc, plan = run(folder, text, '--intent', '-', intent=intent)
-        valid = (plan['status'], rc)==expected and plan['input_hash']==saved['input_hash']
+        state_ok = (plan['status'], rc) == expected
+        valid = state_ok and plan['input_hash']==saved['input_hash']
         if index in (1, 2):
             valid &= plan.get('channels')==index and plan.get('action')==('generate','extend')[index-1]
         if index==3:
@@ -65,8 +66,10 @@ def compare(folder, path):
         if index==4:
             valid &= set(plan.get('missing_4u7',[]))=={'U4.6','U7.4'}
         issue = answer_error(index, text, intent)
+        proposed = intent.get('task') if isinstance(intent, dict) else None
         yield dict(case=index, started=start, finished=now(), command='python -B agent/wish.py <wish> --intent -',
-                   exitCode=rc, matched=valid and not issue, answerError=issue, plan=plan)
+                   exitCode=rc, stateMatched=state_ok, proposedTask=proposed if proposed in model.TASKS else None,
+                   matched=valid and not issue, answerError=issue, plan=plan)
 
 
 def main():
@@ -87,7 +90,11 @@ def main():
                 parser.error(str(exc))
             report[path.name] = rows
             print(path.name, ' '.join(row['plan']['status'] for row in rows),
-                  f"{sum(row['matched'] for row in rows)}/{len(rows)}")
+                  f"严格匹配 {sum(row['matched'] for row in rows)}/{len(rows)}",
+                  f"状态与退出码 {sum(row['stateMatched'] for row in rows)}/{len(rows)}")
+            for row in rows:
+                if not row['matched']:
+                    print(f"  {row['case']:02d}  {row['answerError'] or '计划核验不符，请检查报告中的 plan'}")
     if args.save:
         with args.save.open('x',encoding='utf8',newline='\n') as f:
             json.dump(report,f,ensure_ascii=False,indent=2)
