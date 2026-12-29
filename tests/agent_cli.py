@@ -112,6 +112,21 @@ class Agent(unittest.TestCase):
         self.assertIn(b'6/6', proc.stdout)
         self.assertIn(b'05', proc.stdout)
 
+    def test_unsupported_intent_keeps_constraints_and_expires_previous_plan(self):
+        previous = self.wish('upgrade')
+        answers = json.loads((ROOT/'docs/deepseek/2026-12-29-agent/answers.json').read_bytes())
+        for task in ('upgrade', 'clarify'):
+            with self.subTest(task=task):
+                intent = dict(answers[4], task=task)
+                result = self.wish('记录窗口改成1秒', '--intent', '-', data=json.dumps(intent), code=2)
+                self.assertEqual(result['status'], 'blocked')
+                self.assertIn('记录窗口改成1秒', str(result['reasons']))
+                self.assertIn('100 ms', str(result['reasons']))
+                self.assertIn('前 20 ms、后 80 ms', str(result['reasons']))
+                self.assertNotIn('parts', json.loads(self.plan.read_bytes()))
+                self.assertEqual(self.call('agent/execute.py', previous['input_hash'], code=2)['status'], 'blocked')
+        self.assertFalse(list((self.cwd/'build').glob('run-*')))
+
     def test_pins_and_expired_plan(self):
         self.assertEqual(self.wish('upgrade')['action'], 'extend')
         old = json.loads(self.plan.read_bytes())

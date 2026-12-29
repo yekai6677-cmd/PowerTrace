@@ -17,8 +17,14 @@ def design(name,ch):
 def plan(text, intent=None):
     if not text.strip() or len(text)>4096:
         raise ValueError('请提供不超过 4096 字符的非空需求')
-    task = None if intent is None else model.validate(text, intent)
     t = normalize(text)
+    task = None
+    if intent is not None:
+        issues = model.review_reasons(text, intent)
+        task = intent['task']
+        if issues:
+            issues.extend(conflicts(t, task == 'upgrade', task == 'source'))
+            return dict(status='blocked', reasons=issues, wish=text)
     revisions = re.findall(r'rev[a-z](?![a-z])|r\d+(?:\.\d+)*', t)
     for revision in revisions:
         if revision not in ('r2', 'revf') or (revision == 'revf' and 'r2' not in revisions):

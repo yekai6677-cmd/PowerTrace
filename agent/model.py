@@ -54,13 +54,13 @@ def check_clauses(text, data):
     return items
 
 
-def validate(text, data):
-    for v in check_clauses(text, data):
-        if v['kind'] in ('unsupported','ambiguous'):
-            raise ValueError('不支持或需要澄清的要求：' + v['text'])
-    if data['task']=='clarify':
-        raise ValueError('任务不明确，请澄清用途或选择模板')
-    return data['task']
+def review_reasons(text, data):
+    labels = {'unsupported':'模板不支持', 'ambiguous':'需要澄清'}
+    reasons = [labels[v['kind']] + '：' + v['text'] for v in check_clauses(text, data)
+               if v['kind'] in labels]
+    if data['task']=='clarify' and not reasons:
+        reasons.append('任务不明确，请澄清用途或选择模板')
+    return reasons
 
 
 def read_intent(filename):
