@@ -1,0 +1,43 @@
+2026-12-29T12:03:51+08:00
+Python 3.15.0, Tk 9.0, 8.1.0 GCC
+python -B studio/test_r3.py -v
+test_bad_record_in_batch (__main__.Cases.test_bad_record_in_batch) ... ok
+test_batch_100 (__main__.Cases.test_batch_100) ... ok
+test_console (__main__.Cases.test_console) ... ok
+test_csv (__main__.Cases.test_csv) ... ok
+test_firmware (__main__.Cases.test_firmware) ... PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay
+PASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges
+ok
+test_history (__main__.Cases.test_history) ... ok
+test_history_by_id (__main__.Cases.test_history_by_id) ... ok
+test_persistent_selection (__main__.Cases.test_persistent_selection) ... ok
+test_reference (__main__.Cases.test_reference) ... ok
+test_scope (__main__.Cases.test_scope) ... ok
+test_sync_log (__main__.Cases.test_sync_log) ... ok
+test_wheel_keeps_sample_under_cursor (__main__.Cases.test_wheel_keeps_sample_under_cursor) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 2.220s
+
+OK
+exit 0
+python -B RevF-R3-Sync/tests/run.py source
+PASS U7: boot, K2/K3 50/200 ticks, HOLD, RESET, 100 matching SYNC intervals
+exit 0
+python -B RevF-R3-Sync/tests/run.py receiver
+PASS U4: y leaves ADC armed, level and stopped edge counted without a waveform
+exit 0
+python -B RevF-R3-Sync/tests/run.py pair
+PASS pair: K2 maps to event 1 and edge 1 with one synthetic frame delay
+PASS pair: CH2, cancelled glitch, DMA wrap, later, stopped and stale edges
+PASS K5 synthetic: 100 edges, ADC dip 43 deliberately absent, event 99 paired with edge 100
+PASS reboot: paired CH1/CH2 and plain CH1 history, no counts carried across restart
+PASS storage: damaged marker rejected, failed write sends live RAM pair
+PASS compatibility: real R2.1.1 host program wrote both prior formats
+PASS zlib: metadata and 4000 payload bytes covered
+exit 0
+python -B RevF-R3-Sync/verify.py
+U4 STM32G030C8T6 40120 bytes, HEX/BIN and EXTI4_15_IRQHandler OK
+U7 STM32G030F6P6 5312 bytes, HEX/BIN and TIM3_IRQHandler OK
+exit 0
+2026-12-29T12:03:59+08:00

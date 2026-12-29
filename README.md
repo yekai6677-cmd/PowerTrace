@@ -27,8 +27,11 @@ python -B studio/test_r3.py -v
 | 波形 | 选择 20 ms 合成示例，点击 2×，用鼠标查看 0 ms | CH1 最低 3.324 V，连续跌落 20.0 ms，触发位置不变 |
 | 历史 | 分别把 5 ms、20 ms 示例存入历史，重启后选择两条同编号记录 | 两个本地文件独立，分别显示 5.0 ms 和 20.0 ms |
 | 导出 | 导出当前 CSV 再打开，选中两条本地历史导出 ZIP | CSV 含 1000 行采样，ZIP 保留两个原文件。同名输出拒绝覆盖 |
+| 滚轮定位 | `python -B studio/test_r3.py -v Cases.test_wheel_keeps_sample_under_cursor` | 输出 OK，连续缩放后仍指向触发后 0.2 ms |
+| 历史编号 | `python -B studio/test_r3.py -v Cases.test_history_by_id` | 输出 OK，搜 `#7` 保留两条 7，排除 17、70 |
+| 批量归档 | `python -B studio/test_r3.py -v Cases.test_batch_100 Cases.test_bad_record_in_batch` | 两项 OK。100 个合成 CSV 打包后逐字节一致。遇到截断文件提示文件名，不留下半个 ZIP |
 
-8 项离线测试通过。合成波形、固件主机模拟和既有实板状态日志回放分开记录。[R3.3 首板联调](docs/bench-r33/studio-01/)已验证串口状态查询、空记录处理、拔线提示和手动重连。EXT 档单按 K3，板端与界面同步计数均从 0 增至 1。实板电压波形和文件导出待验。
+[12 项离线测试通过](studio/R3.md#offline-20261229)，涵盖滚轮定位、同号历史筛选和 100 条合成记录导出。[原始输出](docs/bench-r33/studio-offline-02.txt)含双 MCU 主机模拟与固件镜像检查。[R3.3 首板联调](docs/bench-r33/studio-01/)已验证串口状态查询、空记录处理、拔线提示和手动重连。EXT 档单按 K3，板端与界面同步计数均从 0 增至 1。实板电压波形和文件导出待验。
 
 ## Rev F R3.3　安装孔与 USB-C 定位孔
 
