@@ -10,7 +10,9 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [目标验收表](docs/competition-acceptance.md) · [R2.1.1 修正版四个案例](#rev-f-r211-复现) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
 
-**R3.3 首板 USB-C 翻面实测（2026-12-29）**　[插接记录、失败快照与复测命令](docs/bench-r33/usb-03/) · [软件回归](docs/bench-r33/usb-03/checks.txt)
+**R3.3 首板 USB-C 翻面实测（2026-12-29）**　[插接记录、失败快照与复测命令](docs/bench-r33/usb-03/) · [软件回归](docs/bench-r33/usb-03/checks.txt) · [断电测量记录](docs/bench-r33/usb-04/README.md)
+
+首板断电检查中，J1 的两个 D− 尾脚对 U2.4 分别测得 A7 为 0.1 Ω、B7 为 OL。B7 支路待复测，USB-A 插头触点未取得可靠读数。
 
 两根线经扩展坞枚举成功 4/8，第二根线直连成功 2/4。每组都只有一个方向能识别，双向插接未通过。已识别的六段连接共收到 990/990 条有效状态回复。请按系统实际识别的 CH340 选端口，勿固定使用 COM7。Python 3.10+ 在仓库根目录运行 `python -B docs/bench-r33/usb-03/verify.py`，无需接板，预期六次描述符失败、三次 30/30、三次 300/300 和一次拔线对照。
 
