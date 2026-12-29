@@ -99,6 +99,37 @@ class Cases(unittest.TestCase):
                 h.bundle(bad.with_suffix(".zip"), [one, bad])
             self.assertFalse(bad.with_suffix(".zip").exists())
 
+    def test_batch_100(self):
+        from zipfile import ZipFile
+
+        from r3 import Console, Library, read_csv
+
+        root = tk.Tk()
+        root.withdraw()
+        self.addCleanup(root.destroy)
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            library = Library(folder)
+            for width in (50, 200):
+                for seq in range(1, 51):
+                    library.store(demo(seq, width), (seq, 1))
+            app = Console(root, folder)
+            self.assertEqual(app.history.size(), 100)
+            app.search.set("#7")
+            self.assertEqual(app.history.size(), 2)
+            self.assertEqual({read_csv(p)[0].metrics()[1] for p in app.paths}, {5.0, 20.0})
+            app.search.set("")
+            output = folder / "all.zip"
+            app.library.bundle(output, app.paths)
+            with ZipFile(output) as archive:
+                self.assertEqual(len(archive.namelist()), 100)
+                self.assertIsNone(archive.testzip())
+                for path in app.paths:
+                    self.assertEqual(archive.read(path.name), path.read_bytes())
+                    wave, pair = read_csv(path)
+                    self.assertEqual(wave.source, "SYNTHETIC")
+                    self.assertEqual(pair, (wave.seq, 1))
+
     def test_bad_record_in_batch(self):
         from r3 import Console
 
