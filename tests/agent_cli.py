@@ -31,6 +31,53 @@ class Agent(unittest.TestCase):
     def wish(self, *args, **options):
         return self.call('agent/wish.py', *args, **options)
 
+    def test_revision_never_falls_back_to_another_board(self):
+        self.wish('upgrade')
+        for text, revision in [('在 R3.3 上增加第二路电压', 'R3.3'),
+                               ('核对 R2.1 合板的投板风险', 'R2.1'),
+                               ('Rev G 记录5V跌落', 'REVG')]:
+            with self.subTest(text=text):
+                blocked = self.wish(text, code=2)
+                self.assertIn(revision, str(blocked['reasons']).upper())
+                self.assertEqual(json.loads(self.plan.read_bytes()), blocked)
+                self.assertNotIn('parts', blocked)
+
+    def test_explicit_units_and_conflicting_thresholds(self):
+        for text, reason in [('记录电压15000mV', '12 V'), ('记录负载-100毫伏', '12 V'),
+                             ('记录5V跌落，采样率1 MS/s', '10 kS/s'),
+                             ('记录5V，采样率每秒五万次', '10 kS/s'),
+                             ('记录5V，门限4.5V，第二路阈值改为3.3V', '4500 mV')]:
+            with self.subTest(text=text):
+                self.assertIn(reason, str(self.wish(text, code=2)['reasons']))
+        for text in ['记录12000mV，采样率10000Hz，门限4500mV',
+                     '记录电压，采样率10 kS/s，前窗20ms后窗80ms，阈值设为4.50伏']:
+            with self.subTest(text=text):
+                self.assertEqual(self.wish(text)['status'], 'ready')
+
+    def test_two_ends_and_single_channel_cannot_be_confused(self):
+        text = '比较供电端和负载端电压'
+        self.assertEqual(self.wish(text)['specs']['adc_pins'], ['PA0', 'PA1'])
+        wrong = {'task':'base', 'clauses':[{'text':text, 'kind':'goal'}]}
+        blocked = self.wish(text, '--intent', '-', data=json.dumps(wrong), code=2)
+        self.assertIn('通道', str(blocked['reasons']))
+        for text in ['只记录一路电压并增加第二路', '只用单通道，同时对比负载端与电源端电压']:
+            with self.subTest(text=text):
+                self.assertIn('单通道', str(self.wish(text, code=2)['reasons']))
+        self.assertEqual(self.wish('单通道记录电源端电压')['channels'], 1)
+
+    def test_locked_first_channel_blocks_host_and_cli(self):
+        self.wish('base')
+        for pin in ['PA0', 'U4.11', 'U4 第十一脚']:
+            raw = f'记录5V跌落，{pin}已预留禁止复用'
+            with self.subTest(pin=pin):
+                blocked = self.wish(raw,code=2)
+                self.assertIn('U4.11', str(blocked['reasons']))
+                self.assertIn('PA0', str(blocked['reasons']))
+                self.assertEqual(json.loads(self.plan.read_bytes()),blocked)
+                proposal = {'task':'base','clauses':[{'text':s,'kind':'goal'} for s in raw.split('，')]}
+                self.assertEqual(self.wish(raw,'--intent','-',data=json.dumps(proposal),code=2)['status'],'blocked')
+        self.assertEqual(self.wish('保留原 CH1 PA0，第二路接 PA1')['channels'],2)
+
     def test_pins_and_expired_plan(self):
         self.assertEqual(self.wish('upgrade')['action'], 'extend')
         old = json.loads(self.plan.read_bytes())

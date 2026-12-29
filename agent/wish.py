@@ -19,21 +19,29 @@ def plan(text, intent=None):
         raise ValueError('请提供不超过 4096 字符的非空需求')
     task = None if intent is None else model.validate(text, intent)
     t = normalize(text)
-    review = 'r2' in t and re.search('检查|核对|审查|评估|查验|复核|风险|只读',t)
+    revisions = re.findall(r'rev[a-z](?![a-z])|r\d+(?:\.\d+)*', t)
+    for revision in revisions:
+        if revision not in ('r2', 'revf') or (revision == 'revf' and 'r2' not in revisions):
+            raise ValueError(f'{revision.upper()} 不在分板模板范围内，合板只支持 R2 原版只读审查')
+    review = 'r2' in revisions and re.search('检查|核对|审查|评估|查验|复核|风险|只读',t)
     if task=='review_r2' or (not task and review):
         if not review or re.search('生成|改版|重新布|加一路|更换|下单|改成', t):
             raise ValueError('只允许明确检查现有 R2，不执行改板或下单')
         return preflight.review(text)
     if review:
         raise ValueError('原文要求检查 R2，模型未选择只读审查')
-    second = bool(re.search('双路|双通道|第二路|加一路|增一路|两路|2路|2通道|ch2|新通道', t))
+    compare_ends = ('电源端' in t or '供电端' in t) and '负载端' in t and re.search('比较|对比|对照|同时测', t)
+    second = bool(compare_ends or re.search('双路|双通道|第二路|加一路|增一路|两路|2路|2通道|ch2|新通道', t))
+    single = re.search('单路|单通道|(?:只|仅)(?:用|记录|测量)?(?:一路|1路|一个通道)', t)
+    if single and second:
+        raise ValueError('同时要求单通道和双路对照，请明确使用几个通道')
     fault = bool(re.search('故障源|故障盒|faultbox|跌落源', t))
     reasons = conflicts(t, second or task=='upgrade', fault or task=='source')
     if task:
         if task=='source' and not fault and re.search('记录|检测|监测|测量|采集|复位',t):
             reasons.append('原文要求记录或测量，不能改为故障源')
         if (second and task!='upgrade') or (fault and task!='source') or (
-                task!='base' and re.search('单路|单通道|仅一路',t)):
+                task!='base' and single):
             reasons.append('模型任务与原文指定的通道或故障源不符')
         second, fault = task=='upgrade', task=='source'
     if not reasons and not task and not second and not fault and not re.search('powertrace|记录|跌落|供电|复位|电压', t):
