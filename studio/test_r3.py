@@ -84,6 +84,24 @@ class Cases(unittest.TestCase):
                 h.bundle(bad.with_suffix(".zip"), [one, bad])
             self.assertFalse(bad.with_suffix(".zip").exists())
 
+    def test_bad_record_in_batch(self):
+        from r3 import Console
+
+        root = tk.Tk()
+        root.withdraw()
+        self.addCleanup(root.destroy)
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d)
+            app = Console(root, folder)
+            good = app.library.store(demo(1), None)
+            broken = folder / "truncated-2.csv"
+            broken.write_bytes(b'\n'.join(good.read_bytes().splitlines()[:3]))
+            output = folder / "selected.zip"
+            app.export(output, lambda: app.library.bundle(output, [good, broken]))
+            self.assertFalse(output.exists())
+            self.assertIn(broken.name, app.status["text"])
+            self.assertIn("1000", app.status["text"])
+
     def test_console(self):
         from r3 import Console, read_csv
 
@@ -218,6 +236,26 @@ class Cases(unittest.TestCase):
             self.assertEqual(records[0][0].metrics()[1], 5)
             self.assertEqual(records[1][0].metrics()[1], 20)
             self.assertEqual(records[1][0].source, "UART-CH2")
+
+    def test_history_by_id(self):
+        from r3 import Console, Library
+
+        root = tk.Tk()
+        root.withdraw()
+        self.addCleanup(root.destroy)
+        with tempfile.TemporaryDirectory() as d:
+            library = Library(Path(d))
+            first = library.store(demo(7, 50), None)
+            second = library.store(demo(7, 200), None)
+            library.store(demo(70), None)
+            library.store(demo(17), None)
+            app = Console(root, Path(d))
+            app.search.set("#7")
+            self.assertEqual(set(app.paths), {first, second})
+            app.search.set("#70")
+            self.assertEqual(app.history.size(), 1)
+            app.search.set("synthetic")
+            self.assertEqual(app.history.size(), 4)
 
     def test_persistent_selection(self):
         from r3 import Console, read_csv

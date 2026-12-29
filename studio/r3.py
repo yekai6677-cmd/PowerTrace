@@ -227,7 +227,10 @@ class Library:
 
         with exclusive(dest, "xb") as stream, ZipFile(stream, "w", ZIP_DEFLATED) as z:
             for path in paths:
-                read_csv(path)
+                try:
+                    read_csv(path)
+                except (ValueError, csv.Error) as exc:
+                    raise ValueError(f"{path.name} · {exc}") from exc
                 z.write(path, path.name)
 
 
@@ -335,7 +338,7 @@ class Console(Candidate):
         head = bar(side, PANEL)
         self.total = label(head, "本地历史", FG, 14)
         button(head, "重新扫描", self.refresh_history)
-        tk.Label(side, text="按日期、来源或编号筛选", bg=PANEL, fg=MUTED, font=(FONT, -13)).pack(anchor="w")
+        tk.Label(side, text="日期 / 来源 / 精确编号 #7", bg=PANEL, fg=MUTED, font=(FONT, -13)).pack(anchor="w")
         ttk.Entry(side, textvariable=self.search, font=(FONT, -14)).pack(fill="x", pady=(4, 8))
         self.search.trace_add("write", lambda *_: self.filter_history())
         actions = bar(side, PANEL)
@@ -405,8 +408,11 @@ class Console(Candidate):
 
     def filter_history(self):
         selected = {self.paths[i] for i in self.history.curselection()}
-        query = self.search.get().casefold().strip().lstrip("#")
-        self.paths = [p for p in self.files if query in p.stem.casefold()]
+        query = self.search.get().casefold().strip()
+        if query.startswith("#") and query[1:].isdigit():
+            self.paths = [p for p in self.files if p.stem.endswith("-" + query[1:])]
+        else:
+            self.paths = [p for p in self.files if query in p.stem.casefold()]
         self.history.delete(0, "end")
         for path in self.paths:
             parts = path.stem.split("-")
