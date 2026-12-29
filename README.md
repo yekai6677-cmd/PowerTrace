@@ -10,6 +10,10 @@ PowerTrace 记录低压电源跌落，FaultBox 产生可重复的测试信号。
 
 [目标验收表](docs/competition-acceptance.md) · [R2.1.1 修正版四个案例](#rev-f-r211-复现) · [R2.1 四个案例](#rev-f-r21-复现) · [R2 四个复现案例](#rev-f-r2-复现) · [R1 三个复现案例](#rev-f-r1-复现) · [开发历史](https://github.com/yekai6677-cmd/PowerTrace/commits/main/) · [演示视频与简介](docs/walkthrough.md)
 
+**R3.3 首板 USB-C 翻面实测（2026-12-29）**　[插接记录、失败快照与复测命令](docs/bench-r33/usb-03/) · [软件回归](docs/bench-r33/usb-03/checks.txt)
+
+两根线经扩展坞枚举成功 4/8，第二根线直连成功 2/4。每组都只有一个方向能识别，双向插接未通过。已识别的六段连接共收到 990/990 条有效状态回复。请按系统实际识别的 CH340 选端口，勿固定使用 COM7。Python 3.10+ 在仓库根目录运行 `python -B docs/bench-r33/usb-03/verify.py`，无需接板，预期六次描述符失败、三次 30/30、三次 300/300 和一次拔线对照。
+
 ## R3.3 上位机 · 波形、历史与导出
 
 [操作说明与界面预览](studio/R3.md) · [Windows 双击入口](studio/PowerTrace.cmd) · [测试源码](studio/test_r3.py)
@@ -138,7 +142,7 @@ python -B docs/deepseek/2026-12-20-revf-r3/geometry.py
 
 [固件源码、双 MCU 镜像和操作步骤](RevF-R3-Sync/README.md) · [串口与存储格式](RevF-R3-Sync/PROTOCOL.md) · [测试与失败记录](RevF-R3-Sync/runs/README.md)
 
-U7 在施加负载时将 SYNC 拉低，U4 独立记录下降沿。只有电压跌落满足触发条件时才产生波形。上位机可以区分“记录仪收到了同步标记”和“这次有对应波形”。未改 R2 系列原工程或 R3 原理图、PCB。两个 Keil 目标均完成离线编译，尚未烧录或实测。下方 R3 硬件目录保留送审时的说明。
+U7 在施加负载时将 SYNC 拉低，U4 独立记录下降沿。只有电压跌落满足触发条件时才产生波形。上位机可以区分“记录仪收到了同步标记”和“这次有对应波形”。未改 R2 系列原工程或 R3 原理图、PCB。两个 Keil 目标已完成离线编译。后续 [R3.3 首板](docs/r33-first-board.md)完成 U4、U7 烧录和[数字同步实测](docs/bench-r33/sync-02/)，电压事件配对仍待验证。下方 R3 硬件目录保留送审时的说明。
 
 **安装**　使用 Git、Python 3.10+、支持 C11 的 GCC。先确认 `python --version` 和 `gcc --version` 可运行。Windows 可用 MinGW-w64 GCC。以下案例不依赖 EDA、Keil、开发板或 API 密钥。
 
