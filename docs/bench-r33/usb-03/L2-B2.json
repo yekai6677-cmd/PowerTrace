@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-29T20:19:18.5603388+08:00",
+  "tag": "L2-B2",
+  "ports": [
+    "COM4",
+    "COM3"
+  ],
+  "devices": [
+    {
+      "Status": "Error",
+      "FriendlyName": "未知 USB 设备(设备描述符请求失败)",
+      "Problem": 43
+    }
+  ]
+}

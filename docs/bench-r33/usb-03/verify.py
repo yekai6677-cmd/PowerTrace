@@ -28,6 +28,11 @@ def replay(tag, rounds):
         assert end > start
         print(tag, 'descriptor failure 43 x2, serial not attempted')
         return
+    if tag == 'L2-A2':
+        assert 'COM7' in data['ports'] and not data['devices']
+        data, checked = snapshot(tag + '-check')
+        assert checked > start
+        start = checked
     lines = log.read_bytes().splitlines()
     assert len(lines) == 3 * rounds + 2
     stamps, records = zip(*(line.split(b' ', 1) for line in lines))
@@ -54,5 +59,10 @@ def replay(tag, rounds):
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run without -O')
-    for trial, count in [('L1-A1', 0), ('L1-B1', 10), ('L1-A2', 0), ('L1-B2', 100)]:
+    trials = [('L1-A1', 0), ('L1-B1', 10), ('L1-A2', 0), ('L1-B2', 100),
+              ('L2-A1', 10), ('L2-B1', 0), ('L2-B2', 0), ('L2-A2', 100)]
+    for trial, count in trials:
         replay(trial, count)
+    off, _ = snapshot("off")
+    assert not off["devices"] and "COM7" not in off["ports"]
+    print("off: no COM7 or matching USB devices")

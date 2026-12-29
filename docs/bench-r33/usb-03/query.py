@@ -4,8 +4,6 @@ import re
 import time
 from datetime import datetime
 from pathlib import Path
-import serial
-from serial.tools.list_ports import comports
 
 PATTERNS = {
     'q': rb'R21(?:,[0-9]+){5},[dbl](?:,[0-9]+){12}',
@@ -15,6 +13,9 @@ PATTERNS = {
 
 
 def main():
+    import serial
+    from serial.tools.list_ports import comports
+
     parser = argparse.ArgumentParser()
     parser.add_argument('port')
     parser.add_argument('log', type=Path)

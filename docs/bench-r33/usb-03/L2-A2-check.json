@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-29T20:20:06.8670448+08:00",
+  "tag": "L2-A2-check",
+  "ports": [
+    "COM4",
+    "COM3",
+    "COM7"
+  ],
+  "devices": [
+    {
+      "Status": "OK",
+      "FriendlyName": "USB-SERIAL CH340 (COM7)",
+      "Problem": 0
+    }
+  ]
+}
