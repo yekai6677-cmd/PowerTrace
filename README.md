@@ -2,7 +2,7 @@
 
 #嘉立创EDA AI生态热身赛
 
-[AI 开发与复测记录（Codex、DeepSeek）](docs/deepseek/README.md) · [R2.1 调用时间线](docs/deepseek/2026-12-18-revf-r21/events.json) · [同题复核脚本](docs/deepseek/2026-12-18-revf-r21/verify.py)
+[DeepSeek-V4.1-Flash 开发记录与软件实测](docs/deepseek/README.md) · [R2.1 调用时间线](docs/deepseek/2026-12-18-revf-r21/events.json) · [同题复核脚本](docs/deepseek/2026-12-18-revf-r21/verify.py)
 
 > 舵机启动时开发板偶尔复位。能不能做个小盒子，把复位前后的 5 V 电压留下来？
 
