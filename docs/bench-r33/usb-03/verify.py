@@ -66,3 +66,6 @@ if __name__ == '__main__':
     off, _ = snapshot("off")
     assert not off["devices"] and "COM7" not in off["ports"]
     print("off: no COM7 or matching USB devices")
+    for trial, count in [('direct-L2-A1', 0), ('direct-L2-B1', 10),
+                         ('direct-L2-A2', 0), ('direct-L2-B2', 100)]:
+        replay(trial, count)

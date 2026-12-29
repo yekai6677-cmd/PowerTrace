@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-29T20:25:19.6792077+08:00",
+  "tag": "direct-L2-B1",
+  "ports": [
+    "COM4",
+    "COM3",
+    "COM12"
+  ],
+  "devices": [
+    {
+      "Status": "OK",
+      "FriendlyName": "USB-SERIAL CH340 (COM12)",
+      "Problem": 0
+    }
+  ]
+}
