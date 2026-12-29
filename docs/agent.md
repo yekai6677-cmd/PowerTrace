@@ -36,7 +36,9 @@ python -B agent/wish.py "我想把供电端和舵机那端的波形放在一起�
 python -B agent/bench.py --answers my-answers.json --save my-replay.json
 ```
 
-[最新六题回放记录与复测包](retest/2026-12-29-agent/)给出逐题判据和错误对照。六份结果应组成 UTF-8 JSON 数组，整个文件不超过 32000 个字符。退出 0 表示六题匹配，1 表示存在不匹配，输入文件不可解析或提示词不一致时退出 2。先看每题 `answerError`，再核对 `plan` 和 `matched`。请保留首次失败记录。
+[固定判据与复测包](retest/2026-12-29-agent/)给出逐题判据和错误对照。六份结果应组成 UTF-8 JSON 数组，整个文件不超过 32000 个字符。退出 0 表示六题匹配，1 表示存在不匹配，输入文件不可解析或提示词不一致时退出 2。先看每题 `answerError`，再核对 `plan` 和 `matched`。请保留首次失败记录。
+
+[WorkBuddy 六题核验](deepseek/2026-12-29-agent/)中，`proposedTask` 保留合法的模型任务名。`stateMatched` 仅比较状态和退出码，不可用于代替严格判定 `matched`。第 5 题虽被正确拦截，模型任务仍不匹配。规划器列出不支持或有歧义的原句，并补充已识别的模板限制。
 
 另存模型选择记录、宿主版本、实际起止时间、错误和重试。发布前剔除令牌、会话及私人路径。回放记录只包含本地核验，不能单独证明厂商调用。比赛说明见[活动页](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)及[官方问答](https://oshwhub.com/article/article_lmhssouw)。
 

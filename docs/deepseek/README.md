@@ -1,5 +1,11 @@
 # PowerTrace 开发记录 · DeepSeek-V4.1-Flash
 
+## 2026-12-29　Agent 六题独立复测
+
+[回传包、逐题核对与复现说明](2026-12-29-agent/) · [宿主记录](2026-12-29-agent/run.md) · [优化后回放](2026-12-29-agent/replay.json)
+
+WorkBuddy 5.13.2 选择 `deepseek-v4.1-flash`，未取得厂商回执。六份回答原句无遗漏，严格匹配 5/6。第 5 题标出了不支持的 1 秒窗口，但误选 upgrade。优化前后均保留该差异。
+
 ## 2026-12-22　R3.3 独立复测与首板判断
 
 [任务书](../PowerTrace-RevF-R3.3-DeepSeek-TASK.txt) · [独立复测 ZIP](../PowerTrace-RevF-R3.3-DeepSeek.zip) · [生成器和开发侧验包记录](r33/)

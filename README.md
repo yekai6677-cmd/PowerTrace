@@ -187,7 +187,7 @@ cd PowerTrace
 
 ## AI Agent 与投板前审查（R2 存档）
 
-[2026-12-29 规划与同题回放记录](docs/retest/2026-12-29-agent/) · [独立六题包，不含答案](docs/retest/2026-12-29-agent/PowerTrace-Agent-6.zip)
+[WorkBuddy / DeepSeek 六题回传及核验](docs/deepseek/2026-12-29-agent/) · [2026-12-29 规划与同题回放记录](docs/retest/2026-12-29-agent/) · [独立六题包，不含答案](docs/retest/2026-12-29-agent/PowerTrace-Agent-6.zip)
 
 本地规划器支持三个分板模板。R2 原版合板只读，R2.1、R3.3 等其他版本不会套用分板或 R2 审查结果。六题回放同时核对模型回答和本地计划。
 
@@ -202,6 +202,8 @@ python -B agent/wish.py "我想把供电端和舵机那端的波形放在一起�
 python -B agent/wish.py "增加第二路电压，U4 第12脚预留禁止复用，新通道只能用PA1"
 python -B agent/wish.py "核对 R2 合板，检查投板风险"
 python -B agent/bench.py
+python -B docs/deepseek/2026-12-29-agent/verify.py
+python -B agent/bench.py --answers docs/deepseek/2026-12-29-agent/answers.json
 python -B agent/wish.py "比较供电端和负载端电压"
 python -B agent/wish.py "记录电压15000mV"
 python -B agent/wish.py "核对 R2.1 合板的投板风险"
@@ -219,9 +221,11 @@ python -B tests/agent_cli.py
 | 毫伏量程 | blocked，超过 12 V | 2 |
 | R2.1 指定版本 | blocked，禁止代查 R2 | 2 |
 | 三处错误的构造回答 | 3/6，第 3、5、6 题不匹配 | 1 |
-| 自动化回归 | 13 项通过，输出 OK | 0 |
+| 核验六题回传包 | 清单 8/8，原始 JSON 和分句 6/6 | 0 |
+| 回放 WorkBuddy 提案 | 严格匹配 5/6，状态和退出码匹配 6/6，第 05 题应为 clarify，收到 upgrade | 1 |
+| 自动化回归 | 15 项通过，输出 OK | 0 |
 
-各条 `wish.py` 命令会更新 `build/plan.json`，请分行运行。退出码 2 和 3 在相应案例中表示正确拦截。构造回答的退出码 1 表示成功检出不匹配。[从新需求到结构化计划](docs/agent.md)介绍如何让宿主模型作答、接入可选在线接口及独立复测。两份宿主回答来自同一厂商，本轮只回放存档。OpenAI、DeepSeek 在线适配器仅通过模拟响应测试。[历史 DeepSeek 复测](docs/deepseek/README.md)另列，未计入本组六题。
+各条 `wish.py` 命令会更新 `build/plan.json`，请分行运行。退出码 2 和 3 在相应案例中表示正确拦截。构造回答的退出码 1 表示成功检出不匹配。[从新需求到结构化计划](docs/agent.md)介绍如何让宿主模型作答、接入可选在线接口及独立复测。默认回放的两份存档来自同一家厂商。另一次独立复测中，WorkBuddy 选择 `deepseek-v4.1-flash`，第 5 题正确指出 1 秒窗口超出能力，但选择了升级任务。严格核验退出 1，原始差异保留。宿主未提供厂商回执。OpenAI、DeepSeek 在线适配器仅通过模拟响应测试。
 
 ## Rev F R2.1.1 复现
 
