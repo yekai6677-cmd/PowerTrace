@@ -32,8 +32,8 @@
 | R3 投板前装配 | [钻孔与探测空间复算](deepseek/2026-12-20-revf-r3/geometry.py)。核对 J1、SW1 实物，确认 F33 表夹不碰地。 | 暂缓投板。J1 槽长比推荐值短 0.20 mm，TP8 与地焊盘铜边相距约 0.50 mm。此行保留原送审版数据，R3.1 另列 |
 | R3 双 MCU 独立复测 | 依据[固件任务书](PowerTrace-RevF-R3-Sync-DeepSeek-TASK.txt)核验输入、七步日志、模型标识和可选重编。 | [七步首次通过](deepseek/2026-12-20-revf-r3/README.md)。模型由宿主记录，DeepSeek 未重编译，未计入 Agent 同题 |
 | R3 台架与同步 | [万用表步骤](../RevF-R3/BENCH.md)记录 V33、F33 和三档稳态。同步须有对应固件及独立仪器同时观测 OUT、SYNC。 | 同步固件已编译，未烧录、未实测 |
-| AI Agent 宿主提案 | [六道固定任务](retest/2026-12-19-agent/README.md)逐句核对，两组均应匹配 6/6。 | 同厂商两模型各 6/6，第二厂商同题待测 |
-| 冲突及旧计划 | `python -B tests/agent_cli.py` 核对原话、越界、错误模型响应和失效计划。 | 8 项通过，在线 API 仅模拟 |
+| AI Agent 宿主提案 | [六道固定任务](retest/2026-12-19-agent/README.md)逐句核对，两组均应匹配 6/6。 | [严格回放](retest/2026-12-29-agent/)同厂商两份存档各 6/6。三处错误的构造样本从误判 6/6 改为 3/6，第二厂商同题待测 |
+| 冲突及旧计划 | `python -B tests/agent_cli.py` 核对原话、越界、错误模型响应和失效计划。 | [13 项通过](retest/2026-12-29-agent/checks.txt)，含版本隔离、PA0 和 PA1、单位、两端对照及同题误判。在线 API 仅模拟 |
 | R2 投板审查 | 当前工程与[原生记录](retest/2026-12-19-agent/run.json)一致，供电、开关、下载器和 DFM 逐项确认。 | 电气去耦待评审，hold，未投板 |
 | 单通道记录仪 | `python agent/wish.py base` 生成单通道方案。加 `--eda` 后生成 29 个器件、143 个焊盘的工程。 | 已完成软件复跑 |
 | 增量增加第二路 | `python agent/wish.py upgrade` 生成双通道方案。加 `--eda` 后验证 34 个器件、154 个焊盘，并保留基线板框和第一路。 | 已完成软件复跑 |

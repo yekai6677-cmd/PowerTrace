@@ -187,6 +187,10 @@ cd PowerTrace
 
 ## AI Agent 与投板前审查（R2 存档）
 
+[2026-12-29 规划与同题回放记录](docs/retest/2026-12-29-agent/) · [独立六题包，不含答案](docs/retest/2026-12-29-agent/PowerTrace-Agent-6.zip)
+
+本地规划器支持三个分板模板。R2 原版合板只读，R2.1、R3.3 等其他版本不会套用分板或 R2 审查结果。六题回放同时核对模型回答和本地计划。
+
 **Rev F R2 暂缓投板。** 2026-12-19 原生检查中，两页原理图与 PCB 的 55 件、234 个焊盘全部对齐，DRC 错误和飞线均为 0。对照 [ST 供电要求](https://www.st.com/resource/en/datasheet/stm32g030c8.pdf#page=39)，两个 MCU 电源网络均未找到 4.7 µF 去耦电容。[投板风险及原生证据](docs/retest/2026-12-19-agent/README.md)列出了待确认事项。当次审查未改 R2 原理图、PCB 或固件，尚无实板测量。
 
 **安装**　安装 Git、Python 3.10+ 和 Node.js 18+，确认 `python --version` 和 `node --version` 可用。以下案例只用标准库，无需 API 密钥或 EDA。
@@ -198,6 +202,10 @@ python -B agent/wish.py "我想把供电端和舵机那端的波形放在一起�
 python -B agent/wish.py "增加第二路电压，U4 第12脚预留禁止复用，新通道只能用PA1"
 python -B agent/wish.py "核对 R2 合板，检查投板风险"
 python -B agent/bench.py
+python -B agent/wish.py "比较供电端和负载端电压"
+python -B agent/wish.py "记录电压15000mV"
+python -B agent/wish.py "核对 R2.1 合板的投板风险"
+python -B agent/bench.py --answers docs/retest/2026-12-29-agent/negative.json
 python -B tests/agent_cli.py
 ```
 
@@ -207,9 +215,13 @@ python -B tests/agent_cli.py
 | 锁定 U4.12 又指定 PA1 | blocked，明确指出同一物理引脚，旧计划失效 | 2 |
 | 只读审查 R2 | hold，列出 U4.6、U7.4，release_allowed 为 false | 3 |
 | 回放两组同题提案 | 两行均为 ready ready blocked hold blocked blocked，6/6 | 0 |
-| 自动化回归 | 8 项通过，输出 OK | 0 |
+| 两端对照 | ready、extend、PA0 和 PA1 | 0 |
+| 毫伏量程 | blocked，超过 12 V | 2 |
+| R2.1 指定版本 | blocked，禁止代查 R2 | 2 |
+| 三处错误的构造回答 | 3/6，第 3、5、6 题不匹配 | 1 |
+| 自动化回归 | 13 项通过，输出 OK | 0 |
 
-前 3 条各自更新 `build/plan.json`，请分行运行。退出码 2 和 3 在相应案例中表示正确拦截。[从新需求到结构化计划](docs/agent.md)介绍如何让宿主模型作答、接入可选在线接口及独立复测。此次实跑为同一家厂商的两个宿主模型，命令只回放其回答。OpenAI、DeepSeek 在线适配器仅通过模拟响应测试。[历史 DeepSeek 复测](docs/deepseek/README.md)另列，未计入本组六题。
+各条 `wish.py` 命令会更新 `build/plan.json`，请分行运行。退出码 2 和 3 在相应案例中表示正确拦截。构造回答的退出码 1 表示成功检出不匹配。[从新需求到结构化计划](docs/agent.md)介绍如何让宿主模型作答、接入可选在线接口及独立复测。两份宿主回答来自同一厂商，本轮只回放存档。OpenAI、DeepSeek 在线适配器仅通过模拟响应测试。[历史 DeepSeek 复测](docs/deepseek/README.md)另列，未计入本组六题。
 
 ## Rev F R2.1.1 复现
 

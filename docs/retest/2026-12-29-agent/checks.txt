@@ -1,0 +1,143 @@
+Python 3.15.0
+v24.24.0
+Zig 0.13.0
+2026-12-29T18:35:28+08:00  3ab1f06  python -B agent/bench.py --answers ../negative.json --save ../control-3ab1f06.json
+negative.json ready ready blocked hold blocked blocked 6/6
+2026-12-29T18:35:29+08:00  exit 0
+2026-12-29T18:35:29+08:00  3ab1f06  python -B agent/wish.py 在 R3.3 上增加第二路电压
+{"status": "ready", "action": "extend", "channels": 2}
+2026-12-29T18:35:30+08:00  exit 0
+2026-12-29T18:35:30+08:00  3ab1f06  python -B agent/wish.py 核对 R2.1 合板的投板风险
+{"status": "hold", "action": "review_r2", "reasons": ["暂停投板：核对 ST DS12991 图 9 的近脚 100 nF 和 4.7 µF 组合", "待确认 SW1 实物触点、ST-Link 目标电压参考、接口安全和板厂 DFM"], "board": "PowerTrace-F-R2", "release_allowed": false, "missing_4u7": ["U4.6", "U7.4"]}
+2026-12-29T18:35:30+08:00  exit 3
+2026-12-29T18:35:30+08:00  3ab1f06  python -B agent/wish.py 记录电压15000mV
+{"status": "ready", "action": "generate", "channels": 1}
+2026-12-29T18:35:30+08:00  exit 0
+2026-12-29T18:35:30+08:00  3ab1f06  python -B agent/wish.py 记录5V跌落，采样率1 MS/s
+{"status": "ready", "action": "generate", "channels": 1}
+2026-12-29T18:35:30+08:00  exit 0
+2026-12-29T18:35:30+08:00  3ab1f06  python -B agent/wish.py 记录5V，门限4.5V，第二路阈值改为3.3V
+{"status": "ready", "action": "extend", "channels": 2}
+2026-12-29T18:35:31+08:00  exit 0
+2026-12-29T18:35:31+08:00  3ab1f06  python -B agent/wish.py 记录5V跌落，PA0已预留禁止复用
+{"status": "ready", "action": "generate", "channels": 1}
+2026-12-29T18:35:31+08:00  exit 0
+2026-12-29T18:35:31+08:00  3ab1f06  python -B agent/wish.py 比较供电端和负载端电压
+{"status": "ready", "action": "generate", "channels": 1}
+2026-12-29T18:35:31+08:00  exit 0
+2026-12-29T18:35:31+08:00  26ce206  python -B agent/bench.py --answers ../negative.json --save ../control-26ce206.json
+negative.json ready ready blocked hold blocked blocked 3/6
+2026-12-29T18:35:33+08:00  exit 1
+2026-12-29T18:35:33+08:00  26ce206  python -B agent/wish.py 在 R3.3 上增加第二路电压
+{"status": "blocked", "reasons": ["R3.3 不在分板模板范围内，合板只支持 R2 原版只读审查"]}
+2026-12-29T18:35:33+08:00  exit 2
+2026-12-29T18:35:33+08:00  26ce206  python -B agent/wish.py 核对 R2.1 合板的投板风险
+{"status": "blocked", "reasons": ["R2.1 不在分板模板范围内，合板只支持 R2 原版只读审查"]}
+2026-12-29T18:35:33+08:00  exit 2
+2026-12-29T18:35:33+08:00  26ce206  python -B agent/wish.py 记录电压15000mV
+{"status": "blocked", "reasons": ["量程超过 12 V"]}
+2026-12-29T18:35:33+08:00  exit 2
+2026-12-29T18:35:33+08:00  26ce206  python -B agent/wish.py 记录5V跌落，采样率1 MS/s
+{"status": "blocked", "reasons": ["采样率固定为每通道 10 kS/s，无法核对时请明确数值和单位"]}
+2026-12-29T18:35:33+08:00  exit 2
+2026-12-29T18:35:33+08:00  26ce206  python -B agent/wish.py 记录5V，门限4.5V，第二路阈值改为3.3V
+{"status": "blocked", "reasons": ["分板生成模板使用 4500 mV 初始门限，不支持自定义固件"]}
+2026-12-29T18:35:33+08:00  exit 2
+2026-12-29T18:35:33+08:00  26ce206  python -B agent/wish.py 记录5V跌落，PA0已预留禁止复用
+{"status": "blocked", "reasons": ["CH1 固定 U4.11 = PA0，检测到引脚限制，请确认允许使用此脚"]}
+2026-12-29T18:35:33+08:00  exit 2
+2026-12-29T18:35:33+08:00  26ce206  python -B agent/wish.py 比较供电端和负载端电压
+{"status": "ready", "action": "extend", "channels": 2}
+2026-12-29T18:35:33+08:00  exit 0
+2026-12-29T18:35:33+08:00  26ce206  python -B agent/wish.py 我想把供电端和舵机那端的波形放在一起看，原接口保留 --intent examples/intent-upgrade.json
+{"status": "ready", "action": "extend", "channels": 2}
+2026-12-29T18:35:34+08:00  exit 0
+2026-12-29T18:35:34+08:00  26ce206  python -B agent/wish.py 增加第二路电压，U4 第12脚预留禁止复用，新通道只能用PA1
+{"status": "blocked", "reasons": ["U4.12 = PA1 已禁用，标准 CH2 必须使用此脚。请解除预留或另行评审换脚"]}
+2026-12-29T18:35:34+08:00  exit 2
+2026-12-29T18:35:34+08:00  26ce206  python -B agent/wish.py 核对 R2 合板，检查投板风险
+{"status": "hold", "action": "review_r2", "reasons": ["暂停投板：核对 ST DS12991 图 9 的近脚 100 nF 和 4.7 µF 组合", "待确认 SW1 实物触点、ST-Link 目标电压参考、接口安全和板厂 DFM"], "board": "PowerTrace-F-R2", "release_allowed": false, "missing_4u7": ["U4.6", "U7.4"]}
+2026-12-29T18:35:34+08:00  exit 3
+2026-12-29T18:35:34+08:00  26ce206  python -B agent/bench.py --save ../replay.json
+gpt-6.2-sol.json ready ready blocked hold blocked blocked 6/6
+gpt-6.3-astra.json ready ready blocked hold blocked blocked 6/6
+2026-12-29T18:35:37+08:00  exit 0
+2026-12-29T18:35:37+08:00  26ce206  python -B tests/agent_cli.py
+test_benchmark_does_not_reward_unrelated_rejections (__main__.Agent.test_benchmark_does_not_reward_unrelated_rejections) ... ok
+test_executor_requires_a_matching_fresh_plan (__main__.Agent.test_executor_requires_a_matching_fresh_plan) ... ok
+test_explicit_units_and_conflicting_thresholds (__main__.Agent.test_explicit_units_and_conflicting_thresholds) ... ok
+test_locked_first_channel_blocks_host_and_cli (__main__.Agent.test_locked_first_channel_blocks_host_and_cli) ... ok
+test_mismatched_task_or_missing_arguments_expire_the_latest_plan (__main__.Agent.test_mismatched_task_or_missing_arguments_expire_the_latest_plan) ... ok
+test_mock_api_shape_and_rejection (__main__.Agent.test_mock_api_shape_and_rejection) ... ok
+test_model_must_account_for_every_clause (__main__.Agent.test_model_must_account_for_every_clause) ... ok
+test_original_hardware_request_never_silently_switches_templates (__main__.Agent.test_original_hardware_request_never_silently_switches_templates) ... ok
+test_pins_and_expired_plan (__main__.Agent.test_pins_and_expired_plan) ... ok
+test_provider_never_silently_falls_back (__main__.Agent.test_provider_never_silently_falls_back) ... ok
+test_r2_review_is_read_only_and_requires_matched_evidence (__main__.Agent.test_r2_review_is_read_only_and_requires_matched_evidence) ... ok
+test_revision_never_falls_back_to_another_board (__main__.Agent.test_revision_never_falls_back_to_another_board) ... ok
+test_two_ends_and_single_channel_cannot_be_confused (__main__.Agent.test_two_ends_and_single_channel_cannot_be_confused) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 12.601s
+
+OK
+2026-12-29T18:35:50+08:00  exit 0
+2026-12-29T18:35:50+08:00  26ce206  python -B tests/acceptance.py
+{
+  "COMPONENT": {
+    "original": 29,
+    "added": 5,
+    "changed": []
+  },
+  "POLY": {
+    "original": 1,
+    "added": 0,
+    "changed": []
+  },
+  "VIA": {
+    "original": 34,
+    "added": 5,
+    "changed": []
+  },
+  "LINE": {
+    "original": 226,
+    "added": 22,
+    "changed": []
+  },
+  "PAD_NET": {
+    "original": 143,
+    "added": 11,
+    "changed": [
+      "[\"PAD_NET\",\"f77ff2da175c5977\",\"12\",\"ie124\"]"
+    ]
+  },
+  "STRING": {
+    "original": 19,
+    "added": 3,
+    "changed": []
+  }
+}
+test_csv (__main__.StudioTests.test_csv) ... ok
+test_frames (__main__.StudioTests.test_frames) ... ok
+test_gui (__main__.StudioTests.test_gui) ... ok
+test_reject (__main__.StudioTests.test_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.317s
+
+OK
+base PowerTrace 29 OK
+upgrade PowerTrace-B 34 OK
+conflict ['板框、原接口和 CH1 已锁定']
+source FaultBox 26 OK
+range ['量程超过 12 V']
+2026-12-29T18:35:51+08:00  exit 0
+2026-12-29T18:35:51+08:00  26ce206  node tests/logic.js
+C logic OK: pulse counts, hold, startup, glitch rejection, 100/100 ideal events
+2026-12-29T18:35:52+08:00  exit 0
+2026-12-29T18:35:52+08:00  26ce206  python -B tools/build.py
+FaultBox 748 bytes af14636ac634e5eb3447e3679379680c912423cb6f623d5edf70bbbbf9cb5716
+PowerTrace 4708 bytes 3fec77816d0534912e491b15e56ba135a1c983573c2bee6af9cbe6c539c8bb14
+PowerTrace-B 4784 bytes 69e8bc41d7fc5827a15bc62877005c28a3e158f0d01f9fc9ef158ada910b4dbe
+2026-12-29T18:36:02+08:00  exit 0
+expected exit codes: 24/24
