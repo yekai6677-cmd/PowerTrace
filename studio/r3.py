@@ -40,23 +40,27 @@ class Scope(tk.Canvas):
         self.wave, self.mark = wave, None
         self.zoom(1)
 
-    def zoom(self, scale, anchor=200):
+    def zoom(self, scale, anchor=200, position=0.5):
         self.scale_factor = scale
         span = 1000 // scale
-        self.frame(anchor - span // 2, span)
+        self.frame(anchor - round(position * (span - 1)), span)
 
     def frame(self, start, span):
         start = min(1000 - span, max(0, start))
         self.bounds = start, start + span - 1
         self.draw()
 
+    def position(self, px):
+        return max(0, min(1, (px - 60) / max(1, self.winfo_width() - 82)))
+
     def index(self, px):
         a, b = self.bounds
-        return max(a, min(b, round(a + (px - 60) * (b - a) / max(1, self.winfo_width() - 82))))
+        return a + round(self.position(px) * (b - a))
 
     def wheel(self, e):
         factor = max(1, min(16, self.scale_factor * 2 if e.delta > 0 else self.scale_factor // 2))
-        self.zoom(factor, self.index(e.x))
+        self.zoom(factor, self.index(e.x), self.position(e.x))
+        self.hover(e)
 
     def start_pan(self, e):
         self.origin = e.x, self.bounds[0]

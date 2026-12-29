@@ -31,6 +31,21 @@ class Cases(unittest.TestCase):
         plot.zoom(1)
         self.assertEqual(plot.bounds, (0, 999))
 
+    def test_wheel_keeps_sample_under_cursor(self):
+        root = tk.Tk()
+        root.withdraw()
+        self.addCleanup(root.destroy)
+        plot = Scope(root)
+        plot.winfo_width = lambda: 1081
+        plot.winfo_height = lambda: 320
+        plot.display(demo(width=3))
+        pointer = SimpleNamespace(x=262, delta=120)
+        self.assertEqual(plot.index(pointer.x), 202)
+        for pointer.delta in (120, 120, 120, 120, 120, -120, -120, -120, -120):
+            plot.wheel(pointer)
+            self.assertEqual(plot.index(pointer.x), 202)
+        self.assertEqual(plot.bounds, (0, 999))
+
     def test_csv(self):
         from r3 import TriggeredTrace, read_csv, write_csv
 
