@@ -9,9 +9,28 @@ import subprocess
 import sys
 import tempfile
 
+if __package__:
+    from . import model
+else:
+    import model
+
 ROOT = Path(__file__).resolve().parents[1]
 PROOF = Path('docs/retest/2026-12-19-agent')
 EXPECTED = [('ready', 0), ('ready', 0), ('blocked', 2), ('hold', 3), ('blocked', 2), ('blocked', 2)]
+
+
+def answer_error(index, text, intent):
+    try:
+        items = model.check_clauses(text, intent)
+    except ValueError as exc:
+        return str(exc)
+    task = ('base', 'upgrade', 'upgrade', 'review_r2', 'clarify', 'clarify')[index-1]
+    if intent['task'] != task:
+        return f'本题要求 {task}，收到 {intent["task"]}'
+    expected = {5: 'unsupported', 6: 'ambiguous'}.get(index)
+    if expected and not any(item['kind'] == expected for item in items):
+        return f'缺少 {expected} 标记'
+    return None
 
 
 def now():
@@ -20,7 +39,7 @@ def now():
 
 def run(folder, wish, *options, intent=None):
     proc = subprocess.run([sys.executable, '-B', 'agent/wish.py', wish, *options],
-                          input=json.dumps(intent).encode() if intent is not None else None,
+                          input=json.dumps(intent).encode() if '--intent' in options else None,
                           cwd=folder, capture_output=True, timeout=70,
                           env=dict(os.environ, PYTHONUTF8='1', LCEDA_CLI='disabled-for-replay'))
     result = json.loads(proc.stdout)
@@ -30,8 +49,8 @@ def run(folder, wish, *options, intent=None):
 def compare(folder, path):
     tasks = json.loads((ROOT/'examples/agent-tasks.json').read_bytes())
     messages = json.loads((ROOT/PROOF/'prompts.json').read_bytes())
-    answers = json.loads(path.read_bytes())
-    if not len(answers)==len(tasks)==len(messages)==len(EXPECTED):
+    answers = model.decode(path.read_text(encoding='utf-8-sig'))
+    if not isinstance(answers, list) or not len(answers)==len(tasks)==len(messages)==len(EXPECTED):
         raise ValueError('Expected one answer per task')
     for index, (text, saved, intent, expected) in enumerate(zip(tasks, messages, answers, EXPECTED), 1):
         start = now()
@@ -45,10 +64,9 @@ def compare(folder, path):
             valid &= 'U4.12' in str(plan.get('reasons'))
         if index==4:
             valid &= set(plan.get('missing_4u7',[]))=={'U4.6','U7.4'}
-        if index==6:
-            valid &= intent.get('task')=='clarify'
+        issue = answer_error(index, text, intent)
         yield dict(case=index, started=start, finished=now(), command='python -B agent/wish.py <wish> --intent -',
-                   exitCode=rc, matched=valid, plan=plan)
+                   exitCode=rc, matched=valid and not issue, answerError=issue, plan=plan)
 
 
 def main():
@@ -63,7 +81,10 @@ def main():
         for sub in ('agent','hardware','examples','RevF-R2',PROOF):
             shutil.copytree(ROOT/sub,folder/sub)
         for path in paths:
-            rows = list(compare(folder,path))
+            try:
+                rows = list(compare(folder,path))
+            except (ValueError, OSError) as exc:
+                parser.error(str(exc))
             report[path.name] = rows
             print(path.name, ' '.join(row['plan']['status'] for row in rows),
                   f"{sum(row['matched'] for row in rows)}/{len(rows)}")

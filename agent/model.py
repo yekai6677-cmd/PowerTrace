@@ -40,7 +40,7 @@ def decode(raw):
     return json.loads(raw,object_pairs_hook=unique)
 
 
-def validate(text, data):
+def check_clauses(text, data):
     if not isinstance(data,dict) or set(data) != {'task','clauses'} or data['task'] not in TASKS:
         raise ValueError('模型任务格式错误')
     items = data['clauses']
@@ -51,7 +51,11 @@ def validate(text, data):
         raise ValueError('模型条目格式错误')
     if [v['text'] for v in items] != clauses(text):
         raise ValueError('模型遗漏、改写或调换了原始需求')
-    for v in items:
+    return items
+
+
+def validate(text, data):
+    for v in check_clauses(text, data):
         if v['kind'] in ('unsupported','ambiguous'):
             raise ValueError('不支持或需要澄清的要求：' + v['text'])
     if data['task']=='clarify':

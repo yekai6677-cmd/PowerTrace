@@ -78,6 +78,25 @@ class Agent(unittest.TestCase):
                 self.assertEqual(self.wish(raw,'--intent','-',data=json.dumps(proposal),code=2)['status'],'blocked')
         self.assertEqual(self.wish('保留原 CH1 PA0，第二路接 PA1')['channels'],2)
 
+    def test_benchmark_does_not_reward_unrelated_rejections(self):
+        proof = ROOT/'docs/retest/2026-12-19-agent'
+        answers = json.loads((proof/'gpt-6.2-sol.json').read_bytes())
+        answers[2]['task'] = 'base'              # wrong task, same PA1 conflict
+        answers[4]['extra'] = 'not allowed'      # invalid shape, still blocked
+        answers[5]['clauses'].pop()             # clarify, but dropped a clause
+        path = self.cwd/'negative.json'
+        path.write_text(json.dumps(answers), encoding='utf8')
+        report = self.cwd/'report.json'
+        proc = subprocess.run([sys.executable, '-B', ROOT/'agent/bench.py', '--answers', path,
+                               '--save', report], cwd=self.cwd, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 1, proc.stdout)
+        rows = json.loads(report.read_bytes())[path.name]
+        self.assertEqual([r['case'] for r in rows if not r['matched']], [3, 5, 6])
+        for row in rows:
+            if not row['matched']:
+                self.assertEqual(row['exitCode'], 2)
+                self.assertTrue(row['answerError'])
+
     def test_pins_and_expired_plan(self):
         self.assertEqual(self.wish('upgrade')['action'], 'extend')
         old = json.loads(self.plan.read_bytes())
